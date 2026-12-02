@@ -1770,7 +1770,9 @@ body.light-mode .dock-action.terminal-action:hover {
   cursor: pointer;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(56, 189, 248, 0.15);
   white-space: nowrap;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Not `all`: motion drives transform on hover, easing it here too causes render seams */
+  transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   font-family: inherit;
 }
 
@@ -1792,6 +1794,9 @@ body.light-mode .dock-action.terminal-action:hover {
 
 body.light-mode .dock-terminal-btn {
   background: #ffffff;
+  /* Opaque background: blur adds nothing and its extra layer shows hairline seams while scaling */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   border-color: #cbd5e1;
   color: #0f172a;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
@@ -1949,4 +1954,121 @@ body.light-mode .live-resume-chip:hover {
 
 .footer-live-cv-link:hover {
   color: #38bdf8;
+}
+
+/* --- RATE NUDGE (subtle hint above the FAB once the scroll ring completes) --- */
+.rate-nudge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-bottom: -0.25rem;
+  padding: 0.2rem 0.25rem 0.2rem 0.3rem;
+  border-radius: var(--radius-full);
+  background: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  color: #e0f2fe;
+}
+
+.rate-nudge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.55rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.rate-nudge-btn:hover { color: #fff; }
+
+.rate-nudge-star {
+  color: #fbbf24;
+  fill: #fbbf24;
+}
+
+.rate-nudge-close {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(224, 242, 254, 0.55);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.rate-nudge-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+/* Small arrow pointing down at the FAB */
+.rate-nudge-arrow {
+  position: absolute;
+  bottom: -6px;
+  inset-inline-end: 23px;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  border-right: 1px solid rgba(56, 189, 248, 0.28);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+  transform: rotate(45deg);
+  animation: rateNudgeBob 1.8s ease-in-out 3;
+}
+
+[dir="rtl"] .rate-nudge-arrow {
+  border-right: 0;
+  border-left: 1px solid rgba(56, 189, 248, 0.28);
+  transform: rotate(-45deg);
+}
+
+@keyframes rateNudgeBob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 3px; }
+}
+
+body.light-mode .rate-nudge {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+}
+
+body.light-mode .rate-nudge-arrow,
+body.light-mode [dir="rtl"] .rate-nudge-arrow { border-color: #cbd5e1; }
+body.light-mode .rate-nudge-btn:hover { color: #2563eb; }
+body.light-mode .rate-nudge-close { color: #94a3b8; }
+body.light-mode .rate-nudge-close:hover { background: #f1f5f9; color: #0f172a; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rate-nudge-arrow { animation: none; }
+}
+
+/* Pill/round floating buttons: a focus ring that follows their shape instead of the boxy global outline */
+.dock-terminal-btn:focus-visible,
+.fab:focus-visible,
+.rate-nudge-btn:focus-visible,
+.rate-nudge-close:focus-visible {
+  outline: none !important; /* beats the global :focus-visible:not(...) rule (specificity 0,4,0) */
+  box-shadow: 0 0 0 2px var(--bg-dark), 0 0 0 4px var(--accent-cyan);
+}
+
+body.light-mode .dock-terminal-btn:focus-visible,
+body.light-mode .fab:focus-visible,
+body.light-mode .rate-nudge-btn:focus-visible,
+body.light-mode .rate-nudge-close:focus-visible {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #0284c7;
 }

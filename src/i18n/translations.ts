@@ -139,6 +139,7 @@ export interface Translations {
       rateSend: string;
       rateThanks: string;
       rateFailed: string;
+      rateNudge: string;
     };
   };
 }
@@ -283,6 +284,7 @@ export const translations: Record<Language, Translations> = {
         rateSend: 'Send feedback',
         rateThanks: 'Thanks — your feedback was sent!',
         rateFailed: 'Could not send feedback right now. Please try again later.',
+        rateNudge: 'Your opinion matters',
       },
     },
   },
@@ -424,6 +426,7 @@ export const translations: Record<Language, Translations> = {
         rateSend: 'إرسال التقييم',
         rateThanks: 'شكراً لك — وصل تقييمك!',
         rateFailed: 'تعذّر إرسال التقييم الآن، حاول لاحقاً.',
+        rateNudge: 'رأيك يهمنا',
       },
     },
   },

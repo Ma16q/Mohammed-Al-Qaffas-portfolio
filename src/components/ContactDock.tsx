@@ -47,6 +47,30 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onNavigate, onOpenTerm
   const ringProgress = useSpring(scrollYProgress, { stiffness: 140, damping: 28 });
   useMotionValueEvent(scrollY, 'change', (value) => setScrolled(value > 420));
 
+  // Gentle "rate your experience" hint: once the ring completes at the bottom of the page,
+  // shown every time the bottom is reached until the visitor rates. It re-arms once they scroll back up.
+  const [nudge, setNudge] = useState(false);
+  const nudgeArmedRef = useRef(true);
+  useMotionValueEvent(scrollYProgress, 'change', (value) => {
+    if (value < 0.9) {
+      nudgeArmedRef.current = true;
+      return;
+    }
+    if (value < 0.985 || !nudgeArmedRef.current || rated || open) return;
+    nudgeArmedRef.current = false;
+    setNudge(true);
+  });
+
+  useEffect(() => {
+    if (!nudge) return;
+    const timer = window.setTimeout(() => setNudge(false), 9000);
+    return () => window.clearTimeout(timer);
+  }, [nudge]);
+
+  useEffect(() => {
+    if (open || rated) setNudge(false);
+  }, [open, rated]);
+
   useEffect(() => {
     if (!open) return;
     const handlePointerDown = (e: PointerEvent) => {
@@ -328,6 +352,32 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onNavigate, onOpenTerm
                     </>
                   )}
                 </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <AnimatePresence>
+            {nudge && !open && (
+              <motion.div
+                className="rate-nudge"
+                initial={{ opacity: 0, y: 8, scale: 0.92 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 6, scale: 0.94, transition: { duration: 0.18 } }}
+                transition={{ type: 'spring', stiffness: 260, damping: 22, delay: 0.35 }}
+              >
+                <button type="button" className="rate-nudge-btn" onClick={() => setOpen(true)}>
+                  <Star size={13} className="rate-nudge-star" />
+                  <span>{d.rateNudge}</span>
+                </button>
+                <button
+                  type="button"
+                  className="rate-nudge-close"
+                  onClick={() => setNudge(false)}
+                  aria-label={d.close}
+                >
+                  <X size={12} />
+                </button>
+                <span className="rate-nudge-arrow" aria-hidden="true" />
               </motion.div>
             )}
           </AnimatePresence>
