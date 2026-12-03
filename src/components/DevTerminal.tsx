@@ -377,9 +377,6 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
               <div className="terminal-title">
                 <Terminal size={14} style={{ color: 'var(--accent-cyan)' }} />
                 <span>{t.terminal.title}</span>
-                <span className="terminal-ai-badge">
-                  <ShieldCheck size={12} /> {t.terminal.badge}
-                </span>
               </div>
               <button type="button" className="term-close-icon" onClick={onClose} aria-label="Close terminal">
                 <X size={16} />

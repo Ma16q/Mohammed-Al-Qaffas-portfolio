@@ -10,9 +10,27 @@ interface ProjectCardProps {
   onInspect?: (project: Project) => void;
 }
 
+// Where a project lives, shown like an address bar: a running site, the store, or its source
+const projectAddress = (project: Project): { text: string; live: boolean } | null => {
+  const live = project.links.find((l) => l.type === 'launch');
+  if (live) return { text: live.url.replace(/^https?:\/\//, '').replace(/\/$/, ''), live: true };
+  if (project.isGooglePlay || project.links.some((l) => l.type === 'google-play')) return { text: 'Google Play', live: true };
+  const repo = project.links.find((l) => l.url.includes('github.com'));
+  if (repo) return { text: repo.url.replace(/^https?:\/\//, '').replace(/\/$/, ''), live: false };
+  return null;
+};
+
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspect }) => {
   const { t, language } = useLanguage();
   const isAr = language === 'ar';
+
+  const address = projectAddress(project);
+  const addressLine = address ? (
+    <span className={`project-address ${address.live ? 'is-live' : ''}`} dir="ltr">
+      <span className="project-address-dot" aria-hidden="true" />
+      <span className="project-address-text">{address.text}</span>
+    </span>
+  ) : null;
 
   const title = isAr && project.titleAr ? project.titleAr : project.title;
   const summary = isAr && project.summaryAr ? project.summaryAr : project.summary;
@@ -22,6 +40,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspect }) 
     const isSunan = project.id === 'sunan';
     return (
       <TiltCard className="project-card glass-panel app-card">
+        {addressLine}
         <div className={`app-icon-preview ${isSunan ? 'sunan-preview' : 'musbihati-preview'}`}>
           <div className="app-icon-wrap">
             <img src={project.appIcon} alt={`${title} - App Icon`} className="app-icon-img" loading="lazy" />
@@ -75,6 +94,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspect }) 
   // Standard Software Project Card (MotriLog, Ghos, Numbers Game, My First React)
   return (
     <TiltCard className="project-card glass-panel">
+      {addressLine}
       <div className="project-preview">
         <img
           src={project.image}

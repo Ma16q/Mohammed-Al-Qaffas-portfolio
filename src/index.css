@@ -60,7 +60,7 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-dark);
   background-image: var(--bg-gradient);
   background-attachment: fixed;
@@ -149,7 +149,7 @@ body {
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   border-radius: var(--radius-lg);
-  transition: all var(--transition-smooth);
+  transition: color var(--transition-smooth), background-color var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth), opacity var(--transition-smooth), transform var(--transition-smooth);
 }
 
 .glass-panel:hover {
@@ -189,24 +189,11 @@ body {
   gap: 0.6rem;
   text-decoration: none;
   color: var(--text-main);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.15rem;
   letter-spacing: -0.5px;
 }
 
-.logo-badge {
-  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
-  color: #fff;
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  font-weight: 800;
-  font-size: 0.95rem;
-  box-shadow: 0 4px 12px rgba(124, 159, 217, 0.4);
-}
 
 .nav-links {
   display: flex;
@@ -254,7 +241,7 @@ body {
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 600;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .nav-cta:hover {
@@ -312,7 +299,7 @@ body {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 0 20px rgba(124, 159, 217, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.2);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .status-badge:hover {
@@ -337,7 +324,7 @@ body {
 .hero-title {
   font-size: clamp(2.5rem, 5.2vw, 4rem);
   line-height: 1.12;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 
@@ -371,13 +358,13 @@ body {
   color: #ffffff;
   padding: 0.85rem 2.15rem;
   border-radius: var(--radius-full);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   font-size: 1rem;
   letter-spacing: -0.01em;
   border: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: 0 0 28px rgba(79, 123, 209, 0.42), 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 1.5px rgba(255, 255, 255, 0.45);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
   cursor: pointer;
 }
 
@@ -403,7 +390,7 @@ body {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn-secondary:hover {
@@ -512,7 +499,7 @@ body {
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-full);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
   color: var(--accent-cyan);
@@ -542,7 +529,7 @@ body {
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
   backdrop-filter: blur(12px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
@@ -580,7 +567,7 @@ body {
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .style-pill .pill-dot {
@@ -588,7 +575,7 @@ body {
   height: 6px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.3);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .style-pill:hover {
@@ -641,7 +628,7 @@ body {
 
 .highlight-info h3 {
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 0.2rem;
 }
 
@@ -666,13 +653,13 @@ body {
   border: 1px solid rgba(124, 159, 217, 0.32);
   color: var(--accent-cyan);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.5px;
   margin-bottom: 0.85rem;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 0 18px rgba(124, 159, 217, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.15);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .section-pill:hover {
@@ -682,7 +669,7 @@ body {
 
 .section-title {
   font-size: clamp(2rem, 3.5vw, 2.75rem);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.5px;
   margin-bottom: 0.75rem;
 }
@@ -842,7 +829,7 @@ body.light-mode .theme-img-dark {
   border: 1px solid rgba(124, 159, 217, 0.4);
   border-radius: var(--radius-full);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent-cyan);
   backdrop-filter: blur(12px);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 12px rgba(124, 159, 217, 0.25);
@@ -886,13 +873,13 @@ body.light-mode .theme-img-dark {
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-full);
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #fff;
   backdrop-filter: blur(10px);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
   opacity: 0;
   transform: translateY(6px);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-card:hover .hotspot {
@@ -952,7 +939,7 @@ body.light-mode .theme-img-dark {
 
 .project-title {
   font-size: 1.45rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 0.6rem;
   color: var(--text-main);
 }
@@ -994,7 +981,7 @@ body.light-mode .theme-img-dark {
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn-card.launch {
@@ -1014,7 +1001,7 @@ body.light-mode .theme-img-dark {
   border: 1px solid rgba(124, 159, 217, 0.45);
   color: #7c9fd9;
   box-shadow: 0 4px 16px rgba(124, 159, 217, 0.18);
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -1043,10 +1030,10 @@ body.light-mode .theme-img-dark {
   padding: 0.5rem 1.05rem;
   border-radius: var(--radius-full);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(124, 159, 217, 0.2);
-  transition: all 0.25s ease;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
   z-index: 10;
   white-space: nowrap;
 }
@@ -1063,7 +1050,7 @@ body.light-mode .theme-img-dark {
   background: linear-gradient(135deg, #4f7bd1, #2f5fc4);
   color: #fff;
   font-size: 0.65rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 0.15rem 0.5rem;
   border-radius: 9999px;
   letter-spacing: 0.5px;
@@ -1131,7 +1118,7 @@ body.light-mode .theme-img-dark {
 
 .studio-title {
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #fff;
   margin: 0;
   line-height: 1.3;
@@ -1159,7 +1146,7 @@ body.light-mode .theme-img-dark {
   border: 1px solid rgba(16, 185, 129, 0.35);
   color: #34d399;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .studio-live-pill .live-dot {
@@ -1182,7 +1169,7 @@ body.light-mode .theme-img-dark {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .studio-close-btn:hover {
@@ -1417,7 +1404,7 @@ html[dir="rtl"] .about-card::before {
 
 .about-text h3 {
   font-size: 1.75rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 1rem;
 }
 
@@ -1433,7 +1420,7 @@ html[dir="rtl"] .about-card::before {
   background: rgba(79, 123, 209, 0.08);
   border-left: 3px solid var(--accent-purple);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-style: italic;
+  font-style: normal;
   color: #e7e5e4;
   margin-top: 1.5rem;
   font-size: 0.95rem;
@@ -1503,7 +1490,7 @@ body.light-mode .about-side-box::before {
 
 .mini-glass-card h4 {
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
@@ -1538,7 +1525,7 @@ body.light-mode .about-side-box::before {
   align-items: center;
   gap: 0.45rem;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .skill-pill:hover {
@@ -1564,7 +1551,7 @@ body.light-mode .about-side-box::before {
 
 .contact-info h3 {
   font-size: 2rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 1rem;
 }
 
@@ -1603,7 +1590,7 @@ body.light-mode .about-side-box::before {
   border-radius: var(--radius-md);
   text-decoration: none;
   color: var(--text-main);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .channel-item.channel-compact {
@@ -1648,7 +1635,7 @@ body.light-mode .about-side-box::before {
   margin-bottom: 0.2rem;
   font-size: 0.8rem;
   color: var(--text-muted);
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.5px;
 }
 
@@ -1686,7 +1673,7 @@ body.light-mode .about-side-box::before {
   font-family: inherit;
   font-size: 0.95rem;
   outline: none;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .form-control:focus {
@@ -1719,7 +1706,7 @@ textarea.form-control {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   transform: translateY(100px);
   opacity: 0;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
   z-index: 1000;
   pointer-events: none;
 }
@@ -1790,7 +1777,7 @@ textarea.form-control {
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .back-btn:hover {
@@ -2059,11 +2046,6 @@ body.light-mode .navbar {
   box-shadow: 0 10px 30px rgba(79, 123, 209, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
 }
 body.light-mode .brand-logo { color: #1c1917; }
-body.light-mode .logo-badge {
-  background: linear-gradient(135deg, #2f5fc4, #274fa8);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(47, 95, 196, 0.35);
-}
 body.light-mode .nav-link { color: #44403c; }
 body.light-mode .nav-link:hover,
 body.light-mode .nav-link.active {
@@ -2315,7 +2297,7 @@ body.light-mode .photo-toggle-btn:hover {
   justify-content: center;
   cursor: pointer;
   font-size: 1.1rem;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
   backdrop-filter: var(--glass-blur);
   flex-shrink: 0;
 }
@@ -2391,7 +2373,7 @@ body.light-mode .photo-toggle-btn:hover {
   font-weight: 600;
   cursor: pointer;
   backdrop-filter: var(--glass-blur);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .filter-btn:hover {
@@ -2437,7 +2419,7 @@ body.light-mode .filter-btn.active {
   border-radius: var(--radius-full);
   cursor: pointer;
   font-size: 0.82rem;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .back-to-top-btn:hover {
@@ -2471,7 +2453,7 @@ body.light-mode .filter-btn.active {
   border-radius: var(--radius-full);
   width: 100%;
   max-width: 520px;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
@@ -2553,7 +2535,7 @@ body.light-mode .filter-btn.active {
   justify-content: center;
   padding: 2px;
   border-radius: 50%;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .clear-skill-chip-btn:hover {
@@ -2565,7 +2547,7 @@ body.light-mode .skill-filter-chip {
   background: #f1f4fa !important;
   border: 1px solid #7c9fd9 !important;
   color: #274fa8 !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   box-shadow: 0 2px 8px rgba(39, 79, 168, 0.12) !important;
 }
 
@@ -2593,7 +2575,7 @@ body.light-mode .clear-skill-chip-btn:hover {
   font-weight: 600;
   color: var(--text-main);
   text-decoration: none;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .skill-github-link-btn:hover {
@@ -2657,8 +2639,8 @@ body.light-mode .skill-github-link-btn:hover {
 
 .github-bridge-kicker {
   font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-weight: 600;
+  text-transform: none;
   letter-spacing: 0.08em;
   color: var(--accent-cyan);
 }
@@ -2666,7 +2648,7 @@ body.light-mode .skill-github-link-btn:hover {
 .github-bridge-title {
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
   line-height: 1.4;
 }
@@ -2712,7 +2694,7 @@ button.skill-pill.clickable {
   align-items: center;
   gap: 0.45rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
   text-decoration: none;
   font-family: inherit;
   user-select: none;
@@ -2750,7 +2732,7 @@ button.skill-pill.clickable:hover .skill-pill-indicator {
   border-radius: 6px;
   color: #a9c0e8;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
   text-decoration: none;
 }
 
@@ -2865,9 +2847,9 @@ body.light-mode .exp-tag-btn .exp-tag-indicator {
   padding: 0.45rem 0.85rem;
   border-radius: var(--radius-full);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .terminal-nav-btn:hover {
@@ -2927,7 +2909,7 @@ body.light-mode .exp-tag-btn .exp-tag-indicator {
   justify-content: center;
   cursor: pointer;
   z-index: 10;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .modal-close-btn:hover {
@@ -2964,7 +2946,7 @@ body.light-mode .exp-tag-btn .exp-tag-indicator {
 
 .modal-title {
   font-size: 1.85rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 0.5rem;
   color: var(--text-main);
 }
@@ -2985,7 +2967,7 @@ body.light-mode .exp-tag-btn .exp-tag-indicator {
   align-items: center;
   gap: 0.5rem;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 0.75rem;
   color: var(--text-main);
 }
@@ -3063,7 +3045,7 @@ body.light-mode .exp-tag-btn .exp-tag-indicator {
   align-items: center;
   gap: 0.45rem;
   font-size: 0.82rem;
-  font-family: monospace;
+  font-family: 'IBM Plex Mono', monospace;
   color: var(--text-muted);
 }
 
@@ -3084,7 +3066,7 @@ body.light-mode .exp-tag-btn .exp-tag-indicator {
   flex: 1;
   padding: 1.25rem 1.5rem;
   overflow-y: auto;
-  font-family: 'Fira Code', 'Courier New', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.92rem;
   line-height: 1.6;
   background: rgba(12, 10, 9, 0.96);
@@ -3201,7 +3183,7 @@ body.light-mode .modal-highlights-list li {
   font-size: 0.78rem;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -3237,7 +3219,7 @@ body.light-mode .modal-highlights-list li {
   background: rgba(124, 159, 217, 0.35);
   border-radius: 9999px;
   border: 1px solid rgba(124, 159, 217, 0.2);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .terminal-body::-webkit-scrollbar-thumb:hover {
@@ -3297,7 +3279,7 @@ body.light-mode .modal-highlights-list li {
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   backdrop-filter: blur(10px);
 }
 
@@ -3317,7 +3299,7 @@ body.light-mode .modal-highlights-list li {
    RTL Typography & Layout Rules
    ========================================================================== */
 [dir="rtl"] {
-  font-family: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
+  font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
   text-align: right;
 }
 
@@ -3359,11 +3341,11 @@ body.light-mode .modal-highlights-list li {
   border: none !important;
   padding: 0 0.15rem !important;
   margin: 0 0.1rem;
-  font-weight: 800;
-  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-family: 'IBM Plex Mono', monospace;
   text-shadow: 0 0 10px rgba(245, 158, 11, 0.65), 0 0 18px rgba(245, 158, 11, 0.35);
   box-shadow: none !important;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   vertical-align: baseline;
 }
 
@@ -3402,7 +3384,7 @@ body.light-mode .modal-highlights-list li {
   border-radius: var(--radius-full);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 25px rgba(124, 159, 217, 0.08);
   gap: 1rem;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
 }
 
 [dir="rtl"] .navbar {
@@ -3417,7 +3399,7 @@ body.light-mode .modal-highlights-list li {
   gap: 0.65rem;
   text-decoration: none;
   color: var(--text-main);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.05rem;
 }
 
@@ -3437,7 +3419,7 @@ body.light-mode .modal-highlights-list li {
   font-weight: 600;
   padding: 0.4rem 0.65rem;
   border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
   white-space: nowrap;
 }
 
@@ -3464,9 +3446,9 @@ body.light-mode .modal-highlights-list li {
   padding: 0.45rem 0.85rem;
   border-radius: 9999px;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .terminal-nav-btn:hover {
@@ -3485,10 +3467,10 @@ body.light-mode .modal-highlights-list li {
   padding: 0.45rem 1rem;
   border-radius: 9999px;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   box-shadow: 0 4px 14px rgba(47, 95, 196, 0.35);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
   white-space: nowrap;
 }
 
@@ -3508,7 +3490,7 @@ body.light-mode .modal-highlights-list li {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .theme-toggle:hover {
@@ -3522,7 +3504,7 @@ body.light-mode .modal-highlights-list li {
    ========================================================================== */
 [dir="rtl"],
 [dir="rtl"] body {
-  font-family: 'IBM Plex Sans Arabic', 'Readex Pro', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
   letter-spacing: 0 !important;
   line-height: 1.65;
 }
@@ -3536,9 +3518,9 @@ body.light-mode .modal-highlights-list li {
 [dir="rtl"] .project-title,
 [dir="rtl"] .modal-title,
 [dir="rtl"] .brand-logo {
-  font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif !important;
+  font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif !important;
   letter-spacing: 0 !important;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.35;
 }
 
@@ -3592,11 +3574,6 @@ body.light-mode .modal-highlights-list li {
     gap: 0.45rem !important;
   }
 
-  .logo-badge {
-    width: 30px !important;
-    height: 30px !important;
-    font-size: 0.82rem !important;
-  }
 
   /* Compact Navbar Action Buttons on Mobile */
   .nav-cta {
@@ -3716,10 +3693,10 @@ body.light-mode .modal-highlights-list li {
   padding: 0.42rem 0.85rem;
   border-radius: 9999px;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   backdrop-filter: blur(8px);
 }
 
@@ -3774,7 +3751,7 @@ body.light-mode .navbar-github-btn:hover {
   font-weight: 600;
   padding: 0.4rem 0.75rem;
   border-radius: 9999px;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
 }
 
@@ -3879,7 +3856,7 @@ body.light-mode .mini-glass-card p {
   -webkit-backdrop-filter: blur(16px);
   margin-top: 2rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
 }
 
 .stat-item {
@@ -3890,7 +3867,7 @@ body.light-mode .mini-glass-card p {
 
 .stat-number {
   font-size: 1.45rem;
-  font-weight: 800;
+  font-weight: 600;
   background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

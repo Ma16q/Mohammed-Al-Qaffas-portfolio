@@ -1,31 +1,26 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion, useSpring } from 'motion/react';
-import { ArrowDown, Code2, Terminal, RefreshCw, Box, FileDown, ExternalLink } from "lucide-react";
+import { RefreshCw, FileDown, Terminal } from "lucide-react";
 import { useLanguage } from '../context/LanguageContext';
 import { useTypewriter } from '../hooks/useTypewriter';
-import { Magnetic } from './Magnetic';
 
-interface HeroProps {
-  onOpenTerminal?: () => void;
-}
-
-// Children of the hero column rise in one after another on first paint
+// One entrance on load: a short fade and rise with a small stagger, one easing curve
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const staggerContainer = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.25 } }
+  show: { transition: { staggerChildren: 0.05, delayChildren: 0.05 } }
 };
 const riseIn = {
-  hidden: { opacity: 0, y: 26 },
-  show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 110, damping: 18 } }
-} as const;
-// Text-only variant: a `filter` on a wrapper would cut off the backdrop blur of glass children
-const riseInBlur = {
-  hidden: { opacity: 0, y: 26, filter: 'blur(10px)' },
-  show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { type: 'spring', stiffness: 110, damping: 18 } }
+  hidden: { opacity: 0, y: 10 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_OUT } }
 } as const;
 
 const tiltSpring = { stiffness: 150, damping: 16, mass: 0.6 };
 const MAX_AVATAR_TILT = 6;
+
+interface HeroProps {
+  onOpenTerminal?: () => void;
+}
 
 export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
   const [isFlipped, setIsFlipped] = useState(false);
@@ -63,9 +58,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
               <span>{t.hero.statusBadge}</span>
             </motion.div>
 
-            <motion.h1 className="hero-title" variants={riseInBlur}>
+            <motion.h1 className="hero-title" variants={riseIn}>
               {t.hero.titleStart}{' '}
-              <span className="gradient-text">{t.hero.titleGradient}</span>{' '}
+              <span className="title-accent">{t.hero.titleGradient}</span>{' '}
               {t.hero.titleEnd}
             </motion.h1>
 
@@ -78,66 +73,30 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
               </span>
             </motion.p>
 
-            <motion.p className="hero-subtitle" variants={riseInBlur}>
+            <motion.p className="hero-subtitle" variants={riseIn}>
               {t.hero.subtitle}
             </motion.p>
 
+            {/* Primary: the CV (what a recruiter wants). Projects are right below and in the navbar */}
             <motion.div className="hero-actions" variants={riseIn}>
-              <Magnetic strength={0.25}>
-                <a href="#projects" className="btn-primary">
-                  <span>{t.hero.exploreBtn}</span>
-                  <ArrowDown size={17} className="bounce-icon" />
-                </a>
-              </Magnetic>
+              <a
+                href="/Mohammed_AlQaffas_CV.pdf"
+                download="Mohammed_AlQaffas_CV.pdf"
+                className="btn-primary hero-cv-btn"
+                title={isAr ? 'تحميل السيرة الذاتية (PDF)' : 'Download Resume (PDF)'}
+              >
+                <FileDown size={16} />
+                <span>{isAr ? 'تحميل السيرة الذاتية' : 'Download CV'}</span>
+              </a>
 
-              {/* Direct Download CV Button */}
-              <Magnetic strength={0.2}>
-                <a
-                  href="/Mohammed_AlQaffas_CV.pdf"
-                  download="Mohammed_AlQaffas_CV.pdf"
-                  className="btn-secondary hero-cv-btn"
-                  title={isAr ? 'تحميل السيرة الذاتية (PDF)' : 'Download Resume (PDF)'}
-                >
-                  <FileDown size={16} style={{ color: 'var(--accent-cyan)' }} />
-                  <span>{isAr ? 'تحميل السيرة الذاتية' : 'Download CV'}</span>
-                </a>
-              </Magnetic>
+              {/* Secondary: the dev terminal, with the key that opens it from anywhere */}
               {onOpenTerminal && (
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={onOpenTerminal}
-                  title="Open Interactive Developer CLI"
-                >
-                  <Terminal size={16} style={{ color: 'var(--accent-cyan)' }} />
+                <button type="button" className="btn-secondary hero-cli-btn" onClick={onOpenTerminal}>
+                  <Terminal size={16} />
                   <span>{t.hero.openCliBtn}</span>
+                  <kbd className="hero-kbd" aria-hidden="true">`</kbd>
                 </button>
               )}
-              <a href="#about" className="btn-secondary">
-                <span>{t.hero.aboutBtn}</span>
-                <Code2 size={16} />
-              </a>
-            </motion.div>
-
-            {/* Subtle, Understated Live FlowCV Real-Time Resume Indicator */}
-            <motion.div className="hero-live-resume-bar" variants={riseInBlur}>
-              <a
-                href="https://flowcv.com/resume/hkc8vsmpl7i7"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="live-resume-chip"
-                title={isAr ? 'عرض السيرة الذاتية التفاعلية المحدثة لحظياً على FlowCV' : 'View live real-time interactive resume on FlowCV'}
-              >
-                <span className="live-status-indicator">
-                  <span className="live-status-ping" />
-                  <span className="live-status-dot" />
-                </span>
-                <span className="live-resume-text">
-                  {isAr ? 'السيرة الذاتية محدثة لحظياً (Real-Time)' : 'Live Interactive Resume (Real-Time)'}
-                </span>
-                <span className="live-provider-badge">FlowCV</span>
-                <ExternalLink size={12} className="live-ext-icon" />
-              </a>
             </motion.div>
 
             <motion.div variants={riseIn}>
@@ -163,9 +122,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
           {/* Hero Right: 3D Flippable Avatar Card */}
           <motion.div
             className="hero-visual"
-            initial={{ opacity: 0, scale: 0.86, rotate: -4 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ type: 'spring', stiffness: 90, damping: 16, delay: 0.35 }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE_OUT, delay: 0.1 }}
           >
             <div
               className="avatar-card-container"
@@ -185,31 +144,30 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
                   role="button"
                   tabIndex={0}
                   aria-pressed={isFlipped}
-                  title="Click to flip between personal photo and 3D avatar"
+                  title="Click to flip between the 3D avatar and the personal photo"
                 >
-                  {/* Front Face: Real Photo (default) — no label, the photo speaks for itself */}
-                  <div className="card-face face-front">
+                  {/* Front Face: the AI avatar without a background, standing on the page (no frame) */}
+                  <div className="card-face face-front face-ai">
+                    <div className="ai-cutout-wrap">
+                      <img
+                        className="ai-cutout"
+                        src="/assets/images/avatar-cutout.webp"
+                        alt="Mohamed 3D Avatar"
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Back Face: the real studio photo, in its frame */}
+                  <div className="card-face face-back">
                     <img
                       src="/assets/images/mohammed_real_hero.jpg"
                       alt="Mohamed Ahmed - Personal Photo"
-                      loading="eager"
-                      fetchPriority="high"
-                      decoding="async"
-                    />
-                  </div>
-
-                  {/* Back Face: 3D Avatar */}
-                  <div className="card-face face-back">
-                    <img
-                      src="/assets/images/mohammed_3d_2.jpg"
-                      alt="Mohamed 3D Avatar"
                       loading="lazy"
                       decoding="async"
                     />
-                    <div className="floating-glass-tag">
-                      <Box size={13} />
-                      <span>{t.hero.flipFrontTag}</span>
-                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -228,7 +186,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
                   >
                     <RefreshCw size={14} className="flip-icon" />
                   </motion.span>
-                  <span>{isFlipped ? t.hero.flipShowReal : t.hero.flipShow3d}</span>
+                  <span>{isFlipped ? t.hero.flipShow3d : t.hero.flipShowReal}</span>
                 </button>
               </div>
             </div>

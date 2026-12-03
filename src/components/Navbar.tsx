@@ -43,7 +43,10 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, onOpenTerm
     >
       <nav className="navbar" aria-label="Main Navigation">
         <a href="#home" className="brand-logo" aria-label="Mohammed Ahmed Portfolio Home" onClick={(e) => handleNavClick('home', e)}>
-          <div className="logo-badge">MA</div>
+          {/* Mark: the cut-out AI avatar rising from a warm stone tile */}
+          <span className="logo-avatar">
+            <img src="/assets/images/avatar-cutout-logo.webp" alt="" width={34} height={34} decoding="async" />
+          </span>
           <span>Mohamed Ahmed</span>
         </a>
 

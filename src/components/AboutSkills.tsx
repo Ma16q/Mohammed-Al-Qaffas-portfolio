@@ -1,28 +1,63 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
+import type { IconType } from 'react-icons';
+import {
+  SiPython, SiOpenjdk, SiNodedotjs, SiReact, SiTypescript, SiTailwindcss, SiJavascript,
+  SiHtml5, SiAndroidstudio, SiAndroid, SiGooglegemini, SiGit, SiGoogleplay
+} from 'react-icons/si';
 import { skillsData, experienceData } from '../data/portfolioData';
 import { Reveal } from './Reveal';
 import { trackSpotlight } from '../lib/pointer';
-import { ExternalLink, Cpu, Briefcase, GraduationCap, Users, Trophy } from 'lucide-react';
+import { ExternalLink, Briefcase, GraduationCap, Users, Trophy, Webhook } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import type { Skill } from '../types/portfolio';
+
+// Each technology gets its own mark; it sits in the text colour and takes its brand colour on hover
+const SKILL_ICONS: Record<string, { icon: IconType | typeof Webhook; brand: string }> = {
+  'Python': { icon: SiPython, brand: '#3776AB' },
+  'Java SDK': { icon: SiOpenjdk, brand: '#E76F00' },
+  'Node.js': { icon: SiNodedotjs, brand: '#5FA04E' },
+  'React 19': { icon: SiReact, brand: '#61DAFB' },
+  'TypeScript': { icon: SiTypescript, brand: '#3178C6' },
+  'Tailwind CSS v4': { icon: SiTailwindcss, brand: '#06B6D4' },
+  'JavaScript (ES6+)': { icon: SiJavascript, brand: '#F7DF1E' },
+  'HTML5 & Modern CSS': { icon: SiHtml5, brand: '#E34F26' },
+  'Android Studio': { icon: SiAndroidstudio, brand: '#3DDC84' },
+  'Native Android (Java)': { icon: SiAndroid, brand: '#3DDC84' },
+  'RESTful APIs': { icon: Webhook, brand: '#7c9fd9' },
+  'AI Integration': { icon: SiGooglegemini, brand: '#8E75B2' },
+  'Git & Version Control': { icon: SiGit, brand: '#F05032' },
+  'Google Play Console': { icon: SiGoogleplay, brand: '#01875F' },
+};
+
+const SKILL_GROUPS: { id: Skill['category']; en: string; ar: string }[] = [
+  { id: 'languages', en: 'Languages', ar: 'اللغات' },
+  { id: 'frontend', en: 'Web', ar: 'الويب' },
+  { id: 'mobile', en: 'Mobile', ar: 'الجوال' },
+  { id: 'tools', en: 'Tools & APIs', ar: 'الأدوات والواجهات' },
+];
+
+// Entrance: groups follow each other, skills fade in quickly inside each group.
+// Opacity and a 4px rise only, one ease-out curve: no scaling, bouncing or flying in.
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+const groupsReveal = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } };
+const groupReveal = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { duration: 0.3, ease: EASE_OUT, staggerChildren: 0.035, delayChildren: 0.05 } }
+};
+const pillReveal = {
+  hidden: { opacity: 0, y: 4 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE_OUT } }
+};
 
 interface AboutSkillsProps {
   onSelectSkill?: (skill: string) => void;
 }
 
-// Skill pills pop in one by one when the card scrolls into view
-const pillContainer = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.045, delayChildren: 0.2 } }
-};
-const pillItem = {
-  hidden: { opacity: 0, scale: 0.6, y: 10 },
-  show: { opacity: 1, scale: 1, y: 0, transition: { type: 'spring', stiffness: 380, damping: 20 } }
-} as const;
-
 export const AboutSkills: React.FC<AboutSkillsProps> = ({ onSelectSkill }) => {
   const { language, t } = useLanguage();
   const isAr = language === 'ar';
+  const reduceMotion = useReducedMotion();
 
   const getExpIcon = (id: string) => {
     switch (id) {
@@ -95,36 +130,48 @@ export const AboutSkills: React.FC<AboutSkillsProps> = ({ onSelectSkill }) => {
             <div className="about-side-box">
               {/* Real Skills */}
               <div className="mini-glass-card skills-glass-panel">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.45rem', marginBottom: '0.75rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                    <Cpu size={16} style={{ color: 'var(--accent-cyan)' }} />
-                    <h4 style={{ margin: 0 }}>{t.about.skillsTitle}</h4>
-                  </div>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', opacity: 0.8 }}>
-                    {t.projects.clickToFilter}
-                  </span>
+                <div className="skills-head">
+                  <h4>{t.about.skillsTitle}</h4>
+                  <span className="skills-hint">{t.projects.clickToFilter}</span>
                 </div>
                 <motion.div
-                  className="skills-grid"
-                  variants={pillContainer}
-                  initial="hidden"
+                  className="skill-groups"
+                  variants={groupsReveal}
+                  initial={reduceMotion ? false : 'hidden'}
                   whileInView="show"
-                  viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+                  viewport={{ once: true, margin: '0px 0px -15% 0px' }}
                 >
-                  {skillsData.map((s, idx) => (
-                    <motion.span key={idx} className="pop-item" variants={pillItem}>
-                      <button
-                        type="button"
-                        className="skill-pill clickable"
-                        onClick={() => onSelectSkill?.(s.name)}
-                        title={t.projects.clickToFilter}
-                        aria-label={`${isAr && s.nameAr ? s.nameAr : s.name} - ${t.projects.clickToFilter}`}
-                      >
-                        <span>{isAr && s.nameAr ? s.nameAr : s.name}</span>
-                        <span className="skill-pill-indicator" aria-hidden="true">↗</span>
-                      </button>
-                    </motion.span>
-                  ))}
+                  {SKILL_GROUPS.map((group) => {
+                    const items = skillsData.filter((s) => s.category === group.id);
+                    if (!items.length) return null;
+                    return (
+                      <motion.div className="skill-group" key={group.id} variants={groupReveal}>
+                        <span className="skill-group-label">{isAr ? group.ar : group.en}</span>
+                        <div className="skills-grid">
+                          {items.map((s) => {
+                            const mark = SKILL_ICONS[s.name];
+                            const Icon = mark?.icon;
+                            const label = isAr && s.nameAr ? s.nameAr : s.name;
+                            return (
+                              <motion.button
+                                key={s.name}
+                                variants={pillReveal}
+                                type="button"
+                                className="skill-pill clickable"
+                                style={mark ? ({ '--brand': mark.brand } as React.CSSProperties) : undefined}
+                                onClick={() => onSelectSkill?.(s.name)}
+                                title={t.projects.clickToFilter}
+                                aria-label={`${label} - ${t.projects.clickToFilter}`}
+                              >
+                                {Icon && <Icon className="skill-icon" size={15} aria-hidden="true" />}
+                                <span>{label}</span>
+                              </motion.button>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    );
+                  })}
                 </motion.div>
               </div>
             </div>
@@ -187,7 +234,7 @@ export const AboutSkills: React.FC<AboutSkillsProps> = ({ onSelectSkill }) => {
                     <h4 style={{
                       margin: '0 0 0.35rem 0',
                       fontSize: '1.05rem',
-                      fontWeight: 700,
+                      fontWeight: 600,
                       color: 'var(--text-main)',
                       lineHeight: 1.45
                     }}>

@@ -311,7 +311,7 @@ body.light-mode .nav-pill::after {
   background: rgba(124, 159, 217, 0.08);
   border: 1px solid rgba(124, 159, 217, 0.22);
   color: var(--accent-cyan);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.92rem;
   white-space: nowrap;
   unicode-bidi: isolate;
@@ -427,7 +427,7 @@ body.light-mode .filter-pill {
   background: rgba(255, 255, 255, 0.08);
   color: var(--text-muted);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.5;
   text-align: center;
   transition: background var(--transition-fast), color var(--transition-fast);
@@ -662,7 +662,7 @@ body.light-mode .modal-card.glass-panel:hover {
   background: rgba(79, 123, 209, 0.1);
   border: 1px solid rgba(79, 123, 209, 0.28);
   color: #ccd9ef;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.78rem;
 }
 
@@ -1169,7 +1169,7 @@ body.light-mode .dock-action.primary * {
   border: 1px solid rgba(168, 162, 158, 0.2);
   color: var(--text-main);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .dock-email-bar:hover {
@@ -1210,10 +1210,10 @@ body.light-mode .dock-action.primary * {
   color: var(--text-main);
   font-family: inherit;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 
 .dock-copy-btn:hover {
@@ -1277,7 +1277,7 @@ body.light-mode .dock-action.primary svg {
 .dock-rate-title {
   color: var(--text-main);
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .dock-stars {
@@ -1313,7 +1313,7 @@ body.light-mode .dock-action.primary svg {
   min-height: 1.15rem;
   color: var(--accent-amber);
   font-size: 0.76rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .dock-rate-form {
@@ -1348,7 +1348,7 @@ body.light-mode .dock-action.primary svg {
   padding: 0.35rem 0;
   color: #34d399;
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 body.light-mode .dock-rate-thanks {
@@ -1403,7 +1403,7 @@ body.light-mode .dock-rate-thanks {
     border-radius: 9999px;
     color: var(--text-muted);
     font-size: 0.68rem;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
@@ -1485,7 +1485,7 @@ body.light-mode .dock-rate-thanks {
 
 /* Narrow phones: keep only the logo badge so the theme toggle stays on screen */
 @media (max-width: 440px) {
-  .brand-logo > span {
+  .brand-logo > span:not(.logo-avatar) {
     display: none;
   }
 }
@@ -1523,7 +1523,7 @@ body.light-mode .dock-rate-thanks {
   background: rgba(124, 159, 217, 0.08);
   border: 1px solid rgba(124, 159, 217, 0.28);
   text-decoration: none;
-  transition: all 0.25s ease;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
   white-space: nowrap;
 }
 
@@ -1646,7 +1646,7 @@ body.light-mode .contact-highlight-banner {
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
   font-family: inherit;
 }
 
@@ -1684,7 +1684,7 @@ body.light-mode .footer-terminal-btn:hover {
   font-weight: 600 !important;
   cursor: pointer !important;
   border-radius: 12px !important;
-  transition: all 0.25s ease !important;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease, transform 0.25s ease !important;
 }
 
 .dock-action.terminal-action:hover {
@@ -1813,7 +1813,7 @@ body.light-mode .dock-terminal-btn:hover {
   text-decoration: none;
   font-size: 0.78rem;
   font-weight: 500;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
@@ -1873,7 +1873,7 @@ body.light-mode .dock-terminal-btn:hover {
   border: 1px solid rgba(124, 159, 217, 0.2);
   color: #7c9fd9;
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
@@ -2171,7 +2171,7 @@ body.light-mode .avatar-tilt::before {
   height: 1.3rem;
   overflow: hidden;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
   line-height: 1;
 }
@@ -2181,7 +2181,7 @@ body.light-mode .avatar-tilt::before {
 }
 
 .lang-toggle-label > span[lang="ar"] {
-  font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
   letter-spacing: 0;
   font-size: 0.82rem;
 }
@@ -2463,4 +2463,563 @@ body.light-mode .btn-secondary {
 body.light-mode .btn-secondary:hover {
   background: #fafaf9;
   border-color: #d6d3d1;
+}
+
+/* ==========================================================================
+Direction: precise, warm, down-to-earth. World: the studio portrait
+   (warm gray, white thobe, ink). Moments: the portrait and the real app
+   screenshots. Signature: a small green "live" dot, only for shipped things.
+   ========================================================================== */
+
+/* --- Motion: one easing curve, short durations --- */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms var(--ease-out);
+  --transition-smooth: 400ms var(--ease-out);
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+/* Nothing loops unless it is live (the loading spinner and the typing caret stay) */
+.glow-orb,
+.status-dot,
+.project-card:hover .holo-scan-line,
+.holo-radar-dot,
+.studio-live-pill .live-dot,
+.nav-active-dot,
+.bounce-icon,
+.avatar-card-container,
+.avatar-tilt::before,
+.fab-pulse,
+.banner-icon,
+.live-status-ping {
+  animation: none !important;
+}
+
+.fab-pulse,
+.live-status-ping,
+.holo-scan-line {
+  display: none !important;
+}
+
+/* --- Type: Arabic never gets letter spacing; hierarchy from size and colour --- */
+[dir="rtl"] body,
+[dir="rtl"] body * {
+  letter-spacing: 0 !important;
+}
+
+.hero-title {
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+[dir="rtl"] .hero-title {
+  line-height: 1.35 !important;
+}
+
+.section-title {
+  font-weight: 600;
+}
+
+/* Second title line: one solid accent, no gradient */
+.title-accent {
+  color: var(--accent-cyan);
+}
+
+.hero-subtitle {
+  color: var(--text-muted);
+  max-width: 36rem;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.stat-number,
+.filter-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Labels above headlines and sections: quiet text, not glowing pills --- */
+.status-badge,
+body.light-mode .status-badge,
+.section-pill,
+body.light-mode .section-pill {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: var(--text-dim) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.status-badge .status-dot {
+  display: none;
+}
+
+/* --- Hero actions: one primary, one secondary, same height --- */
+.hero-actions {
+  gap: 12px;
+}
+
+.hero-actions .btn-primary,
+.hero-actions .btn-secondary {
+  height: 48px;
+  padding: 0 20px;
+}
+
+/* Stats as plain figures, not a glass card */
+.stats-strip,
+body.light-mode .stats-strip {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* --- Signature: the live dot, static, only on shipped things --- */
+.live-dot,
+.live-status-dot {
+  background: #4cc38a !important;
+  box-shadow: none !important;
+}
+
+body.light-mode .live-dot,
+body.light-mode .live-status-dot {
+  background: #16a34a !important;
+}
+
+/* Active filter: solid ink blue in both themes (the light-blue thumb failed contrast on dark) */
+.filter-pill,
+body.light-mode .filter-pill {
+  background: #2f5fc4 !important;
+  box-shadow: none !important;
+}
+
+/* Card actions: the accent only marks a live preview; repositories are quiet secondary buttons */
+.btn-card.launch,
+body.light-mode .btn-card.launch {
+  background: #2f5fc4;
+  box-shadow: none;
+}
+
+.btn-card.launch:hover,
+body.light-mode .btn-card.launch:hover {
+  background: #274fa8;
+  transform: none;
+  box-shadow: none;
+}
+
+
+/* ==========================================================================
+   MONOCHROME DETAILS — monochrome primary action, grey second title line,
+   project addresses, Space Grotesk on English headings, and a
+   khatam star lattice behind the portrait.
+   ========================================================================== */
+
+/* English headings get a display face; Arabic keeps IBM Plex Sans Arabic */
+html:not([dir="rtl"]) .hero-title,
+html:not([dir="rtl"]) .section-title,
+html:not([dir="rtl"]) .project-title {
+  font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* Second title line: calm grey instead of a colour */
+.title-accent {
+  color: var(--text-muted);
+}
+
+/* Primary action is monochrome: light on dark, dark on light */
+.btn-primary,
+.hero-actions .btn-primary {
+  background: #f2f0ee;
+  color: #1c1917;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.btn-primary:hover,
+.hero-actions .btn-primary:hover {
+  background: #ffffff;
+  color: #0c0a09;
+  box-shadow: none;
+}
+
+body.light-mode .btn-primary,
+body.light-mode .hero-actions .btn-primary {
+  background: #1c1917;
+  color: #fafaf9;
+  box-shadow: none;
+}
+
+body.light-mode .btn-primary:hover,
+body.light-mode .hero-actions .btn-primary:hover {
+  background: #0c0a09;
+  color: #ffffff;
+}
+
+/* Small labels above the headline and sections in mono (Latin only; Arabic stays in its own face) */
+html:not([dir="rtl"]) .status-badge,
+html:not([dir="rtl"]) .section-pill {
+  font-family: var(--font-mono) !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+/* Where each project lives, like an address bar: green dot = running or published, hollow = source only */
+.project-address {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+/* The address is a left-to-right string, but in Arabic it sits at the start of the card like the rest */
+[dir="rtl"] .project-address {
+  justify-content: flex-end;
+}
+
+.project-address-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-address-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+
+.project-address.is-live .project-address-dot {
+  border-color: transparent;
+  background: #4cc38a;
+}
+
+body.light-mode .project-address.is-live .project-address-dot {
+  background: #16a34a;
+}
+
+/* A khatam (eight-pointed star) lattice in hairlines, radiating from behind the portrait and fading out */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='rgba%28231%2C229%2C228%2C0.12%29' stroke-width='1'%3E%3Cpath d='M32 32H64V64H32Z'/%3E%3Cpath d='M48 25.4L70.6 48L48 70.6L25.4 48Z'/%3E%3Cpath d='M48 25.4V0M70.6 48H96M48 70.6V96M25.4 48H0'/%3E%3Cpath d='M32 32L0 0M64 32L96 0M64 64L96 96M32 64L0 96'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+  background-position: center top;
+  opacity: 0.75; /* ≈ 9% line strength on desktop, same as light mode */
+  -webkit-mask-image: radial-gradient(circle at 72% 42%, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 52%);
+  mask-image: radial-gradient(circle at 72% 42%, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 52%);
+}
+
+[dir="rtl"] .hero-section::before {
+  -webkit-mask-image: radial-gradient(circle at 28% 42%, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 52%);
+  mask-image: radial-gradient(circle at 28% 42%, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 52%);
+}
+
+body.light-mode .hero-section::before {
+  opacity: 0.64; /* ≈ 9% on desktop */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='rgba%2828%2C25%2C23%2C0.14%29' stroke-width='1'%3E%3Cpath d='M32 32H64V64H32Z'/%3E%3Cpath d='M48 25.4L70.6 48L48 70.6L25.4 48Z'/%3E%3Cpath d='M48 25.4V0M70.6 48H96M48 70.6V96M25.4 48H0'/%3E%3Cpath d='M32 32L0 0M64 32L96 0M64 64L96 96M32 64L0 96'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* On phones the portrait is on top, centred, so the pattern sits behind it */
+/* Sized in pixels, not % of the (very tall) mobile hero, and about twice as strong as on desktop */
+@media (max-width: 900px) {
+  .hero-section::before,
+  [dir="rtl"] .hero-section::before {
+    opacity: 0.85;
+    background-position: center 40px;
+    -webkit-mask-image: radial-gradient(ellipse 360px 460px at 50% 300px, #000 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 360px 460px at 50% 300px, #000 35%, transparent 100%);
+  }
+
+  body.light-mode .hero-section::before {
+    opacity: 1;
+  }
+}
+
+
+/* Stats and the nav call-to-action follow the monochrome primary */
+.stat-number {
+  color: var(--text-main) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.nav-cta,
+body.light-mode .nav-cta {
+  background: #f2f0ee !important;
+  color: #1c1917 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.nav-cta:hover,
+body.light-mode .nav-cta:hover {
+  background: #ffffff !important;
+}
+
+body.light-mode .nav-cta {
+  background: #1c1917 !important;
+  color: #fafaf9 !important;
+}
+
+body.light-mode .nav-cta:hover {
+  background: #0c0a09 !important;
+}
+
+/* --- Hero secondary: the dev terminal, with its shortcut key --- */
+.hero-cli-btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.hero-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  margin-inline-start: 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(231, 229, 228, 0.16);
+  border-bottom-width: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: var(--text-dim);
+}
+
+body.light-mode .hero-kbd {
+  border-color: #d6d3d1;
+  background: #fafaf9;
+}
+
+/* --- Skills: grouped, each technology with its own mark --- */
+.skills-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.skills-head h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.skills-hint {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.skill-groups {
+  display: grid;
+  gap: 16px;
+}
+
+.skill-group {
+  display: grid;
+  gap: 8px;
+}
+
+.skill-group-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-pill.clickable {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.skill-icon {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+
+.skill-pill.clickable:hover .skill-icon,
+.skill-pill.clickable:focus-visible .skill-icon {
+  color: var(--brand, var(--accent-cyan));
+}
+
+@media (max-width: 768px) {
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .hero-kbd {
+    display: none; /* no keyboard on phones */
+  }
+}
+
+/* The second half of the title always starts its own line ("Software Engineer" / "& 3D Modeler") */
+.title-accent {
+  display: block;
+}
+
+/* Portrait card uses the site's card radius; the inner photo radius is outer minus the frame so the curves stay parallel */
+.avatar-3d-card {
+  border-radius: var(--radius-lg);
+}
+
+.card-face {
+  border-radius: calc(var(--radius-lg) - 0.6rem);
+}
+
+.avatar-tilt {
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 900px) {
+  .avatar-3d-card {
+    border-radius: var(--radius-lg);
+  }
+
+  .card-face {
+    border-radius: calc(var(--radius-lg) - 0.5rem);
+  }
+}
+
+/* --- Logo: the cut-out AI avatar rising from the bottom of a warm stone tile --- */
+.logo-avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #2a2724;
+}
+
+.logo-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.light-mode .logo-avatar {
+  background: #ece8e3;
+}
+
+
+/* Skill hover: a quiet tint of the technology's own colour on the border and surface, no lift or glow */
+.skill-pill.clickable {
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.skill-pill.clickable:hover,
+.skill-pill.clickable:focus-visible,
+body.light-mode .skill-pill.clickable:hover,
+body.light-mode .skill-pill.clickable:focus-visible {
+  background: color-mix(in srgb, var(--brand, var(--accent-cyan)) 9%, transparent) !important;
+  border-color: color-mix(in srgb, var(--brand, var(--accent-cyan)) 45%, transparent) !important;
+  box-shadow: none !important;
+  transform: none;
+}
+
+/* ==========================================================================
+   HERO PORTRAIT — front: the AI avatar without a background, standing on the page;
+   back: the real studio photo in its frame (the frame only shows when flipped)
+   ========================================================================== */
+.avatar-3d-card:not(.flipped),
+body.light-mode .avatar-3d-card:not(.flipped) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.card-face.face-ai,
+body.light-mode .card-face.face-ai {
+  background: transparent;
+  border-color: transparent;
+  overflow: visible;
+}
+
+.ai-cutout-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.card-face img.ai-cutout {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 108%;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+  transform: translateX(-50%);
+}
+
+/* soft ground shadow under the bust */
+.ai-cutout-wrap::after {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -14px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.5), transparent 70%);
+  z-index: -1;
+}
+
+body.light-mode .ai-cutout-wrap::after {
+  background: radial-gradient(ellipse at center, rgba(28, 25, 23, 0.22), transparent 70%);
+}
+
+/* The frame fades with the flip: it melts away while turning to the cut-out avatar and returns with the photo.
+   Solid frame colours (a gradient cannot be animated). */
+.avatar-3d-card {
+  background: #221f1c;
+  transition:
+    transform 0.75s cubic-bezier(0.2, 0.85, 0.32, 1.2),
+    background-color 0.45s var(--ease-out) 0.1s,
+    border-color 0.45s var(--ease-out) 0.1s,
+    box-shadow 0.45s var(--ease-out) 0.1s;
+}
+
+body.light-mode .avatar-3d-card {
+  background: #fbfaf8;
+}
+
+.avatar-3d-card:not(.flipped),
+body.light-mode .avatar-3d-card:not(.flipped) {
+  background-color: rgba(34, 31, 28, 0);
+}
+
+body.light-mode .avatar-3d-card:not(.flipped) {
+  background-color: rgba(251, 250, 248, 0);
 }

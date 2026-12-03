@@ -1,4 +1,4 @@
-import React, { useState, useLayoutEffect, useRef, useCallback } from 'react';
+import React, { useState, useLayoutEffect, useRef, useCallback, useEffect } from 'react';
 import { flushSync } from 'react-dom';
 import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
@@ -33,6 +33,19 @@ const PortfolioContent: React.FC = () => {
 
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
+
+  // The ` key (same physical key on Arabic layouts, where it types ذ) toggles the dev terminal, like a game console
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code !== 'Backquote' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName))) return;
+      e.preventDefault();
+      setIsTerminalOpen((open) => !open);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const [selectedSkillFilter, setSelectedSkillFilter] = useState<string | null>(null);
   const { active: activeSection, goTo } = useSectionNav();
 

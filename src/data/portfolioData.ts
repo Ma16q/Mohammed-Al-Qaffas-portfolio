@@ -66,7 +66,7 @@ export const projectsData: Project[] = [
     summaryAr: 'مشروع مادة هندسة البرمجيات (SWE) — منصة ذكية لصيانة وتتبع سجلات المركبات مبنية بـ Python و Flask و Docker و MongoDB. تتضمن خوارزميات ذكية للتنبؤ بمواعيد الصيانة الدورية، وخريطة تفاعلية لتحديد ورش الإصلاح القريبة عبر Leaflet.js و OpenStreetMap.',
     image: '/assets/images/project_motrilog_card.png',
     links: [
-      { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/Ma16q/MotriLog', type: 'launch' }
+      { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/Ma16q/MotriLog', type: 'outline' }
     ],
     techStack: ['Python 3.9+', 'Flask', 'MongoDB', 'Docker & Compose', 'Leaflet.js', 'OpenStreetMap', 'REST APIs', 'Telegram Bot Service'],
     highlights: [
@@ -99,7 +99,7 @@ export const projectsData: Project[] = [
     summaryAr: 'متجر إلكتروني حي ومتكامل لبطاقات ومفاتيح الألعاب الرقمية (ghos.shop) يتميز بنظام مصادقة ثنائية (2FA)، حماية الحسابات بالتحقق المزدوج من البريد، ورموز استعادة مؤقتة، وسلة مشتريات ذكية تنقل الجلسات تلقائيا.',
     image: '/assets/images/project_ghos_storefront.png',
     links: [
-      { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/Ma16q/ghos', type: 'launch' }
+      { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/Ma16q/ghos', type: 'outline' }
     ],
     techStack: ['PHP', 'MySQL', 'JavaScript', 'CSS3', 'Resend API', '2FA Engine', 'Apache'],
     highlights: [
@@ -192,24 +192,24 @@ export const projectsData: Project[] = [
       { text: 'Android', textAr: 'أندرويد', color: 'green' },
       { text: 'Java', textAr: 'جافا', color: 'default' },
       { text: 'Material 3', textAr: 'ماتيريال 3', color: 'cyan' },
-      { text: 'Streak Engine', textAr: 'عداد الحماس 🔥', color: 'pink' }
+      { text: 'Streak Engine', textAr: 'عداد الحماس', color: 'pink' }
     ],
-    summary: 'Fast-paced Android game built with Java & modern Material 3 Design components. Players test quick-thinking reflexes by identifying and tapping the higher number card, featuring streak counters (🔥) and touch animations.',
-    summaryAr: 'لعبة أندرويد تفاعلية سريعة مبنية بلغة Java ومكونات Material 3 Design الحديثة. يختبر اللاعبون سرعة بديهتهم باختيار الرقم الأكبر مع عداد الحماس المتتالي (Streak 🔥) وتغذية بصرية ولمسية تفاعلية.',
+    summary: 'Fast-paced Android game built with Java & modern Material 3 Design components. Players test quick-thinking reflexes by identifying and tapping the higher number card, featuring streak counters and touch animations.',
+    summaryAr: 'لعبة أندرويد تفاعلية سريعة مبنية بلغة Java ومكونات Material 3 Design الحديثة. يختبر اللاعبون سرعة بديهتهم باختيار الرقم الأكبر مع عداد الحماس المتتالي (Streak) وتغذية بصرية ولمسية تفاعلية.',
     image: '/assets/images/project_numbers_showcase.jpg',
     links: [
-      { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/Ma16q/Numbers-Game', type: 'launch' }
+      { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/Ma16q/Numbers-Game', type: 'outline' }
     ],
     techStack: ['Android Studio', 'Java SDK', 'Material 3 Components', 'ConstraintLayout', 'SharedPreferences', 'Gradle DSL'],
     highlights: [
       'Built natively for Android (API 24 to 37) utilizing Google Material 3 Design tokens',
-      'Real-time score tracking, streak multiplier counter (🔥), and persistent high scores via SharedPreferences',
+      'Real-time score tracking, streak multiplier counter, and persistent high scores via SharedPreferences',
       'Tactile card touch animations with color-coded feedback (green for correct, red for wrong)',
       'Edge-to-edge system insets handling and fully localized in Arabic and English'
     ],
     highlightsAr: [
       'تطبيق أصيل لنظام أندرويد (API 24 إلى 37) مبني بمكونات وتصميم Material 3 الحديث',
-      'احتساب فوري للنقاط مع عداد الحماس المتتالي (Streak 🔥) وحفظ تلقائي لأعلى رقم قياسي',
+      'احتساب فوري للنقاط مع عداد الحماس المتتالي (Streak) وحفظ تلقائي لأعلى رقم قياسي',
       'استجابة حركية تفاعلية للمس مع تغذية لونية (إطار أخضر للإجابة الصحيحة وأحمر للخاطئة)',
       'تصميم يمتد لكامل أطراف الشاشة (Edge-to-Edge) مع دعم ثنائي للغتين العربية والإنجليزية'
     ]
@@ -228,7 +228,7 @@ export const projectsData: Project[] = [
     summaryAr: 'مشروع استكشافي لمعمارية React الحديثة، إدارة الحالة عبر الـ Hooks، وتصميم المكونات التفاعلية القابلة لإعادة الاستخدام.',
     image: '/assets/images/project_react.jpg',
     links: [
-      { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/Ma16q/My-First-React', type: 'launch' }
+      { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/Ma16q/My-First-React', type: 'outline' }
     ],
     techStack: ['React', 'JavaScript (ES6+)', 'CSS Modules', 'React Hooks'],
     highlights: [
@@ -245,20 +245,20 @@ export const projectsData: Project[] = [
 ];
 
 export const skillsData: Skill[] = [
-  { name: 'Python', nameAr: 'بايثون', category: 'languages' },
-  { name: 'Java SDK', nameAr: 'جافا SDK', category: 'languages' },
-  { name: 'Node.js', nameAr: 'نود جي إس (Node.js)', category: 'languages' },
-  { name: 'React 19', nameAr: 'رياكت 19', category: 'frontend' },
-  { name: 'TypeScript', nameAr: 'تايب سكريبت', category: 'frontend' },
+  { name: 'Python', nameAr: 'Python', category: 'languages' },
+  { name: 'Java SDK', nameAr: 'Java', category: 'languages' },
+  { name: 'Node.js', nameAr: 'Node.js', category: 'languages' },
+  { name: 'React 19', nameAr: 'React 19', category: 'frontend' },
+  { name: 'TypeScript', nameAr: 'TypeScript', category: 'frontend' },
   { name: 'Tailwind CSS v4', nameAr: 'Tailwind CSS', category: 'frontend' },
-  { name: 'JavaScript (ES6+)', nameAr: 'جافاسكريبت', category: 'frontend' },
-  { name: 'HTML5 & Modern CSS', nameAr: 'HTML5 وتقنيات CSS الحديثة', category: 'frontend' },
-  { name: 'Android Studio', nameAr: 'أندرويد ستوديو', category: 'mobile' },
-  { name: 'Native Android (Java)', nameAr: 'تطوير أندرويد الأصيل (Java)', category: 'mobile' },
-  { name: 'RESTful APIs', nameAr: 'واجهات REST APIs', category: 'tools' },
-  { name: 'AI Integration', nameAr: 'دمج تقنيات الذكاء الاصطناعي (AI)', category: 'tools' },
-  { name: 'Git & Version Control', nameAr: 'Git وإدارة الإصدارات', category: 'tools' },
-  { name: 'Google Play Console', nameAr: 'نشر تطبيقات Google Play', category: 'mobile' }
+  { name: 'JavaScript (ES6+)', nameAr: 'JavaScript', category: 'frontend' },
+  { name: 'HTML5 & Modern CSS', nameAr: 'HTML و CSS', category: 'frontend' },
+  { name: 'Android Studio', nameAr: 'Android Studio', category: 'mobile' },
+  { name: 'Native Android (Java)', nameAr: 'Android (Java)', category: 'mobile' },
+  { name: 'RESTful APIs', nameAr: 'REST APIs', category: 'tools' },
+  { name: 'AI Integration', nameAr: 'دمج الذكاء الاصطناعي', category: 'tools' },
+  { name: 'Git & Version Control', nameAr: 'Git', category: 'tools' },
+  { name: 'Google Play Console', nameAr: 'Google Play Console', category: 'mobile' }
 ];
 
 export const experienceData: ExperienceItem[] = [
