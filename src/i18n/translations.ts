@@ -426,7 +426,7 @@ export const translations: Record<Language, Translations> = {
         rateSend: 'إرسال التقييم',
         rateThanks: 'شكراً لك — وصل تقييمك!',
         rateFailed: 'تعذّر إرسال التقييم الآن، حاول لاحقاً.',
-        rateNudge: 'رأيك يهمنا',
+        rateNudge: 'رأيك يهمني',
       },
     },
   },
