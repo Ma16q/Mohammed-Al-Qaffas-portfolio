@@ -2072,3 +2072,101 @@ body.light-mode .rate-nudge-btn:focus-visible,
 body.light-mode .rate-nudge-close:focus-visible {
   box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #0284c7;
 }
+
+/* ==========================================================================
+   CALMER BACKGROUND — fewer blue/purple washes so the site reads clean
+   ========================================================================== */
+body.light-mode {
+  --bg-gradient: radial-gradient(ellipse 80% 50% at 50% -8%, rgba(226, 232, 240, 0.7) 0%, transparent 70%), #f8fafc;
+}
+
+body.light-mode .ambient-glow::before {
+  display: none;
+}
+
+.glow-orb {
+  opacity: 0.4;
+}
+
+body.light-mode .glow-orb {
+  opacity: 0.16;
+}
+
+/* Halo behind the avatar card: a soft hint instead of a bright blue aura */
+.avatar-tilt::before {
+  opacity: 0.2;
+}
+
+body.light-mode .avatar-tilt::before {
+  opacity: 0.16;
+}
+
+/* ==========================================================================
+   LAPTOP SCREENS — keep the photo beside the title instead of sinking below the fold
+   ========================================================================== */
+@media (min-width: 901px) {
+  .hero-grid {
+    align-items: start;
+  }
+
+  /* Line the card up with the title, not with the middle of the whole text column */
+  .hero-visual {
+    margin-top: 3.25rem;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1440px) {
+  .hero-section {
+    padding-top: 8rem !important;
+    padding-bottom: 4.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 3.6vw, 3.1rem);
+  }
+
+  .avatar-card-container {
+    max-width: 330px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1280px) {
+  .container {
+    width: 86%;
+  }
+
+  .hero-grid {
+    gap: 3rem;
+  }
+}
+
+/* ==========================================================================
+   PHONES & SMALL TABLETS — more breathing room around and between blocks
+   ========================================================================== */
+@media (max-width: 768px) {
+  .container {
+    width: calc(100% - 3rem);
+  }
+
+  .hero-content {
+    gap: 1.5rem;
+  }
+
+  .hero-visual {
+    margin-bottom: 1.75rem;
+  }
+
+  .highlights-section {
+    padding: 1.5rem 0 4.5rem;
+  }
+
+  .projects-section,
+  .about-section,
+  .contact-section {
+    padding: 4.5rem 0 5.5rem;
+  }
+
+  .section-header {
+    margin-bottom: 2.75rem;
+  }
+}
