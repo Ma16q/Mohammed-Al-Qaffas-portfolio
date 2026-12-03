@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion, useSpring } from 'motion/react';
-import { ArrowDown, Code2, UserCheck, Terminal, RefreshCw, Box, FileDown, ExternalLink } from "lucide-react";
+import { ArrowDown, Code2, Terminal, RefreshCw, Box, FileDown, ExternalLink } from "lucide-react";
 import { useLanguage } from '../context/LanguageContext';
 import { useTypewriter } from '../hooks/useTypewriter';
 import { Magnetic } from './Magnetic';
@@ -25,7 +25,7 @@ const riseInBlur = {
 } as const;
 
 const tiltSpring = { stiffness: 150, damping: 16, mass: 0.6 };
-const MAX_AVATAR_TILT = 10;
+const MAX_AVATAR_TILT = 6;
 
 export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
   const [isFlipped, setIsFlipped] = useState(false);
@@ -185,34 +185,30 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
                   role="button"
                   tabIndex={0}
                   aria-pressed={isFlipped}
-                  title="Click to flip between 3D avatar and personal photo"
+                  title="Click to flip between personal photo and 3D avatar"
                 >
-                  {/* Front Face: 3D Avatar */}
-                  <div className="card-face face-3d">
+                  {/* Front Face: Real Photo (default) — no label, the photo speaks for itself */}
+                  <div className="card-face face-front">
+                    <img
+                      src="/assets/images/mohammed_real_hero.jpg"
+                      alt="Mohamed Ahmed - Personal Photo"
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                    />
+                  </div>
+
+                  {/* Back Face: 3D Avatar */}
+                  <div className="card-face face-back">
                     <img
                       src="/assets/images/mohammed_3d_2.jpg"
                       alt="Mohamed 3D Avatar"
-                      loading="eager"
-                      fetchPriority="high"
+                      loading="lazy"
                       decoding="async"
                     />
                     <div className="floating-glass-tag">
                       <Box size={13} />
                       <span>{t.hero.flipFrontTag}</span>
-                    </div>
-                  </div>
-
-                  {/* Back Face: Real Photo */}
-                  <div className="card-face face-real">
-                    <img
-                      src="/assets/images/mohammed_real.jpg"
-                      alt="Mohamed Ahmed - Personal Photo"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="floating-glass-tag real-tag">
-                      <UserCheck size={13} />
-                      <span>{t.hero.flipBackTag}</span>
                     </div>
                   </div>
                 </div>
@@ -232,7 +228,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
                   >
                     <RefreshCw size={14} className="flip-icon" />
                   </motion.span>
-                  <span>{isFlipped ? t.hero.flipShow3d : t.hero.flipShowReal}</span>
+                  <span>{isFlipped ? t.hero.flipShowReal : t.hero.flipShow3d}</span>
                 </button>
               </div>
             </div>

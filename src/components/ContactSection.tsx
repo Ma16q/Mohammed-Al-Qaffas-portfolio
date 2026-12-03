@@ -217,10 +217,10 @@ export const ContactSection: React.FC = () => {
             animate={isHighlighted ? {
               scale: [1, 1.025, 0.995, 1],
               boxShadow: [
-                '0 0 0 0 rgba(56, 189, 248, 0)',
-                '0 0 45px 12px rgba(56, 189, 248, 0.65), 0 0 0 2px rgba(56, 189, 248, 0.9)',
-                '0 0 20px 4px rgba(168, 85, 247, 0.4)',
-                '0 0 0 0 rgba(56, 189, 248, 0)'
+                '0 0 0 0 rgba(124, 159, 217, 0)',
+                '0 0 45px 12px rgba(124, 159, 217, 0.65), 0 0 0 2px rgba(124, 159, 217, 0.9)',
+                '0 0 20px 4px rgba(79, 123, 209, 0.4)',
+                '0 0 0 0 rgba(124, 159, 217, 0)'
               ]
             } : undefined}
             transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
@@ -399,7 +399,7 @@ export const ContactSection: React.FC = () => {
               </FormField>
 
               {notice && (
-                <div style={{ fontSize: '0.85rem', color: '#38bdf8', marginBottom: '0.5rem', lineHeight: 1.5 }}>
+                <div style={{ fontSize: '0.85rem', color: '#7c9fd9', marginBottom: '0.5rem', lineHeight: 1.5 }}>
                   {notice}
                 </div>
               )}

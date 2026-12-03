@@ -27,7 +27,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspect }) 
             <img src={project.appIcon} alt={`${title} - App Icon`} className="app-icon-img" loading="lazy" />
           </div>
           <div className="holo-badge" style={{ top: '0.75rem', left: isAr ? 'auto' : '0.75rem', right: isAr ? '0.75rem' : 'auto' }}>
-            <span className="holo-radar-dot" style={{ background: isSunan ? '#10b981' : '#38bdf8' }}></span>
+            <span className="holo-radar-dot" style={{ background: isSunan ? '#10b981' : '#7c9fd9' }}></span>
             <span>{t.projects.appBadge}</span>
           </div>
         </div>

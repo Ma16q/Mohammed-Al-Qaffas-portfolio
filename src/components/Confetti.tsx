@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 
-const COLORS = ['#38bdf8', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981'];
+const COLORS = ['#7c9fd9', '#4f7bd1', '#4f7bd1', '#f59e0b', '#10b981'];
 const PIECES = 22;
 
 interface Piece {

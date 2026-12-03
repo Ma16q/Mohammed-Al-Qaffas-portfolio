@@ -36,7 +36,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
             ? '🚀 طرفية المطور الهندسية لمحمد القفاص [v2.4.0]'
             : '🚀 Mohamed Al-Qaffas (Ma16q) Developer Interactive Terminal [v2.4.0]'}
         </p>
-        <p style={{ color: '#94a3b8', marginTop: '0.35rem', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.35rem' }}>
+        <p style={{ color: '#a8a29e', marginTop: '0.35rem', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.35rem' }}>
           {isAr ? (
             <>
               <span>اكتب</span>
@@ -160,16 +160,16 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
             {isAr ? 'قائمة الأوامر الهندسية المتاحة:' : 'Available Engineering Commands:'}
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.4rem', marginTop: '0.4rem' }}>
-            <p>• <span style={{ color: '#38bdf8', fontWeight: 600 }}>projects / مشاريع</span> : <span style={{ color: '#cbd5e1' }}>{isAr ? 'عرض كافة المشاريع الهندسية' : 'List all engineering projects'}</span></p>
-            <p>• <span style={{ color: '#38bdf8', fontWeight: 600 }}>skills / مهارات</span> : <span style={{ color: '#cbd5e1' }}>{isAr ? 'عرض المهارات والتقنيات' : 'Display technical engineering stack'}</span></p>
-            <p>• <span style={{ color: '#38bdf8', fontWeight: 600 }}>play / تطبيقات</span> : <span style={{ color: '#cbd5e1' }}>{isAr ? 'تطبيقات Google Play الرسمية' : 'Google Play published applications'}</span></p>
-            <p>• <span style={{ color: '#38bdf8', fontWeight: 600 }}>bio / من انا</span> : <span style={{ color: '#cbd5e1' }}>{isAr ? 'نبذة عن محمد القفاص والتدريب' : 'Developer bio, training & IAU'}</span></p>
-            <p>• <span style={{ color: '#38bdf8', fontWeight: 600 }}>training / تدريب</span> : <span style={{ color: '#cbd5e1' }}>{isAr ? 'تفاصيل التدريب الميداني المهني' : 'Software engineering COOP training'}</span></p>
-            <p>• <span style={{ color: '#38bdf8', fontWeight: 600 }}>contact / تواصل</span> : <span style={{ color: '#cbd5e1' }}>{isAr ? 'قنوات التواصل وروابط LinkedIn' : 'LinkedIn & official contact'}</span></p>
-            <p>• <span style={{ color: '#e1306c', fontWeight: 600 }}>insta / انستقرام</span> : <span style={{ color: '#cbd5e1' }}>{isAr ? 'حساب Instagram الرسمي' : 'Official Instagram profile'}</span></p>
-            <p>• <span style={{ color: '#38bdf8', fontWeight: 600 }}>theme light / dark</span> : <span style={{ color: '#cbd5e1' }}>{isAr ? 'تبديل المظهر' : 'Toggle theme'}</span></p>
-            <p>• <span style={{ color: '#38bdf8', fontWeight: 600 }}>clear / مسح</span> : <span style={{ color: '#cbd5e1' }}>{isAr ? 'إعادة ضبط الشاشة' : 'Reset terminal log'}</span></p>
-            <p>• <span style={{ color: '#38bdf8', fontWeight: 600 }}>exit / خروج</span> : <span style={{ color: '#cbd5e1' }}>{isAr ? 'إغلاق الطرفية' : 'Close terminal window'}</span></p>
+            <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>projects / مشاريع</span> : <span style={{ color: '#d6d3d1' }}>{isAr ? 'عرض كافة المشاريع الهندسية' : 'List all engineering projects'}</span></p>
+            <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>skills / مهارات</span> : <span style={{ color: '#d6d3d1' }}>{isAr ? 'عرض المهارات والتقنيات' : 'Display technical engineering stack'}</span></p>
+            <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>play / تطبيقات</span> : <span style={{ color: '#d6d3d1' }}>{isAr ? 'تطبيقات Google Play الرسمية' : 'Google Play published applications'}</span></p>
+            <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>bio / من انا</span> : <span style={{ color: '#d6d3d1' }}>{isAr ? 'نبذة عن محمد القفاص والتدريب' : 'Developer bio, training & IAU'}</span></p>
+            <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>training / تدريب</span> : <span style={{ color: '#d6d3d1' }}>{isAr ? 'تفاصيل التدريب الميداني المهني' : 'Software engineering COOP training'}</span></p>
+            <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>contact / تواصل</span> : <span style={{ color: '#d6d3d1' }}>{isAr ? 'قنوات التواصل وروابط LinkedIn' : 'LinkedIn & official contact'}</span></p>
+            <p>• <span style={{ color: '#e1306c', fontWeight: 600 }}>insta / انستقرام</span> : <span style={{ color: '#d6d3d1' }}>{isAr ? 'حساب Instagram الرسمي' : 'Official Instagram profile'}</span></p>
+            <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>theme light / dark</span> : <span style={{ color: '#d6d3d1' }}>{isAr ? 'تبديل المظهر' : 'Toggle theme'}</span></p>
+            <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>clear / مسح</span> : <span style={{ color: '#d6d3d1' }}>{isAr ? 'إعادة ضبط الشاشة' : 'Reset terminal log'}</span></p>
+            <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>exit / خروج</span> : <span style={{ color: '#d6d3d1' }}>{isAr ? 'إغلاق الطرفية' : 'Close terminal window'}</span></p>
           </div>
         </div>
       );
@@ -184,9 +184,9 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
             const pTitle = isAr && p.titleAr ? p.titleAr : p.title;
             const pSumm = isAr && p.summaryAr ? p.summaryAr : p.summary;
             return (
-              <div key={p.id} style={{ margin: '0.4rem 0', paddingLeft: '0.5rem', borderLeft: '2px solid rgba(56, 189, 248, 0.4)' }}>
-                <p style={{ color: '#f8fafc', fontWeight: 600 }}>• {pTitle} <span style={{ fontSize: '0.78rem', color: '#38bdf8' }}>[{p.category}]</span></p>
-                <p style={{ color: '#cbd5e1', fontSize: '0.87rem', lineHeight: '1.5', marginTop: '0.15rem' }}>{pSumm}</p>
+              <div key={p.id} style={{ margin: '0.4rem 0', paddingLeft: '0.5rem', borderLeft: '2px solid rgba(124, 159, 217, 0.4)' }}>
+                <p style={{ color: '#fafaf9', fontWeight: 600 }}>• {pTitle} <span style={{ fontSize: '0.78rem', color: '#7c9fd9' }}>[{p.category}]</span></p>
+                <p style={{ color: '#d6d3d1', fontSize: '0.87rem', lineHeight: '1.5', marginTop: '0.15rem' }}>{pSumm}</p>
               </div>
             );
           })}
@@ -199,10 +199,10 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
           <p style={{ color: 'var(--accent-cyan)', fontWeight: 'bold' }}>
             {isAr ? 'المهارات الهندسية وحزم التطوير:' : 'Technical Engineering Stack:'}
           </p>
-          <p>• <span style={{ color: '#38bdf8', fontWeight: 600 }}>{isAr ? 'اللغات:' : 'Languages:'}</span> <span style={{ color: '#cbd5e1' }}>Python, Java SDK, TypeScript, JavaScript (ES6+), HTML5/CSS3</span></p>
-          <p>• <span style={{ color: '#38bdf8', fontWeight: 600 }}>{isAr ? 'تطبيقات الجوال:' : 'Mobile Apps:'}</span> <span style={{ color: '#cbd5e1' }}>Android Studio (Native Java), Material 3, Android SDK</span></p>
-          <p>• <span style={{ color: '#38bdf8', fontWeight: 600 }}>{isAr ? 'الويب وثلاثي الأبعاد:' : '3D & WebGL:'}</span> <span style={{ color: '#cbd5e1' }}>React 19, Three.js, WebGL Shaders, Blender 3D, GLTF/DRACO</span></p>
-          <p>• <span style={{ color: '#38bdf8', fontWeight: 600 }}>{isAr ? 'الأنظمة والسحابة:' : 'Cloud & DevOps:'}</span> <span style={{ color: '#cbd5e1' }}>Git & GitHub, Google Play Console, VS Code, Vercel</span></p>
+          <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>{isAr ? 'اللغات:' : 'Languages:'}</span> <span style={{ color: '#d6d3d1' }}>Python, Java SDK, TypeScript, JavaScript (ES6+), HTML5/CSS3</span></p>
+          <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>{isAr ? 'تطبيقات الجوال:' : 'Mobile Apps:'}</span> <span style={{ color: '#d6d3d1' }}>Android Studio (Native Java), Material 3, Android SDK</span></p>
+          <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>{isAr ? 'الويب وثلاثي الأبعاد:' : '3D & WebGL:'}</span> <span style={{ color: '#d6d3d1' }}>React 19, Three.js, WebGL Shaders, Blender 3D, GLTF/DRACO</span></p>
+          <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>{isAr ? 'الأنظمة والسحابة:' : 'Cloud & DevOps:'}</span> <span style={{ color: '#d6d3d1' }}>Git & GitHub, Google Play Console, VS Code, Vercel</span></p>
         </div>
       );
     }
@@ -213,10 +213,10 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
             {isAr ? 'التطبيقات المنشورة على متجر Google Play:' : 'Published Google Play Applications:'}
           </p>
           <p style={{ marginTop: '0.3rem' }}>
-            1. <strong style={{ color: '#f8fafc' }}>{isAr ? 'مستحبات وسنن' : 'Mustahabbat Wa Sunan'}</strong>: <span style={{ color: '#cbd5e1' }}>{isAr ? 'تطبيق شامل للأذكار والسنن اليومية بأداء Native خفيف وخيارات قراءة مخصصة.' : 'Islamic Sunnah habits & manners tracker with lightweight native performance.'}</span>
+            1. <strong style={{ color: '#fafaf9' }}>{isAr ? 'مستحبات وسنن' : 'Mustahabbat Wa Sunan'}</strong>: <span style={{ color: '#d6d3d1' }}>{isAr ? 'تطبيق شامل للأذكار والسنن اليومية بأداء Native خفيف وخيارات قراءة مخصصة.' : 'Islamic Sunnah habits & manners tracker with lightweight native performance.'}</span>
           </p>
           <p style={{ marginTop: '0.3rem' }}>
-            2. <strong style={{ color: '#f8fafc' }}>{isAr ? 'مسبحتي (Digital Tasbih)' : 'Musbihati (Digital Tasbih)'}</strong>: <span style={{ color: '#cbd5e1' }}>{isAr ? 'محاكاة واقعية لخاتم التسبيح الذكي مع اهتزاز لمسي وحفظ تلقائي.' : 'Smart digital tasbih simulated as a portable tally ring with haptic feedback.'}</span>
+            2. <strong style={{ color: '#fafaf9' }}>{isAr ? 'مسبحتي (Digital Tasbih)' : 'Musbihati (Digital Tasbih)'}</strong>: <span style={{ color: '#d6d3d1' }}>{isAr ? 'محاكاة واقعية لخاتم التسبيح الذكي مع اهتزاز لمسي وحفظ تلقائي.' : 'Smart digital tasbih simulated as a portable tally ring with haptic feedback.'}</span>
           </p>
         </div>
       );
@@ -258,11 +258,11 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
     else if (lower === 'contact' || lower === 'تواصل' || lower === 'اتصال') {
       output = (
         <div>
-          <p style={{ color: '#38bdf8', fontWeight: 'bold' }}>
+          <p style={{ color: '#7c9fd9', fontWeight: 'bold' }}>
             {isAr ? 'قنوات التواصل الرسمية:' : 'Official Contact Channels:'}
           </p>
-          <p>• LinkedIn: <a href="https://www.linkedin.com/in/ma16q/" target="_blank" rel="noreferrer" style={{ color: '#38bdf8', textDecoration: 'underline' }}>linkedin.com/in/ma16q</a></p>
-          <p>• GitHub: <a href="https://github.com/Ma16q" target="_blank" rel="noreferrer" style={{ color: '#38bdf8', textDecoration: 'underline' }}>github.com/Ma16q</a></p>
+          <p>• LinkedIn: <a href="https://www.linkedin.com/in/ma16q/" target="_blank" rel="noreferrer" style={{ color: '#7c9fd9', textDecoration: 'underline' }}>linkedin.com/in/ma16q</a></p>
+          <p>• GitHub: <a href="https://github.com/Ma16q" target="_blank" rel="noreferrer" style={{ color: '#7c9fd9', textDecoration: 'underline' }}>github.com/Ma16q</a></p>
           <p>• Instagram: <a href="https://www.instagram.com/dev_m.qaffas/" target="_blank" rel="noreferrer" style={{ color: '#e1306c', textDecoration: 'underline' }}>@dev_m.qaffas</a></p>
           <p>• Email: mohammed.alqaffas1@gmail.com</p>
         </div>
@@ -270,7 +270,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
     }
     else if (lower === 'theme dark' || lower === 'dark' || lower === 'مظلم') {
       if (onToggleTheme) onToggleTheme('dark');
-      output = <p style={{ color: '#38bdf8' }}>{isAr ? 'تم تفعيل الوضع الليلي' : 'Dark Mode Activated'}</p>;
+      output = <p style={{ color: '#7c9fd9' }}>{isAr ? 'تم تفعيل الوضع الليلي' : 'Dark Mode Activated'}</p>;
     }
     else if (lower === 'theme light' || lower === 'light' || lower === 'مضيء' || lower === 'نهاري') {
       if (onToggleTheme) onToggleTheme('light');
@@ -278,7 +278,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
     }
     else if (lower === 'theme toggle' || lower === 'ثيم') {
       if (onToggleTheme) onToggleTheme();
-      output = <p style={{ color: '#38bdf8' }}>{isAr ? 'تم تبديل المظهر بنجاح' : 'Theme toggled successfully'}</p>;
+      output = <p style={{ color: '#7c9fd9' }}>{isAr ? 'تم تبديل المظهر بنجاح' : 'Theme toggled successfully'}</p>;
     }
     else if (lower === 'exit' || lower === 'خروج' || lower === 'اغلاق' || lower === 'إغلاق') {
       onClose();
@@ -328,7 +328,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
             <CheckCircle size={14} />
             <span>{t.terminal.aiTitle}</span>
           </p>
-          <p style={{ color: '#f1f5f9' }}>{aiResponse}</p>
+          <p style={{ color: '#f5f5f4' }}>{aiResponse}</p>
         </div>
       );
     }
@@ -392,10 +392,10 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
                 <div key={idx} style={{ marginBottom: '0.85rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent-cyan)' }}>
                     <span>➜</span>
-                    <span style={{ color: '#818cf8' }}>~</span>
-                    <strong style={{ color: '#f8fafc' }}>{item.command}</strong>
+                    <span style={{ color: '#a9c0e8' }}>~</span>
+                    <strong style={{ color: '#fafaf9' }}>{item.command}</strong>
                   </div>
-                  <div style={{ marginTop: '0.25rem', paddingLeft: isAr ? '0' : '1rem', paddingRight: isAr ? '1rem' : '0', color: '#cbd5e1' }}>
+                  <div style={{ marginTop: '0.25rem', paddingLeft: isAr ? '0' : '1rem', paddingRight: isAr ? '1rem' : '0', color: '#d6d3d1' }}>
                     {item.output}
                   </div>
                 </div>
@@ -404,7 +404,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
               {/* Prompt line */}
               <form onSubmit={handleFormSubmit} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.5rem' }}>
                 <span style={{ color: 'var(--accent-cyan)' }}>➜</span>
-                <span style={{ color: '#818cf8' }}>~</span>
+                <span style={{ color: '#a9c0e8' }}>~</span>
                 <input
                   ref={inputRef}
                   type="text"
