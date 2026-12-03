@@ -290,45 +290,6 @@ body.light-mode .nav-pill::after {
   box-shadow: 0 0 8px rgba(37, 99, 235, 0.6);
 }
 
-/* Language switch: a single thumb slides between the two equal segments */
-.lang-segments {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  isolation: isolate;
-}
-
-.lang-segment-btn.active,
-body.light-mode .lang-segment-btn.active {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-}
-
-.lang-thumb {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: -1;
-  width: 50%;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(168, 85, 247, 0.32));
-  border: 1px solid rgba(56, 189, 248, 0.48);
-  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.25);
-  transition: transform 0.45s var(--ease-spring);
-}
-
-.lang-segments.is-ar .lang-thumb {
-  transform: translateX(100%);
-}
-
-body.light-mode .lang-thumb {
-  background: linear-gradient(135deg, #0284c7, #7c3aed);
-  border-color: #0284c7;
-  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
-}
-
 /* --- 6. HERO: TYPEWRITER LINE + LIVING AVATAR --- */
 .hero-typed {
   display: flex;
@@ -2168,5 +2129,90 @@ body.light-mode .avatar-tilt::before {
 
   .section-header {
     margin-bottom: 2.75rem;
+  }
+}
+
+/* ==========================================================================
+   LANGUAGE TOGGLE — one quiet pill: globe + the language you'd switch to
+   ========================================================================== */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 36px;
+  padding: 0 0.8rem 0 0.65rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  font: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+  direction: ltr; /* globe always on the left, whatever the page direction */
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.lang-toggle:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.lang-toggle-globe {
+  display: grid;
+  color: var(--accent-cyan);
+}
+
+/* Fixed-size window the label slides through */
+.lang-toggle-label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 2.1rem;
+  height: 1.3rem;
+  overflow: hidden;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.lang-toggle-label > span {
+  grid-area: 1 / 1;
+}
+
+.lang-toggle-label > span[lang="ar"] {
+  font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+  letter-spacing: 0;
+  font-size: 0.82rem;
+}
+
+.lang-toggle:focus-visible {
+  outline: none !important; /* beats the global :focus-visible:not(...) rule */
+  box-shadow: 0 0 0 2px var(--bg-dark), 0 0 0 4px var(--accent-cyan);
+}
+
+body.light-mode .lang-toggle {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+
+body.light-mode .lang-toggle:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+body.light-mode .lang-toggle-globe {
+  color: #0284c7;
+}
+
+body.light-mode .lang-toggle:focus-visible {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #0284c7;
+}
+
+@media (max-width: 768px) {
+  .lang-toggle {
+    height: 34px;
+    padding: 0 0.65rem 0 0.55rem;
   }
 }

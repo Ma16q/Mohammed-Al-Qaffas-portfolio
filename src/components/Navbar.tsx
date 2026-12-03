@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, useMotionValueEvent, useScroll } from 'motion/react';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { Globe, Send, FileDown } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { ThemeToggle, type ThemeOrigin } from './ThemeToggle';
@@ -16,6 +16,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, onOpenTerminal, activeSection, onNavigate }) => {
   const { language, setLanguage, t } = useLanguage();
+  const nextLanguage = language === 'ar' ? 'en' : 'ar';
   const [isScrolled, setIsScrolled] = useState(false);
 
   const { scrollY } = useScroll();
@@ -75,34 +76,37 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, onOpenTerm
         </ul>
 
         <div className="nav-actions-group">
-          {/* Luxury Segmented Language Switcher */}
-          <div className="premium-lang-switch" role="group" aria-label="Select Language">
-            <div className="lang-globe-icon-wrap" title="Language Selector">
-              <Globe size={13} className="lang-globe-icon" />
-            </div>
-            {/* One thumb slides between the two segments */}
-            <div className={`lang-segments is-${language}`}>
-              <span className="lang-thumb" aria-hidden="true"></span>
-              <button
-                type="button"
-                className={`lang-segment-btn ${language === 'en' ? 'active' : ''}`}
-                onClick={() => setLanguage('en')}
-                title="Switch to English"
-                aria-pressed={language === 'en'}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                className={`lang-segment-btn ${language === 'ar' ? 'active' : ''}`}
-                onClick={() => setLanguage('ar')}
-                title="التحويل للغة العربية"
-                aria-pressed={language === 'ar'}
-              >
-                عربي
-              </button>
-            </div>
-          </div>
+          {/* Language toggle: one pill showing the language you'd switch to; the globe turns on each switch */}
+          <button
+            type="button"
+            className="lang-toggle"
+            onClick={() => setLanguage(nextLanguage)}
+            title={nextLanguage === 'en' ? 'Switch to English' : 'التحويل للغة العربية'}
+            aria-label={nextLanguage === 'en' ? 'Switch to English' : 'التحويل للغة العربية'}
+          >
+            <motion.span
+              className="lang-toggle-globe"
+              animate={{ rotate: language === 'ar' ? 0 : 180 }}
+              transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+              aria-hidden="true"
+            >
+              <Globe size={15} />
+            </motion.span>
+            <span className="lang-toggle-label">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={nextLanguage}
+                  lang={nextLanguage}
+                  initial={{ y: '120%', opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: '-120%', opacity: 0 }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                >
+                  {nextLanguage === 'en' ? 'EN' : 'عربي'}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          </button>
 
           {/* Interactive Developer CLI */}
           {onOpenTerminal && (
