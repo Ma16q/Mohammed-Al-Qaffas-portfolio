@@ -2950,11 +2950,11 @@ body.light-mode .skill-pill.clickable:focus-visible {
 }
 
 /* ==========================================================================
-   HERO PORTRAIT — front: the AI avatar without a background, standing on the page;
-   back: the real studio photo in its frame (the frame only shows when flipped)
+   HERO PORTRAIT — front (default): the real studio photo in its frame;
+   back: the AI avatar without a background (the frame fades away when flipped)
    ========================================================================== */
-.avatar-3d-card:not(.flipped),
-body.light-mode .avatar-3d-card:not(.flipped) {
+.avatar-3d-card.flipped,
+body.light-mode .avatar-3d-card.flipped {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
@@ -3015,11 +3015,11 @@ body.light-mode .avatar-3d-card {
   background: #fbfaf8;
 }
 
-.avatar-3d-card:not(.flipped),
-body.light-mode .avatar-3d-card:not(.flipped) {
+.avatar-3d-card.flipped,
+body.light-mode .avatar-3d-card.flipped {
   background-color: rgba(34, 31, 28, 0);
 }
 
-body.light-mode .avatar-3d-card:not(.flipped) {
+body.light-mode .avatar-3d-card.flipped {
   background-color: rgba(251, 250, 248, 0);
 }

@@ -276,7 +276,7 @@ export const ContactSection: React.FC = () => {
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', minWidth: 0 }}>
                     <span className="channel-label">{t.contact.emailLabel}</span>
-                    <strong className="channel-val">{EMAIL_USER}@<wbr />{EMAIL_DOMAIN}</strong>
+                    <strong className="channel-val"><bdi dir="ltr">{EMAIL_USER}@<wbr />{EMAIL_DOMAIN}</bdi></strong>
                   </div>
                   <span className={`channel-action ${copied ? 'is-copied' : ''}`}>
                     <AnimatePresence mode="wait" initial={false}>
@@ -309,7 +309,7 @@ export const ContactSection: React.FC = () => {
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem', minWidth: 0, flex: 1, overflow: 'hidden' }}>
                       <span className="channel-label">{isAr ? 'جيت هب' : 'GitHub'}</span>
-                      <strong className="channel-val text-truncate" title="github.com/Ma16q">Ma16q</strong>
+                      <strong className="channel-val text-truncate" title="github.com/Ma16q"><bdi dir="ltr">Ma16q</bdi></strong>
                     </div>
                     <span className="channel-action">
                       <ExternalLink size={14} />
@@ -330,7 +330,7 @@ export const ContactSection: React.FC = () => {
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem', minWidth: 0, flex: 1, overflow: 'hidden' }}>
                       <span className="channel-label">{isAr ? 'انستقرام' : 'Instagram'}</span>
-                      <strong className="channel-val text-truncate" title="@dev_m.qaffas">@dev_m.qaffas</strong>
+                      <strong className="channel-val text-truncate" title="@dev_m.qaffas"><bdi dir="ltr">@dev_m.qaffas</bdi></strong>
                     </div>
                     <span className="channel-action">
                       <ExternalLink size={14} />

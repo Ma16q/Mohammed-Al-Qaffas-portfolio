@@ -1630,13 +1630,14 @@ body.light-mode .about-side-box::before {
   flex-shrink: 0;
 }
 
+/* labels sit at 0 tracking: spaced-out letters looked loose at phone sizes */
 .channel-label {
   display: block;
   margin-bottom: 0.2rem;
   font-size: 0.8rem;
   color: var(--text-muted);
   text-transform: none;
-  letter-spacing: 0.5px;
+  letter-spacing: 0;
 }
 
 .channel-val {

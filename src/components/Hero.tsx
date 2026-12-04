@@ -144,30 +144,30 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
                   role="button"
                   tabIndex={0}
                   aria-pressed={isFlipped}
-                  title="Click to flip between the 3D avatar and the personal photo"
+                  title="Click to flip between the personal photo and the 3D avatar"
                 >
-                  {/* Front Face: the AI avatar without a background, standing on the page (no frame) */}
-                  <div className="card-face face-front face-ai">
+                  {/* Front Face (default): the real studio photo, in its frame */}
+                  <div className="card-face face-front">
+                    <img
+                      src="/assets/images/mohammed_real_hero.jpg"
+                      alt="Mohamed Ahmed - Personal Photo"
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                    />
+                  </div>
+
+                  {/* Back Face: the AI avatar without a background; the frame fades away as the card turns */}
+                  <div className="card-face face-back face-ai">
                     <div className="ai-cutout-wrap">
                       <img
                         className="ai-cutout"
                         src="/assets/images/avatar-cutout.webp"
                         alt="Mohamed 3D Avatar"
-                        loading="eager"
-                        fetchPriority="high"
+                        loading="lazy"
                         decoding="async"
                       />
                     </div>
-                  </div>
-
-                  {/* Back Face: the real studio photo, in its frame */}
-                  <div className="card-face face-back">
-                    <img
-                      src="/assets/images/mohammed_real_hero.jpg"
-                      alt="Mohamed Ahmed - Personal Photo"
-                      loading="lazy"
-                      decoding="async"
-                    />
                   </div>
                 </div>
               </motion.div>
@@ -186,7 +186,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
                   >
                     <RefreshCw size={14} className="flip-icon" />
                   </motion.span>
-                  <span>{isFlipped ? t.hero.flipShow3d : t.hero.flipShowReal}</span>
+                  <span>{isFlipped ? t.hero.flipShowReal : t.hero.flipShow3d}</span>
                 </button>
               </div>
             </div>
