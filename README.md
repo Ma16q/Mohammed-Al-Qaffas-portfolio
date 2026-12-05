@@ -20,7 +20,7 @@
 
 ## 🌟 Overview
 
-A state-of-the-art, high-performance web engineering portfolio built with **React 19**, **TypeScript**, **Tailwind CSS v4**, **Motion**, and pure **Vanilla CSS Glassmorphism**. Designed to showcase authentic native Android applications on Google Play, EdTech training platforms (Capsule Tahawul), SWE platforms (MotriLog), production e-commerce (ghos), and an embedded interactive CLI developer terminal with real-time feedback and instant email notification pipelines.
+A bilingual (Arabic / English) engineering portfolio built with **React 19**, **TypeScript**, **Tailwind CSS v4** and **Motion**, with a calm studio-style design: warm neutrals, one ink-blue accent and an eight-pointed khatam lattice. Designed to showcase authentic native Android applications on Google Play, EdTech training platforms (Capsule Tahawul), SWE platforms (MotriLog), production e-commerce (ghos), and an embedded interactive CLI developer terminal with real-time feedback and instant email notification pipelines.
 
 ---
 
@@ -28,7 +28,7 @@ A state-of-the-art, high-performance web engineering portfolio built with **Reac
 
 <div align="center">
 
-### 1. Hero Showcase & Interactive 3D Avatar
+### 1. Hero: Studio Portrait & Flip-Side 3D Avatar
 ![Portfolio Hero Section](docs/screenshots/hero_preview.png)
 
 <br/>
@@ -59,7 +59,7 @@ A state-of-the-art, high-performance web engineering portfolio built with **Reac
 [![Three.js](https://img.shields.io/badge/Three.js_WebGL-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org)
 [![Motion](https://img.shields.io/badge/Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)](https://motion.dev)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3_Glassmorphism-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 
 ### 📱 Mobile Engineering
 [![Android](https://img.shields.io/badge/Android_SDK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
