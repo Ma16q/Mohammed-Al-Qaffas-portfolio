@@ -44,7 +44,7 @@ A bilingual (Arabic / English) engineering portfolio built with **React 19**, **
 <br/>
 
 ### 4. Live Rating Dock & Instant Email Notification Delivery Proof
-![Live Rating Instant Email Delivery Proof](docs/screenshots/email_notification_proof.jpg)
+<img src="docs/screenshots/email_notification_phone.png" alt="A real rating from the site arriving by email, shown on a phone" width="300" />
 
 </div>
 
@@ -52,11 +52,10 @@ A bilingual (Arabic / English) engineering portfolio built with **React 19**, **
 
 ## 🛠️ Tech Stack & Engineering Tools
 
-### 🌐 Frontend & WebGL
+### 🌐 Frontend
 [![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript_5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite_6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
-[![Three.js](https://img.shields.io/badge/Three.js_WebGL-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org)
 [![Motion](https://img.shields.io/badge/Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)](https://motion.dev)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
@@ -81,7 +80,6 @@ A bilingual (Arabic / English) engineering portfolio built with **React 19**, **
 
 ### 🎨 3D Modeling & Design
 [![Blender](https://img.shields.io/badge/Blender_3D-E87D0D?style=for-the-badge&logo=blender&logoColor=white)](https://www.blender.org)
-[![WebGL](https://img.shields.io/badge/WebGL_PBR-990000?style=for-the-badge&logo=webgl&logoColor=white)](https://www.khronos.org/webgl/)
 
 ---
 
@@ -89,7 +87,7 @@ A bilingual (Arabic / English) engineering portfolio built with **React 19**, **
 
 | Project | Category | Tech Stack | Highlights & Features | Links |
 | :--- | :---: | :--- | :--- | :---: |
-| **MotriLog** | Web / 3D | Python, Flask, MongoDB, Docker Compose, Leaflet.js, Three.js | Software Engineering (SWE) course project. Smart maintenance tracker with predictive service algorithms (oil & maintenance cycles), interactive nearby workshop map via Leaflet & OpenStreetMap, and scroll-reactive 3D telemetry twin. | [Repo](https://github.com/Ma16q/MotriLog) |
+| **MotriLog** | Web | Python, Flask, MongoDB, Docker Compose, Leaflet.js | Software Engineering (SWE) course project. Smart maintenance tracker with predictive service algorithms (oil & maintenance cycles), interactive nearby workshop map via Leaflet & OpenStreetMap, and Telegram reminder alerts. | [Repo](https://github.com/Ma16q/MotriLog) |
 | **ghos (GameHub Store)** | E-Commerce | PHP, MySQL, JavaScript, CSS3, Resend API, 2FA Engine | Live digital game keys storefront (ghos.shop). Two-factor email authentication (2FA), dual-email account security verification, timed 6-digit verification codes, and persistent cart synchronization. | [Store](https://ghos.shop) • [Repo](https://github.com/Ma16q/ghos) |
 | **Mustahabbat Wa Sunan** | Mobile | Android Studio, Native Java, Material Design, Google Play | Published Android app on Google Play. Comprehensive Islamic Sunnah manners and habits tracker categorized by daily routines with custom reading themes and night mode. | [Google Play](https://play.google.com/store/apps/details?id=com.mustahabbat.sunan) |
 | **Musbihati** | Mobile | Android Studio, Java SDK, Haptic Vibration, Google Play | Published Android app on Google Play. Lightweight portable tally ring simulation for daily tasbih with immediate haptic touch response and persistent SharedPreferences counters. | [Google Play](https://play.google.com/store/apps/details?id=com.musbihati) |
@@ -100,17 +98,14 @@ A bilingual (Arabic / English) engineering portfolio built with **React 19**, **
 
 ## ⚡ Core Technical Features
 
-1. **Lightweight Scroll-Reactive 3D Telemetry (MotriLog Twin)**:
-   - Built with Three.js procedural PBR geometries (0 KB external download bloat, instant 60 FPS).
-   - Seamless scroll integration: Camera smoothly glides between **Overview 360**, **Engine & Oil Diagnostics Wireframe**, **Tires & Brakes Telemetry**, and **Workshop Map Radar**.
-2. **Interactive Developer CLI Terminal**:
-   - Built-in terminal allowing visitors to execute commands (`projects`, `skills`, `play`, `bio`, `contact`, `car`, `theme`, `clear`).
+1. **Interactive Developer CLI Terminal**:
+   - Built-in terminal (open it from the hero or press <kbd>&#96;</kbd>) that runs commands like `projects`, `skills`, `play`, `bio`, `contact`, `theme` and `clear`.
    - High-contrast typography with colored syntax highlighting.
-3. **Smooth Theme Switching (View Transition API)**:
+2. **Smooth Theme Switching (View Transition API)**:
    - Native circular reveal animation expanding from the toggle button when transitioning between Dark Mode and Light Mode.
-4. **Authentic Google Play Showcase**:
+3. **Authentic Google Play Showcase**:
    - Official 512×512 squircle icons and verified direct store links.
-5. **Verified Real-World Email Delivery**:
+4. **Verified Real-World Email Delivery**:
    - Integrated with FormSubmit AJAX endpoint (`mohammed.alqaffas1@gmail.com`) with pre-filled career/interview template fallback.
 
 ---
