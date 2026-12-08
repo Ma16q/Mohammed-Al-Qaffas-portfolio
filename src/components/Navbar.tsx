@@ -111,9 +111,9 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, onOpenTerm
             </span>
           </button>
 
-          {/* Interactive Developer CLI */}
+          {/* CV download: stays put; only its arrow dips on hover */}
           {onOpenTerminal && (
-            <Magnetic className="nav-cv-wrap">
+            <span className="nav-cv-wrap">
             <a
               href="/Mohammed_AlQaffas_CV.pdf"
               download="Mohammed_AlQaffas_CV.pdf"
@@ -124,11 +124,11 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, onOpenTerm
               <FileDown size={14} className="cv-icon" />
               <span>{language === 'ar' ? 'السيرة الذاتية' : 'Resume CV'}</span>
             </a>
-          </Magnetic>
+          </span>
           )}
 
-          {/* Contact Direct CTA - Sole contact action with moving indicator */}
-          <Magnetic className="nav-cta-wrap">
+          {/* Contact CTA: the only button that leans toward the cursor, capped so it never touches its neighbours */}
+          <Magnetic className="nav-cta-wrap" strength={0.3} max={5}>
             <a
               href="#contact"
               className={`nav-cta ${activeSection === 'contact' ? 'active' : ''}`}

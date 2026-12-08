@@ -4,13 +4,15 @@ import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/reac
 interface MagneticProps {
   children: React.ReactNode;
   strength?: number;
+  /** Furthest the child may travel in px, so it never reaches its neighbours */
+  max?: number;
   className?: string;
 }
 
 const spring = { stiffness: 220, damping: 15, mass: 0.4 };
 
 // Pulls its child toward the cursor while hovered, then springs back.
-export const Magnetic: React.FC<MagneticProps> = ({ children, strength = 0.35, className = '' }) => {
+export const Magnetic: React.FC<MagneticProps> = ({ children, strength = 0.35, max = Infinity, className = '' }) => {
   const reduceMotion = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -20,8 +22,9 @@ export const Magnetic: React.FC<MagneticProps> = ({ children, strength = 0.35, c
   const handleMove = (e: React.PointerEvent<HTMLSpanElement>) => {
     if (reduceMotion || e.pointerType !== 'mouse') return;
     const rect = e.currentTarget.getBoundingClientRect();
-    x.set((e.clientX - (rect.left + rect.width / 2)) * strength);
-    y.set((e.clientY - (rect.top + rect.height / 2)) * strength);
+    const clamp = (v: number) => Math.max(-max, Math.min(max, v));
+    x.set(clamp((e.clientX - (rect.left + rect.width / 2)) * strength));
+    y.set(clamp((e.clientY - (rect.top + rect.height / 2)) * strength));
   };
 
   const handleLeave = () => {

@@ -3023,3 +3023,20 @@ body.light-mode .avatar-3d-card.flipped {
 body.light-mode .avatar-3d-card.flipped {
   background-color: rgba(251, 250, 248, 0);
 }
+
+/* --- NAV: one magnetic button only ---
+   The CV button no longer follows the cursor; its download arrow dips instead,
+   which stays inside the button and never overlaps the contact button. */
+.nav-cv-btn .cv-icon {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-cv-btn:hover .cv-icon {
+  transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-cv-btn:hover .cv-icon {
+    transform: none;
+  }
+}
