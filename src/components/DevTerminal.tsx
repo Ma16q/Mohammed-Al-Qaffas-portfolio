@@ -201,7 +201,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
           </p>
           <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>{isAr ? 'اللغات:' : 'Languages:'}</span> <span style={{ color: '#d6d3d1' }}>Python, Java SDK, TypeScript, JavaScript (ES6+), HTML5/CSS3</span></p>
           <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>{isAr ? 'تطبيقات الجوال:' : 'Mobile Apps:'}</span> <span style={{ color: '#d6d3d1' }}>Android Studio (Native Java), Material 3, Android SDK</span></p>
-          <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>{isAr ? 'الويب وثلاثي الأبعاد:' : '3D & WebGL:'}</span> <span style={{ color: '#d6d3d1' }}>React 19, Three.js, WebGL Shaders, Blender 3D, GLTF/DRACO</span></p>
+          <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>{isAr ? 'ثلاثي الأبعاد:' : '3D:'}</span> <span style={{ color: '#d6d3d1' }}>Blender 3D</span></p>
           <p>• <span style={{ color: '#7c9fd9', fontWeight: 600 }}>{isAr ? 'الأنظمة والسحابة:' : 'Cloud & DevOps:'}</span> <span style={{ color: '#d6d3d1' }}>Git & GitHub, Google Play Console, VS Code, Vercel</span></p>
         </div>
       );
@@ -294,8 +294,8 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
           : 'Mohamed Al-Qaffas has successfully completed his professional field training in Software Engineering, building real-world expertise in mobile app ecosystems, reactive web platforms, and code architecture alongside his active membership in Google Developer Groups (GDG on Campus).';
       } else if (lower.includes('خبر') || lower.includes('تدرس') || lower.includes('جامع') || lower.includes('دراسة') || lower.includes('study') || lower.includes('experience')) {
         aiResponse = isAr
-          ? 'محمد القفاص يدرس علوم الحاسب في جامعة الإمام عبد الرحمن بن فيصل (IAU) بالمنطقة الشرقية، وقد أتم تدريبه الميداني البرمجي. نشر تطبيقين على متجر Google Play، وشارك في هاكاثون الصناعة للتقنيات المتقدمة، ومتخصص في الـ Full-Stack و 3D WebGL.'
-          : 'Mohamed Al-Qaffas studies Computer Science at Imam Abdulrahman Bin Faisal University (IAU) and has completed his software engineering training. He published two Google Play apps, participated in the Industrial Hackathon, and specializes in Full-Stack and 3D WebGL.';
+          ? 'محمد القفاص يدرس علوم الحاسب في جامعة الإمام عبد الرحمن بن فيصل (IAU) بالمنطقة الشرقية، وقد أتم تدريبه الميداني البرمجي. نشر تطبيقين على متجر Google Play، وشارك في هاكاثون الصناعة للتقنيات المتقدمة، ومتخصص في الـ Full-Stack والنمذجة ثلاثية الأبعاد.'
+          : 'Mohamed Al-Qaffas studies Computer Science at Imam Abdulrahman Bin Faisal University (IAU) and has completed his software engineering training. He published two Google Play apps, participated in the Industrial Hackathon, and specializes in Full-Stack development and 3D modeling.';
       } else if (lower.includes('طلب') || lower.includes('مشروع') || lower.includes('شغل') || lower.includes('عمل') || lower.includes('خدم') || lower.includes('hire') || lower.includes('project')) {
         aiResponse = isAr
           ? 'محمد متاح لمشاريع تطوير البرمجيات وحلول الويب وتطبيقات الجوال. يمكنك زيارة ملفه على LinkedIn (https://www.linkedin.com/in/ma16q/) أو مراسلته عبر نموذج التواصل السريع.'
@@ -306,8 +306,8 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
           : 'Mohamed published two official apps on Google Play: "Mustahabbat Al-Sunan" (habits tracker) and "Musbihati" (digital tasbih ring with haptics), both highly rated.';
       } else if (lower.includes('3d') || lower.includes('ثلاثي') || lower.includes('blender') || lower.includes('three')) {
         aiResponse = isAr
-          ? 'يمتلك محمد خبرة في النمذجة ثلاثية الأبعاد (3D Modeling) عبر Blender، وتطوير عروض الويب التفاعلية ثلاثية الأبعاد باستخدام Three.js و WebGL.'
-          : 'Mohamed has solid experience in 3D Modeling with Blender, and creating interactive WebGL web experiences with Three.js.';
+          ? 'يمتلك محمد خبرة في النمذجة ثلاثية الأبعاد (3D Modeling) عبر Blender.'
+          : 'Mohamed has solid experience in 3D Modeling with Blender.';
       } else if (lower.includes('نشر') || lower.includes('فيرسل') || lower.includes('vercel') || lower.includes('deploy')) {
         aiResponse = isAr
           ? 'المشروع مهيأ بالكامل للنشر الفوري على Vercel أو GitHub Pages بضغطة زر واحدة، حيث تم بناؤه بهيكلية سريعة وخفيفة بالكامل من جانب العميل بدون أي تعقيدات باك إند زائدة.'

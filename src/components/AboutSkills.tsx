@@ -89,8 +89,8 @@ export const AboutSkills: React.FC<AboutSkillsProps> = ({ onSelectSkill }) => {
               <h3>{isAr ? 'محمد القفاص (محمد أحمد) • Ma16q' : 'Mohamed Al-Qaffas (Mohamed Ahmed) • Ma16q'}</h3>
               <p style={{ fontSize: '1.02rem', lineHeight: 1.7 }}>
                 {isAr
-                  ? 'خريج برنامج التدريب الميداني في هندسة البرمجيات وطالب علوم الحاسب في جامعة الإمام عبد الرحمن بن فيصل (IAU) بالمنطقة الشرقية. متخصص في تطوير تطبيقات الجوال الأصلية (Native Android)، وحلول الويب التفاعلية الحديثة (React 19 + TypeScript)، وتجارب ثلاثية الأبعاد (Three.js WebGL).'
-                  : 'Software Engineering Training Graduate and Computer Science student at Imam Abdulrahman Bin Faisal University (IAU), Eastern Province, Saudi Arabia. Specialized in Native Android development, reactive web architectures (React 19 + TypeScript), and interactive 3D WebGL experiences.'}
+                  ? 'خريج برنامج التدريب الميداني في هندسة البرمجيات وطالب علوم الحاسب في جامعة الإمام عبد الرحمن بن فيصل (IAU) بالمنطقة الشرقية. متخصص في تطوير تطبيقات الجوال الأصلية (Native Android)، وحلول الويب التفاعلية الحديثة (React 19 + TypeScript)، والنمذجة ثلاثية الأبعاد عبر Blender.'
+                  : 'Software Engineering Training Graduate and Computer Science student at Imam Abdulrahman Bin Faisal University (IAU), Eastern Province, Saudi Arabia. Specialized in Native Android development, reactive web architectures (React 19 + TypeScript), and 3D modeling in Blender.'}
               </p>
 
               <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>

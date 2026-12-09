@@ -160,7 +160,7 @@ export const translations: Record<Language, Translations> = {
       titleStart: 'Software Engineer',
       titleGradient: '& 3D Modeler',
       titleEnd: '',
-      subtitle: "Hi, I'm Mohamed Al-Qaffas (Ma16q) — Computer Science student at Imam Abdulrahman Bin Faisal University (IAU). Combining professional Full-Stack Software & Mobile Development with specialized 3D Modeling (Blender, WebGL & Three.js).",
+      subtitle: "Hi, I'm Mohamed Al-Qaffas (Ma16q) — Computer Science student at Imam Abdulrahman Bin Faisal University (IAU). Combining professional Full-Stack Software & Mobile Development with 3D Modeling in Blender.",
       exploreBtn: 'Explore Projects',
       openCliBtn: 'Dev terminal',
       aboutBtn: 'About & Skills',
@@ -175,7 +175,7 @@ export const translations: Record<Language, Translations> = {
     projects: {
       sectionPill: 'Interactive Engineering',
       sectionTitle: 'Projects & Published Applications',
-      sectionDesc: 'Explore official production apps on Google Play, interactive 3D WebGL car telemetry, and full-stack software systems.',
+      sectionDesc: 'Explore published apps on Google Play, web platforms, and full-stack software systems.',
       searchPlaceholder: 'Search projects or skills',
       showingResults: (c, t, q) => `Showing ${c} of ${t} projects for "${q}"`,
       noResults: 'No projects match your search criteria.',
@@ -317,7 +317,7 @@ export const translations: Record<Language, Translations> = {
     projects: {
       sectionPill: 'معرض الأعمال البرمجية',
       sectionTitle: 'المشاريع والتطبيقات المنشورة',
-      sectionDesc: 'استكشف التطبيقات المنشورة رسمياً على متجر Google Play، وتجارب سيارة 3D التفاعلية، والحلول البرمجية المتكاملة.',
+      sectionDesc: 'استكشف التطبيقات المنشورة رسمياً على متجر Google Play، ومنصات الويب، والحلول البرمجية المتكاملة.',
       searchPlaceholder: 'ابحث في المشاريع والتقنيات',
       showingResults: (c, t, q) => `عرض ${c} من أصل ${t} مشاريع للبحث "${q}"`,
       noResults: 'لم يتم العثور على أي مشاريع تطابق بحثك.',
