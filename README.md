@@ -1,4 +1,4 @@
-# 🚀 Mohamed Al-Qaffas (Ma16q) — Interactive 3D & Modern Engineering Portfolio
+# Mohamed Al-Qaffas (Ma16q) Portfolio
 
 <div align="center">
 
@@ -18,13 +18,13 @@
 
 ---
 
-## 🌟 Overview
+## Overview
 
 A bilingual (Arabic / English) engineering portfolio built with **React 19**, **TypeScript**, **Tailwind CSS v4** and **Motion**, with a calm studio-style design: warm neutrals, one ink-blue accent and an eight-pointed khatam lattice. Designed to showcase authentic native Android applications on Google Play, EdTech training platforms (Capsule Tahawul), SWE platforms (MotriLog), production e-commerce (ghos), and an embedded interactive CLI developer terminal with real-time feedback and instant email notification pipelines.
 
 ---
 
-## 📸 Visual Showcase & Screenshots
+## Visual Showcase & Screenshots
 
 <div align="center">
 
@@ -50,9 +50,9 @@ A bilingual (Arabic / English) engineering portfolio built with **React 19**, **
 
 ---
 
-## 🛠️ Tech Stack & Engineering Tools
+## My Tech Stack & Engineering Tools
 
-### 🌐 Frontend
+### Frontend
 [![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript_5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite_6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
@@ -60,7 +60,7 @@ A bilingual (Arabic / English) engineering portfolio built with **React 19**, **
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 
-### 📱 Mobile Engineering
+### Mobile Engineering
 [![Android](https://img.shields.io/badge/Android_SDK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
 [![Java](https://img.shields.io/badge/Java_SDK-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
 [![Material 3](https://img.shields.io/badge/Material_3-757575?style=for-the-badge&logo=material-design&logoColor=white)](https://m3.material.io)
@@ -68,7 +68,7 @@ A bilingual (Arabic / English) engineering portfolio built with **React 19**, **
 [![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
 
-### ⚙️ Backend, Cloud & Databases
+### Backend, Cloud & Databases
 [![Python](https://img.shields.io/badge/Python_3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
 [![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com)
 [![Docker](https://img.shields.io/badge/Docker_&_Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com)
@@ -78,7 +78,7 @@ A bilingual (Arabic / English) engineering portfolio built with **React 19**, **
 [![Google Play Console](https://img.shields.io/badge/Google_Play_Console-Publishing-34A853?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/developer?id=Ma16q)
 [![Vercel](https://img.shields.io/badge/Vercel_Edge-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com)
 
-### 🎨 3D Modeling & Design
+### 3D Modeling & Design
 [![Blender](https://img.shields.io/badge/Blender_3D-E87D0D?style=for-the-badge&logo=blender&logoColor=white)](https://www.blender.org)
 
 ---
@@ -96,7 +96,7 @@ A bilingual (Arabic / English) engineering portfolio built with **React 19**, **
 
 ---
 
-## ⚡ Core Technical Features
+## Core Technical Features
 
 1. **Interactive Developer CLI Terminal**:
    - Built-in terminal (open it from the hero or press <kbd>&#96;</kbd>) that runs commands like `projects`, `skills`, `play`, `bio`, `contact`, `theme` and `clear`.
@@ -110,7 +110,7 @@ A bilingual (Arabic / English) engineering portfolio built with **React 19**, **
 
 ---
 
-## 💻 Local Development & Setup
+## Local Setup
 
 ### Prerequisites
 - [Node.js](https://nodejs.org/) (v18 or newer)
@@ -141,7 +141,7 @@ Runs TypeScript checks and generates the optimized production bundle in `dist/`.
 
 ---
 
-## 👤 Author
+## Author
 
 **Mohamed Al-Qaffas (Ma16q / Mohamed Ahmed)**
 - **University**: Imam Abdulrahman Bin Faisal University (IAU), Eastern Province, Saudi Arabia
