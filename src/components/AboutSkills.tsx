@@ -169,7 +169,7 @@ export const AboutSkills: React.FC<AboutSkillsProps> = ({ onSelectSkill }) => {
           <Reveal style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Briefcase size={18} style={{ color: 'var(--accent-cyan)' }} />
             <h3 style={{ fontSize: '1.35rem', margin: 0, color: 'var(--text-main)' }}>
-              {isAr ? 'التدريب المهني والمسيرة الأكاديمية' : 'Professional Training & Academic Milestones'}
+              {isAr ? 'الخبرات والأندية' : 'Experience & Clubs'}
             </h3>
           </Reveal>
 

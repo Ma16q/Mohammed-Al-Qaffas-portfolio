@@ -11,6 +11,10 @@ export interface ExperienceItem {
   description: string;
   descriptionAr: string;
   tags: string[];
+  /** Work, a student club, an award, or study: picks the icon */
+  kind: 'work' | 'club' | 'award' | 'study';
+  /** Still going on */
+  current?: boolean;
 }
 
 export const projectsData: Project[] = [
@@ -232,52 +236,111 @@ export const skillsData: Skill[] = [
 
 export const experienceData: ExperienceItem[] = [
   {
-    id: 'coop-training',
-    role: 'Software Engineering Training (COOP / Field Internship)',
-    roleAr: 'التدريب الميداني في هندسة وتطوير البرمجيات',
-    organization: 'Computer Science Practical Internship Program',
-    organizationAr: 'برنامج التدريب العملي الميداني لعلوم الحاسب',
-    period: 'Completed / Recent Graduate',
-    periodAr: 'مكتمل بنجاح',
-    description: 'Successfully completed rigorous software engineering practical training covering native mobile app workflows, reactive web architecture, and full-stack software development.',
-    descriptionAr: 'إتمام برنامج التدريب الميداني بنجاح، وتطبيق أحدث المعايير البرمجية في تطوير تطبيقات الجوال، وبرمجيات الويب التفاعلية، وإدارة دورة حياة الأنظمة البرمجية.',
-    tags: ['Software Engineering', 'Android Development', 'Full-Stack Web', 'Git CI/CD']
+    id: 'capsule-internship',
+    kind: 'work',
+    role: 'Software Engineering Intern',
+    roleAr: 'متدرب هندسة برمجيات',
+    organization: 'Capsule Tahawul initiative · Internship',
+    organizationAr: 'مبادرة كبسولة تحول · تدريب',
+    period: 'Jun 2026 – Aug 2026',
+    periodAr: 'يونيو 2026 – أغسطس 2026',
+    description: 'Built parts of a bilingual training platform with a team of five: Moyasar payments, the AI course assistant, and the admin panel and its API.',
+    descriptionAr: 'بنيت أجزاء من منصة تدريب ثنائية اللغة مع فريق من خمسة: الدفع عبر ميسر، والمساعد الذكي للدورات، ولوحة الإدارة وواجهتها البرمجية.',
+    tags: ['React', 'TypeScript', 'Node.js', 'Express', 'Prisma']
   },
   {
-    id: 'iau-degree',
-    role: "Bachelor's in Computer Science",
-    roleAr: 'بكالوريوس علوم الحاسب الآلي',
-    organization: 'Imam Abdulrahman Bin Faisal University (IAU)',
-    organizationAr: 'جامعة الإمام عبد الرحمن بن فيصل - كلية علوم الحاسب (CCSIT)',
-    period: 'Eastern Province, Saudi Arabia',
-    periodAr: 'الشرقية، المملكة العربية السعودية',
-    description: 'Studying core Computer Science disciplines: Data Structures, Algorithms, Software Engineering, Database Systems, Object-Oriented Programming, and Web/Mobile Architectures.',
-    descriptionAr: 'دراسة التخصصات الجوهرية: هياكل البيانات، الخوارزميات، هندسة البرمجيات، قواعد البيانات، البرمجة كائنية التوجه، وتطوير الأنظمة الموزعة والمحمولة.',
-    tags: ['Data Structures', 'Algorithms', 'OOP', 'Databases', 'Computer Networks']
+    id: 'tec-club',
+    kind: 'club',
+    current: true,
+    role: 'Vice Head of Design Committee',
+    roleAr: 'نائب قائد لجنة التصميم',
+    organization: 'Tech Entrepreneurship Club',
+    organizationAr: 'نادي ريادة الأعمال التقنية',
+    period: 'Nov 2026 – Present',
+    periodAr: 'نوفمبر 2026 – الآن',
+    description: 'Helping lead the design committee that shapes how the club presents its events and programmes.',
+    descriptionAr: 'أساعد في قيادة لجنة التصميم المسؤولة عن هوية فعاليات النادي وبرامجه.',
+    tags: ['Leadership', 'Design']
   },
   {
     id: 'gdg-campus',
-    role: 'Head of Design & Publishing Committee in Google Developer Groups (GDG)',
-    roleAr: 'قائد لجنة التصميم والنشر بنادي قوقل (GDG)',
-    organization: 'Google Developer Groups (GDG) at IAU',
+    kind: 'club',
+    role: 'Head of Design & Publishing Committee',
+    roleAr: 'قائد لجنة التصميم والنشر',
+    organization: 'Google Developer Groups on Campus, IAU',
     organizationAr: 'مجتمع مطوري قوقل - جامعة الإمام عبد الرحمن بن فيصل',
-    period: 'Leadership & Creative Role',
-    periodAr: 'دور قيادي وإبداعي',
-    description: 'Oversaw visual content and publications for events, collaborated with team members to improve community presence.',
-    descriptionAr: 'أشرفتُ على المحتوى البصري والمنشورات الخاصة بالفعاليات، وتعاونتُ مع أعضاء الفريق لتعزيز الحضور المجتمعي.',
-    tags: ['Leadership', 'Content Publishing', 'Google Technologies', 'Developer Community']
+    period: 'Oct 2025 – Jul 2026',
+    periodAr: 'أكتوبر 2025 – يوليو 2026',
+    description: 'Joined as a member of the design and publishing committee, then led it from January 2026: visual content and publications for the community’s events.',
+    descriptionAr: 'انضممت عضواً في لجنة التصميم والنشر، ثم قدتها من يناير 2026: المحتوى البصري والمنشورات لفعاليات المجتمع.',
+    tags: ['Leadership', 'Design', 'Developer Community']
+  },
+  {
+    id: 'programming-club',
+    kind: 'club',
+    role: 'Programming & Development Committee Member',
+    roleAr: 'عضو لجنة البرمجة والتطوير',
+    organization: 'Programming Club',
+    organizationAr: 'نادي البرمجة',
+    period: 'Sep 2025 – Jul 2026',
+    periodAr: 'سبتمبر 2025 – يوليو 2026',
+    description: 'Part of the club’s programming and development committee. Received a certificate of appreciation for the From Campus to Career workshop.',
+    descriptionAr: 'عضو في لجنة البرمجة والتطوير بالنادي، وحصلت على شهادة شكر وتقدير على ورشة From Campus to Career.',
+    tags: ['Programming', 'Workshops']
+  },
+  {
+    id: 'ai-club',
+    kind: 'club',
+    current: true,
+    role: 'Head of Design Committee',
+    roleAr: 'قائد لجنة التصميم',
+    organization: 'AI & Robot Club',
+    organizationAr: 'نادي الذكاء الاصطناعي والروبوت',
+    period: 'Jan 2025 – Present',
+    periodAr: 'يناير 2025 – الآن',
+    description: 'Started on the media committee and now lead the design committee. Received a certificate of appreciation from the club.',
+    descriptionAr: 'بدأت في لجنة الإعلام، والآن أقود لجنة التصميم، وحصلت على شهادة شكر وتقدير من النادي.',
+    tags: ['Leadership', 'Design', 'AI']
   },
   {
     id: 'hackathon',
-    role: 'Industrial Hackathon Participant (Advanced Tech Track)',
-    roleAr: 'مشارك في هاكاثون الصناعة (مسار التقنيات المتقدمة)',
-    organization: 'ISE Club & Advanced Technology Track',
-    organizationAr: 'نادي الهندسة الصناعية والأنظمة (ISE Club)',
-    period: 'Advanced Technology Innovation',
-    periodAr: 'ابتكار التقنيات المتقدمة',
-    description: 'Engineered technological prototypes addressing industrial logistics and telemetry challenges under competitive hackathon timelines.',
-    descriptionAr: 'بناء وتطوير نماذج برمجية وتقنية متقدمة لحل تحديات الرقمنة الصناعية والمتابعة اللوجستية ضمن فرق عمل تنافسية.',
-    tags: ['Telemetry', 'Innovation Track', 'Prototyping', 'Team Engineering']
+    kind: 'award',
+    role: 'Industriathon Hackathon, Advanced Technology Track',
+    roleAr: 'هاكاثون Industriathon - مسار التقنيات المتقدمة',
+    organization: 'Industrial & Systems Engineering Club, KFUPM',
+    organizationAr: 'نادي الهندسة الصناعية والنظم - جامعة الملك فهد للبترول والمعادن',
+    period: 'Participation certificate',
+    periodAr: 'شهادة مشاركة',
+    description: 'Took part with a team presenting technical solutions for digital manufacturing, supply chains and logistics. The event was supported by the Ministry of Industry and Mineral Resources.',
+    descriptionAr: 'شاركت مع فريق قدّم حلولاً تقنية في التصنيع الرقمي وسلاسل الإمداد واللوجستيات، بدعم من وزارة الصناعة والثروة المعدنية.',
+    tags: ['Hackathon', 'Teamwork']
+  },
+  {
+    id: 'ccsit-club',
+    kind: 'club',
+    role: 'Media Committee Member',
+    roleAr: 'عضو لجنة الإعلام',
+    organization: 'CCSIT Club',
+    organizationAr: 'نادي كلية علوم الحاسب وتقنية المعلومات',
+    period: 'Feb 2024 – Sep 2024',
+    periodAr: 'فبراير 2024 – سبتمبر 2024',
+    description: 'Worked on the media committee of the College of Computer Science and IT club.',
+    descriptionAr: 'عضو في لجنة الإعلام بنادي كلية علوم الحاسب وتقنية المعلومات.',
+    tags: ['Media']
+  },
+  {
+    id: 'iau-degree',
+    kind: 'study',
+    current: true,
+    role: "Bachelor's in Computer Science",
+    roleAr: 'بكالوريوس علوم الحاسب',
+    organization: 'Imam Abdulrahman Bin Faisal University (IAU)',
+    organizationAr: 'جامعة الإمام عبد الرحمن بن فيصل - كلية علوم الحاسب وتقنية المعلومات',
+    period: 'Senior year',
+    periodAr: 'السنة الأخيرة',
+    description: 'Data Structures, Algorithms, Software Engineering, Database Systems and Object-Oriented Programming.',
+    descriptionAr: 'هياكل البيانات، والخوارزميات، وهندسة البرمجيات، وقواعد البيانات، والبرمجة كائنية التوجه.',
+    tags: ['Data Structures', 'Algorithms', 'OOP', 'Databases']
   }
 ];
 
