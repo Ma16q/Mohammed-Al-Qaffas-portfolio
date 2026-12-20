@@ -13,8 +13,8 @@ export interface OrbitProject {
 }
 
 const PALETTE = {
-  dark: { line: '231, 229, 228', accent: '124, 159, 217', ring: 0.16 },
-  light: { line: '41, 37, 36', accent: '47, 95, 196', ring: 0.2 }
+  dark: { line: '231, 229, 228', accent: '124, 159, 217', ring: 0.16, shadow: 0.5 },
+  light: { line: '41, 37, 36', accent: '47, 95, 196', ring: 0.2, shadow: 0.14 }
 };
 const PITCH = 0.22;
 const COS = Math.cos(PITCH);
@@ -68,6 +68,8 @@ export class OrbitScene {
   private grip: { orbiter: Orbiter | null; x: number; moved: number } | null = null;
   private spin = 0;
   private dragged = false;
+  /** The cursor, in canvas px; lines near it scatter into particles */
+  private pointer: { x: number; y: number } | null = null;
 
   constructor(host: HTMLElement, back: HTMLCanvasElement, front: HTMLCanvasElement, projects: OrbitProject[], still: boolean, onPick: (id: string) => void) {
     this.host = host;
@@ -213,6 +215,19 @@ export class OrbitScene {
         const s = size * (0.72 + 0.28 * near) * (1 + 0.45 * o.grow);
         Object.assign(o, { x: px, y: py - s * 1.1, r: s * 1.35, depth });
         const light = this.hovered && this.hovered !== o ? 0.35 : 0.42 + 0.58 * near;
+        // A soft shadow on the ring's plane, under each model
+        const { shadow } = PALETTE[this.theme];
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.scale(1, 0.28);
+        const fade = ctx.createRadialGradient(0, 0, 0, 0, 0, s * 1.15);
+        fade.addColorStop(0, `rgba(0, 0, 0, ${(shadow * light * Math.min(1, formed * 1.5)).toFixed(3)})`);
+        fade.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = fade;
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 1.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
         this.paintModel(ctx, o, px, py, s, light, formed, line, accent);
         if (o.grow > 0.05) {
           ctx.font = `500 ${12 + o.grow}px 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif`;
@@ -256,6 +271,23 @@ export class OrbitScene {
       const [x1, y1] = at(pose[o6], pose[o6 + 1], pose[o6 + 2]);
       const [x2, y2] = at(pose[o6 + 3], pose[o6 + 4], pose[o6 + 5]);
       if (Math.abs(x1 - x2) + Math.abs(y1 - y2) < 0.3) continue;
+      // Near the cursor a line breaks into particles that move out of its way
+      if (this.pointer && !this.grip) {
+        const mx = (x1 + x2) / 2 - this.pointer.x;
+        const my = (y1 + y2) / 2 - this.pointer.y;
+        const d = Math.hypot(mx, my);
+        const reach = 18 + s * 0.42;
+        if (d < reach) {
+          const k = (1 - d / reach) ** 2;
+          const push = k * 16;
+          for (let b = 0; b < 3; b++) {
+            const f = (b + 0.5) / 3;
+            const j = scatter[(i * 3 + b) % scatter.length] * k * 14;
+            dots.rect(x1 + (x2 - x1) * f + (mx / (d || 1)) * push + j - 0.8, y1 + (y2 - y1) * f + (my / (d || 1)) * push - j - 0.8, 1.6, 1.6);
+          }
+          if (k > 0.2) continue;
+        }
+      }
       const path = accents[i] ? blue : plain;
       path.moveTo(x1, y1);
       path.lineTo(x2, y2);
@@ -314,6 +346,8 @@ export class OrbitScene {
   };
 
   private onMove = (e: PointerEvent) => {
+    const r = this.front.getBoundingClientRect();
+    this.pointer = e.pointerType === 'touch' || !this.onRing(e) ? null : { x: ((e.clientX - r.left) / r.width) * this.width, y: ((e.clientY - r.top) / r.height) * this.height };
     if (this.grip) {
       const dx = e.clientX - this.grip.x;
       this.grip.x = e.clientX;
@@ -339,6 +373,7 @@ export class OrbitScene {
   };
 
   private onLeave = () => {
+    this.pointer = null;
     this.hovered = null;
     for (const o of this.orbiters) o.active = false;
     this.host.style.cursor = '';
