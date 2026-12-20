@@ -91,7 +91,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspect }) 
     );
   }
 
-  // Standard Software Project Card (MotriLog, Ghos, Numbers Game, My First React)
+  // Standard Software Project Card (Capsule Tahawul, MotriLog, ghos, Numbers Game)
   return (
     <TiltCard className="project-card glass-panel">
       {addressLine}

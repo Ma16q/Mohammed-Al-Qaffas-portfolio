@@ -3040,3 +3040,52 @@ body.light-mode .avatar-3d-card.flipped {
     transform: none;
   }
 }
+
+/* --- PROJECT SHELF: each card is the plinth of its project's wireframe model ---
+   The shelf only adds room above a card; the card's own look is untouched. */
+.projects-section .section-header {
+  margin-bottom: 2.25rem;
+}
+
+.projects-grid {
+  --shelf: 236px;
+}
+
+.project-shelf {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.project-shelf canvas {
+  position: absolute;
+  display: block;
+}
+
+.project-cell {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--shelf);
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+
+.project-cell:active {
+  cursor: grabbing;
+}
+
+.project-cell > * {
+  cursor: auto;
+}
+
+@media (max-width: 759px) {
+  .projects-grid {
+    --shelf: 204px;
+  }
+}
+
+/* The intro under a section title stays centred in Arabic too */
+.section-header .section-desc {
+  text-align: center !important;
+}

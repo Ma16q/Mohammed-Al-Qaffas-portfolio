@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { projectsData } from '../data/portfolioData';
 import { ProjectCard } from './ProjectCard';
+import { ProjectShelf } from './ProjectShelf';
+import type { ShelfScene } from '../lib/shelfScene';
 import { Reveal } from './Reveal';
 import type { Category, Project } from '../types/portfolio';
 import { LayoutGrid, Smartphone, Box, Gamepad2, Search, X, ExternalLink, Filter } from 'lucide-react';
@@ -158,6 +160,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   const [activeCategory, setActiveCategory] = useState<Category>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const { language, t } = useLanguage();
+  const shelfRef = useRef<ShelfScene>(null);
 
   useEffect(() => {
     if (skillFilter) {
@@ -370,12 +373,19 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         {/* Cards animate out, in, and into their new grid slots whenever the filter changes */}
         {filteredProjects.length > 0 && (
           <div className="projects-grid">
+            {/* Each card is the plinth of its project's model. A filter rebuilds the models from the same lines */}
+            <ProjectShelf ids={filteredProjects.map((p) => p.id)} theme={theme} sceneRef={shelfRef} />
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, index) => (
                 <motion.div
                   key={project.id}
                   layout="position"
                   className="project-cell"
+                  data-project={project.id}
+                  onClick={(e) => {
+                    // The space above the card is the model: a click opens the project, a drag only turns it
+                    if (e.target === e.currentTarget && !shelfRef.current?.dragged) onInspect?.(project);
+                  }}
                   initial={{ opacity: 0, y: 36, scale: 0.94 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1, transition: { ...cardSpring, delay: (index % 3) * 0.08 } }}
                   exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.18 } }}

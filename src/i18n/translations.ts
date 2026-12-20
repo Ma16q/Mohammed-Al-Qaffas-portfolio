@@ -183,7 +183,7 @@ export const translations: Record<Language, Translations> = {
       categories: {
         all: 'All Projects',
         mobile: 'Mobile Apps (Google Play)',
-        web3d: '3D & Web Apps',
+        web3d: 'Web Apps',
         games: 'Games & OOP Systems',
       },
       inspectBtn: 'Inspect Details',
@@ -325,7 +325,7 @@ export const translations: Record<Language, Translations> = {
       categories: {
         all: 'كافة المشاريع',
         mobile: 'تطبيقات الجوال (Google Play)',
-        web3d: 'الويب وثلاثي الأبعاد',
+        web3d: 'تطبيقات الويب',
         games: 'الألعاب والأنظمة البرمجية',
       },
       inspectBtn: 'فحص التفاصيل',

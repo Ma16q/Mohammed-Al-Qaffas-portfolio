@@ -213,10 +213,10 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
             {isAr ? 'التطبيقات المنشورة على متجر Google Play:' : 'Published Google Play Applications:'}
           </p>
           <p style={{ marginTop: '0.3rem' }}>
-            1. <strong style={{ color: '#fafaf9' }}>{isAr ? 'مستحبات وسنن' : 'Mustahabbat Wa Sunan'}</strong>: <span style={{ color: '#d6d3d1' }}>{isAr ? 'تطبيق شامل للأذكار والسنن اليومية بأداء Native خفيف وخيارات قراءة مخصصة.' : 'Islamic Sunnah habits & manners tracker with lightweight native performance.'}</span>
+            1. <strong style={{ color: '#fafaf9' }}>{isAr ? 'مستحبات وسنن' : 'Mustahabbat Wa Sunan'}</strong>: <span style={{ color: '#d6d3d1' }}>{isAr ? 'قارئ لكتاب في السنن والآداب اليومية، بأربعة ألوان للقراءة.' : 'Reader for a book of daily Sunnah practices, with four reading themes.'}</span>
           </p>
           <p style={{ marginTop: '0.3rem' }}>
-            2. <strong style={{ color: '#fafaf9' }}>{isAr ? 'مسبحتي (Digital Tasbih)' : 'Musbihati (Digital Tasbih)'}</strong>: <span style={{ color: '#d6d3d1' }}>{isAr ? 'محاكاة واقعية لخاتم التسبيح الذكي مع اهتزاز لمسي وحفظ تلقائي.' : 'Smart digital tasbih simulated as a portable tally ring with haptic feedback.'}</span>
+            2. <strong style={{ color: '#fafaf9' }}>{isAr ? 'مسبحتي (Digital Tasbih)' : 'Musbihati (Digital Tasbih)'}</strong>: <span style={{ color: '#d6d3d1' }}>{isAr ? 'عداد تسبيح على شكل خاتم، مع عد تنازلي إلى هدف.' : 'Digital tasbih counter with a countdown to a target.'}</span>
           </p>
         </div>
       );
@@ -302,8 +302,8 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onTog
           : 'Mohamed is open for software engineering collaboration on mobile apps, reactive web platforms, and 3D systems. Check his LinkedIn (https://www.linkedin.com/in/ma16q/) or send a message via the contact form.';
       } else if (lower.includes('تطبيق') || lower.includes('اندرويد') || lower.includes('android') || lower.includes('play') || lower.includes('app')) {
         aiResponse = isAr
-          ? 'نشر محمد تطبيقين معتمدين على متجر Google Play: "مستحبات السنن" لمتابعة الأذكار والسنن، و"مسبحتي" لخاتم التسبيح الرقمي مع اهتزاز فيزيائي، وحاز كلاهما على تقييمات ممتازة.'
-          : 'Mohamed published two official apps on Google Play: "Mustahabbat Al-Sunan" (habits tracker) and "Musbihati" (digital tasbih ring with haptics), both highly rated.';
+          ? 'نشر محمد تطبيقين على Google Play: "مستحبات وسنن" لقراءة السنن والآداب اليومية، و"مسبحتي" لعد التسبيح.'
+          : 'Mohamed published two apps on Google Play: "Mustahabbat Wa Sunan" (a reader for daily Sunnah practices) and "Musbihati" (a digital tasbih counter).';
       } else if (lower.includes('3d') || lower.includes('ثلاثي') || lower.includes('blender') || lower.includes('three')) {
         aiResponse = isAr
           ? 'يمتلك محمد خبرة في النمذجة ثلاثية الأبعاد (3D Modeling) عبر Blender.'

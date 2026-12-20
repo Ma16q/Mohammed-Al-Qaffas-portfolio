@@ -23,31 +23,30 @@ export const projectsData: Project[] = [
       { text: 'React 19', textAr: 'رياكت 19', color: 'cyan' },
       { text: 'TypeScript', textAr: 'تايب سكريبت', color: 'cyan' },
       { text: 'Tailwind CSS v4', textAr: 'تيلويند v4', color: 'pink' },
-      { text: 'Recharts', textAr: 'تحليلات بيانية', color: 'default' },
+      { text: 'Express & Prisma', textAr: 'Express و Prisma', color: 'default' },
       { text: 'Learning Platform', textAr: 'منصة تعليمية وتدريبية', color: 'cyan' }
     ],
-    summary: 'Full-featured interactive EdTech training platform & learning marketplace built with React 19, TypeScript, Tailwind CSS 4, and Recharts. Features dynamic course catalogues with deep filtering, student learning analytics dashboards, multi-role auth, and complete enrollment & payment checkout flows.',
-    summaryAr: 'منصة تدريبية وتعليمية تفاعلية متكاملة تهدف إلى تمكين الكفاءات وتطوير المهارات التقنية وسد الفجوة مع سوق العمل. مبنية بأحدث معمارية React 19 و TypeScript و Tailwind CSS 4، وتتضمن لوحة تحكم بيانية تفاعلية (Recharts)، كتالوج دورات متقدم، وبوابات دفع وتسجيل متكاملة.',
+    summary: 'Bilingual training platform for students, trainers and companies, with course enrolment, Moyasar payments and an AI course assistant. Team project: I worked on the payments, the assistant and the admin panel.',
+    summaryAr: 'منصة تدريب بالعربية والإنجليزية للطلاب والمدربين والشركات، فيها التسجيل في الدورات والدفع عبر ميسر ومساعد ذكي للدورات. مشروع جماعي، عملت فيه على الدفع والمساعد ولوحة الإدارة.',
     image: '/assets/images/project_capsule_platform.png',
     imageDark: '/assets/images/project_capsule_platform_dark.png',
     links: [
-      { label: 'Live Platform', labelAr: 'معاينة المنصة الحية', url: 'https://teamc-three.vercel.app/', type: 'launch' },
       { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/capsuletahawul/team_c', type: 'outline' }
     ],
-    techStack: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Recharts', 'React Router v8', 'Context API', 'Role-Based Access Control', 'Vite', 'Oxlint'],
+    techStack: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Node.js', 'Express 5', 'Prisma', 'PostgreSQL', 'JWT', 'Moyasar'],
     highlights: [
-      'Comprehensive course & bootcamp catalogue with dynamic multi-criteria category filtering',
-      'Interactive student analytics dashboard powered by Recharts visualizing learning progress, study hours, and certifications',
-      'End-to-end checkout & payment system featuring order summary, multi-step billing forms, and promo validation',
-      'Role-Based Access Control (RBAC) architecture separating student, trainer, and administrator workflows',
-      'Modern responsive UI engineered with Tailwind CSS v4 and localized layout support'
+      'Moyasar payments connected to orders and course access',
+      'AI course assistant with streamed answers',
+      'Separate roles for students, trainers, companies and admins',
+      'Admin panel for users, courses and orders',
+      'Express API with Prisma and PostgreSQL'
     ],
     highlightsAr: [
-      'كتالوج شامل للدورات والمعسكرات التدريبية مع نظام تصفية وبحث متقدم متعدد المعايير',
-      'لوحة تحكم وتحليلات بيانية تفاعلية مدعومة بمكتبة Recharts لمتابعة تقدم المتعلم وساعاته التدريبية',
-      'دورة دفع وتسجيل متكاملة تشمل ملخص الطلب، نماذج الدفع الإلكتروني، وتأكيد الاشتراكات',
-      'معمارية إدارة صلاحيات متعددة (RBAC) تفصل تجارب الطلاب والمدربين وإدارة المنصة',
-      'واجهات عصرية فائقة الاستجابة مبنية بـ Tailwind CSS 4 تدعم الوضعين والتنقل السلس'
+      'الدفع عبر ميسر مربوط بالطلبات وصلاحية الوصول للدورات',
+      'مساعد ذكي للدورات يعرض الإجابة أثناء كتابتها',
+      'صلاحيات منفصلة للطالب والمدرب والشركة والإدارة',
+      'لوحة إدارة للمستخدمين والدورات والطلبات',
+      'واجهة برمجية بـ Express مع Prisma و PostgreSQL'
     ]
   },
   {
@@ -95,22 +94,22 @@ export const projectsData: Project[] = [
       { text: '2FA Security', textAr: 'أمان ومصادقة 2FA', color: 'pink' },
       { text: 'Resend API', textAr: 'خدمة البريد Resend', color: 'default' }
     ],
-    summary: 'Production digital game keys e-commerce storefront (ghos.shop) featuring multi-mode authentication with 2FA, dual-email account security verification, timed 6-digit password resets, and session-persistent carts.',
-    summaryAr: 'متجر إلكتروني حي ومتكامل لبطاقات ومفاتيح الألعاب الرقمية (ghos.shop) يتميز بنظام مصادقة ثنائية (2FA)، حماية الحسابات بالتحقق المزدوج من البريد، ورموز استعادة مؤقتة، وسلة مشتريات ذكية تنقل الجلسات تلقائيا.',
+    summary: 'Game keys store with email 2FA, 6-digit codes that expire, and a cart that follows guests into their account. Team project: I worked on the admin dashboard, the 2FA sign-in and the account settings.',
+    summaryAr: 'متجر مفاتيح ألعاب فيه تحقق بخطوتين عبر البريد، ورموز من 6 أرقام لها مدة، وسلة تنتقل مع الزائر إلى حسابه. مشروع جماعي، عملت فيه على لوحة الإدارة والتحقق بخطوتين وإعدادات الحساب.',
     image: '/assets/images/project_ghos_storefront.png',
     links: [
       { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/Ma16q/ghos', type: 'outline' }
     ],
     techStack: ['PHP', 'MySQL', 'JavaScript', 'CSS3', 'Resend API', '2FA Engine', 'Apache'],
     highlights: [
-      'Production deployment serving digital gaming titles, gift cards, and game keys',
+      'Storefront with search, product pages and game key delivery',
       'Two-Factor Authentication (2FA) via email and timed 6-digit verification codes for password reset',
       'Dual-Email security verification requiring confirmation from old and new emails to prevent account hijacking',
       'Session-persistent shopping cart automatically transferred upon guest-to-user login',
       'Role-Based Access Control (RBAC) dashboard for customers, merchants, and administrators'
     ],
     highlightsAr: [
-      'نظام متجر إلكتروني منشور في بيئة الإنتاج لخدمة اللاعبين والمنتجات الرقمية ومفاتيح الألعاب',
+      'واجهة متجر فيها بحث وصفحات للألعاب وتسليم للمفاتيح',
       'نظام مصادقة ثنائية 2FA عبر البريد الإلكتروني مع رموز استعادة مؤقتة مكونة من 6 أرقام',
       'حماية أمنية متقدمة بالتحقق المزدوج من البريدين القديم والجديد عند تعديل الحساب لمنع الاختراق',
       'سلة مشتريات ذكية تحفظ جلسات الزوار وتدمجها تلقائيا عند تسجيل الدخول',
@@ -131,23 +130,23 @@ export const projectsData: Project[] = [
       { text: 'Java SDK', textAr: 'جافا SDK', color: 'green' },
       { text: 'Google Play', textAr: 'قوقل بلاي', color: 'green' }
     ],
-    summary: 'Published Android app on Google Play — Comprehensive Islamic Sunnah habits & daily manners tracker categorized by daily routines with custom reading themes. Built natively with Android Studio & Java.',
-    summaryAr: 'تطبيق أندرويد منشور رسميا على متجر Google Play — دليل شامل لإحياء سنن وآداب ومستحبات النبي ﷺ اليومية، مصنفة ومنظمة لتناسب الروتين اليومي للمسلم بواجهات مريحة وقراءة ليلية.',
+    summary: 'Reader for a book of daily Islamic manners and Sunnah practices, with adjustable text size and four reading themes. Native Android in Java, published on Google Play.',
+    summaryAr: 'قارئ لكتاب في السنن والآداب اليومية، بحجم خط قابل للتغيير وأربعة ألوان للقراءة. تطبيق أندرويد بلغة Java، منشور على Google Play.',
     links: [
       { label: 'View on Google Play', labelAr: 'عرض على Google Play', url: 'https://play.google.com/store/apps/details?id=com.mustahabbat.sunan', type: 'google-play' }
     ],
     techStack: ['Android Studio', 'Java SDK', 'Material Design', 'Android XML', 'Google Play Store'],
     highlights: [
-      'Published on Google Play Store with active users and 5-star ratings',
-      'Comprehensive Islamic Sunnah habits catalog categorized by daily routines and occasions',
-      'Comfortable reading mode with scalable typography and high-contrast night theme',
-      'Native Android performance with zero latency and lightweight APK size'
+      'Published on Google Play',
+      'Chapters arranged by topic',
+      'Adjustable text size with white, sepia, grey and dark themes',
+      'Copy or share any chapter'
     ],
     highlightsAr: [
-      'منشور رسميا على متجر Google Play مع مستخدمين نشطين وتقييمات ممتازة',
-      'فهرس منظم وشامل للسنن والمستحبات النبوية مقسمة حسب الأوقات والأنشطة اليومية',
-      'أنماط قراءة مريحة مع إمكانية تكبير الخط ودعم كامل للوضع الليلي المريح للعين',
-      'أداء أصيل Native Java يضمن سرعة واستجابة فورية وحجما تطبيقيا خفيفا جدا'
+      'منشور على Google Play',
+      'أبواب مرتبة حسب الموضوع',
+      'حجم خط قابل للتغيير مع ألوان قراءة: أبيض وبيج ورمادي وداكن',
+      'نسخ أي باب أو مشاركته'
     ]
   },
   {
@@ -164,23 +163,21 @@ export const projectsData: Project[] = [
       { text: 'Java SDK', textAr: 'جافا SDK', color: 'green' },
       { text: 'Google Play', textAr: 'قوقل بلاي', color: 'green' }
     ],
-    summary: 'Published Android app on Google Play — Lightweight digital tasbih & dhikr counter simulated as a portable tally ring device with haptic vibration feedback and persistent count state.',
-    summaryAr: 'تطبيق أندرويد منشور رسميا على متجر Google Play — محاكاة ذكية لخاتم التسبيح الإلكتروني على الهاتف بحجم خفيف جدا، مع اهتزاز لمسي وحفظ تلقائي للإحصائيات والأذكار اليومية.',
+    summary: 'Digital tasbih counter shaped like a tally ring, with a countdown to a target you set. Native Android in Java, published on Google Play.',
+    summaryAr: 'عداد تسبيح رقمي على شكل خاتم التسبيح، مع عد تنازلي إلى هدف تحدده. تطبيق أندرويد بلغة Java، منشور على Google Play.',
     links: [
       { label: 'View on Google Play', labelAr: 'عرض على Google Play', url: 'https://play.google.com/store/apps/details?id=com.musbihati', type: 'google-play' }
     ],
-    techStack: ['Android Studio', 'Java SDK', 'Haptic Feedback', 'SharedPreferences', 'Google Play Store'],
+    techStack: ['Android Studio', 'Java SDK', 'Android XML', 'Google Play Store'],
     highlights: [
-      'Published on Google Play Store with realistic tally ring physical simulation',
-      'Haptic vibration feedback upon every count for screenless tasbih remembrance',
-      'Persistent counter state saving across app reboots via Android SharedPreferences',
-      'Lightweight package footprint and immediate responsive performance'
+      'Published on Google Play',
+      'Counts up, or down to a target you set',
+      'Separate layouts for portrait, landscape and watches'
     ],
     highlightsAr: [
-      'منشور رسميا على متجر Google Play بحجم خفيف جدا وأداء فائق السرعة',
-      'محاكاة واقعية لخاتم التسبيح مع استجابة اهتزازية لمسية Haptic عند كل تسبيحة',
-      'حفظ دائم لمجموع التسبيحات حتى بعد إعادة تشغيل الهاتف عبر SharedPreferences',
-      'أذكار يومية مرتبة وسلسة تناسب البرنامج اليومي مع إمكانية تصفير أو مواصلة العداد'
+      'منشور على Google Play',
+      'عد تصاعدي، أو تنازلي إلى هدف تحدده',
+      'تصاميم منفصلة للوضع الطولي والعرضي والساعات'
     ]
   },
   {
@@ -203,7 +200,7 @@ export const projectsData: Project[] = [
     techStack: ['Android Studio', 'Java SDK', 'Material 3 Components', 'ConstraintLayout', 'SharedPreferences', 'Gradle DSL'],
     highlights: [
       'Built natively for Android (API 24 to 37) utilizing Google Material 3 Design tokens',
-      'Real-time score tracking, streak multiplier counter, and persistent high scores via SharedPreferences',
+      'Real-time score tracking, streak counter, and persistent high scores via SharedPreferences',
       'Tactile card touch animations with color-coded feedback (green for correct, red for wrong)',
       'Edge-to-edge system insets handling and fully localized in Arabic and English'
     ],
@@ -212,34 +209,6 @@ export const projectsData: Project[] = [
       'احتساب فوري للنقاط مع عداد الحماس المتتالي (Streak) وحفظ تلقائي لأعلى رقم قياسي',
       'استجابة حركية تفاعلية للمس مع تغذية لونية (إطار أخضر للإجابة الصحيحة وأحمر للخاطئة)',
       'تصميم يمتد لكامل أطراف الشاشة (Edge-to-Edge) مع دعم ثنائي للغتين العربية والإنجليزية'
-    ]
-  },
-  {
-    id: 'my-first-react',
-    title: 'My First React',
-    titleAr: 'مشروعي الأول في رياكت (My First React)',
-    category: 'web-3d',
-    tags: [
-      { text: 'React', textAr: 'رياكت', color: 'pink' },
-      { text: 'JavaScript', textAr: 'جافاسكريبت', color: 'default' },
-      { text: 'Frontend System', textAr: 'واجهات أمامية', color: 'default' }
-    ],
-    summary: 'Interactive React foundational laboratory exploring component hierarchy, hook state systems, and component-driven UI architecture.',
-    summaryAr: 'مشروع استكشافي لمعمارية React الحديثة، إدارة الحالة عبر الـ Hooks، وتصميم المكونات التفاعلية القابلة لإعادة الاستخدام.',
-    image: '/assets/images/project_react.jpg',
-    links: [
-      { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/Ma16q/My-First-React', type: 'outline' }
-    ],
-    techStack: ['React', 'JavaScript (ES6+)', 'CSS Modules', 'React Hooks'],
-    highlights: [
-      'Exploration of functional React components and custom hooks',
-      'Dynamic state management and re-rendering optimizations',
-      'Component-driven UI development foundation'
-    ],
-    highlightsAr: [
-      'بناء مكونات وظيفية واستخدام الـ Custom Hooks لإدارة المنطق البرمجي',
-      'إدارة ديناميكية للحالة وتحسين كفاءة إعادة التصيير Re-rendering',
-      'تأسيس وتطبيق مفاهيم تطوير الواجهات القائمة على المكونات Reusable Components'
     ]
   }
 ];
