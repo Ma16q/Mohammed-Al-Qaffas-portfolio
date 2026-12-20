@@ -59,38 +59,39 @@ export const projectsData: Project[] = [
   },
   {
     id: 'motrilog',
-    tagline: 'Predicts when your car needs its next service',
-    taglineAr: 'يتوقع موعد الصيانة القادمة لسيارتك',
-    title: 'MotriLog',
-    titleAr: 'موتري لوج (MotriLog)',
+    tagline: 'Vehicle maintenance on the web and on Android',
+    taglineAr: 'صيانة السيارة على الويب وعلى أندرويد',
+    title: 'MotriLog · Web & Android',
+    titleAr: 'موتري لوج · ويب وأندرويد',
     category: 'web-3d',
     tags: [
+      { text: 'Android App', textAr: 'تطبيق أندرويد', color: 'green' },
+      { text: 'Java & SQLite', textAr: 'Java و SQLite', color: 'default' },
       { text: 'Python & Flask', textAr: 'بايثون وفلاسك', color: 'default' },
-      { text: 'Docker Compose', textAr: 'دوكر كومبوز', color: 'default' },
       { text: 'MongoDB', textAr: 'مونغو دي بي', color: 'default' },
-      { text: 'Leaflet Maps', textAr: 'خرائط Leaflet', color: 'default' },
       { text: 'SWE Platform', textAr: 'مشروع هندسة برمجيات', color: 'cyan' }
     ],
-    summary: 'Software Engineering (SWE) Course Project — Smart vehicle maintenance platform engineered with Python/Flask, MongoDB, and Docker Compose. Features predictive maintenance algorithms (oil & service cycles), and an interactive workshop locator via Leaflet.js & OpenStreetMap.',
-    summaryAr: 'مشروع مادة هندسة البرمجيات (SWE) — منصة ذكية لصيانة وتتبع سجلات المركبات مبنية بـ Python و Flask و Docker و MongoDB. تتضمن خوارزميات ذكية للتنبؤ بمواعيد الصيانة الدورية، وخريطة تفاعلية لتحديد ورش الإصلاح القريبة عبر Leaflet.js و OpenStreetMap.',
+    summary: 'A vehicle maintenance tracker in two versions. The web platform, a team project for the Software Engineering course, predicts the next service from mileage, sends Telegram alerts and maps nearby workshops. The native Android app, which I built on my own, adds service and expense logs, reminders by date or mileage, and monthly cost reports.',
+    summaryAr: 'متتبع صيانة للسيارة بنسختين. منصة الويب مشروع جماعي لمادة هندسة البرمجيات، تتوقع الصيانة القادمة من المسافة وترسل تنبيهات على Telegram وتعرض الورش القريبة على الخريطة. وتطبيق الأندرويد بنيته لوحدي، فيه سجل الصيانة والمصاريف، وتذكير بالتاريخ أو المسافة، وتقارير شهرية للتكاليف.',
     image: '/assets/images/project_motrilog_card.png',
     links: [
-      { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/Ma16q/MotriLog', type: 'outline' }
+      { label: 'Android app on GitHub', labelAr: 'تطبيق الأندرويد', url: 'https://github.com/Ma16q/MotriLog-App', type: 'outline' },
+      { label: 'Web platform on GitHub', labelAr: 'منصة الويب', url: 'https://github.com/Ma16q/MotriLog', type: 'outline' }
     ],
-    techStack: ['Python 3.9+', 'Flask', 'MongoDB', 'Docker & Compose', 'Leaflet.js', 'OpenStreetMap', 'REST APIs', 'Telegram Bot Service'],
+    techStack: ['Java', 'SQLite', 'AlarmManager', 'Android SDK', 'Python', 'Flask', 'MongoDB', 'Docker Compose', 'Leaflet.js', 'Telegram Bot'],
     highlights: [
-      'Comprehensive vehicle maintenance log history & scheduled service tracking',
-      'Predictive service algorithm estimating oil life, brake wear, and inspection intervals',
-      'Interactive nearby workshop locator utilizing Leaflet.js and OpenStreetMap without paid API dependencies',
-      'Synchronized multi-container deployment architecture via Docker Compose & MongoDB',
-      'Telegram bot integration for instant maintenance alerts and reminder notifications'
+      'Android: service and expense logs for each vehicle, with receipt photos',
+      'Android: reminders by date or mileage, scheduled with AlarmManager and kept after a restart',
+      'Android: monthly cost reports, Arabic and English, a custom gauge and odometer on launch',
+      'Web (team project): next service predicted from mileage, with Telegram alerts',
+      'Web (team project): nearby workshops on a Leaflet and OpenStreetMap map, Docker Compose setup'
     ],
     highlightsAr: [
-      'سجل شامل لتوثيق وتتبع عمليات الصيانة الدورية والفحص الفني للمركبة',
-      'خوارزمية ذكية للتنبؤ باحتياجات ومواعيد الصيانة الدورية (تغيير الزيوت، استهلاك الفرامل، والفحص القادم)',
-      'خريطة تفاعلية لتحديد مواقع ورش ومراكز الصيانة القريبة باستخدام Leaflet.js و OpenStreetMap',
-      'معمارية حاويات معيارية متكاملة عبر Docker Compose وقاعدة بيانات MongoDB',
-      'ربط مع خدمة Telegram Bot لإرسال تنبيهات الصيانة والإشعارات الفورية للمستخدم'
+      'أندرويد: سجل صيانة ومصاريف لكل سيارة مع صور الفواتير',
+      'أندرويد: تذكير بالتاريخ أو المسافة عبر AlarmManager ويبقى حتى بعد إعادة التشغيل',
+      'أندرويد: تقارير شهرية للتكاليف، بالعربي والإنجليزي، مع عداد متحرك عند الفتح',
+      'الويب (مشروع جماعي): توقع الصيانة القادمة من المسافة مع تنبيهات Telegram',
+      'الويب (مشروع جماعي): الورش القريبة على خريطة Leaflet و OpenStreetMap، وتشغيل عبر Docker Compose'
     ]
   },
   {
@@ -278,6 +279,21 @@ export const experienceData: ExperienceItem[] = [
     tags: ['Leadership', 'Design']
   },
   {
+    id: 'ai-club',
+    logo: '/assets/images/clubs/ai.webp',
+    kind: 'club',
+    current: true,
+    role: 'Head of Design Committee',
+    roleAr: 'قائد لجنة التصميم',
+    organization: 'AI & Robot Club',
+    organizationAr: 'نادي الذكاء الاصطناعي والروبوت',
+    period: 'Jan 2025 – Present',
+    periodAr: 'يناير 2025 – الآن',
+    description: 'Started on the media committee and now lead the design committee. Received a certificate of appreciation from the club.',
+    descriptionAr: 'بدأت في لجنة الإعلام، والآن أقود لجنة التصميم، وحصلت على شهادة شكر وتقدير من النادي.',
+    tags: ['Leadership', 'Design', 'AI']
+  },
+  {
     id: 'gdg-campus',
     logo: '/assets/images/clubs/gdg.webp',
     kind: 'club',
@@ -304,21 +320,6 @@ export const experienceData: ExperienceItem[] = [
     description: 'Part of the club’s programming and development committee. Received a certificate of appreciation for the From Campus to Career workshop.',
     descriptionAr: 'عضو في لجنة البرمجة والتطوير بالنادي، وحصلت على شهادة شكر وتقدير على ورشة From Campus to Career.',
     tags: ['Programming', 'Workshops']
-  },
-  {
-    id: 'ai-club',
-    logo: '/assets/images/clubs/ai.webp',
-    kind: 'club',
-    current: true,
-    role: 'Head of Design Committee',
-    roleAr: 'قائد لجنة التصميم',
-    organization: 'AI & Robot Club',
-    organizationAr: 'نادي الذكاء الاصطناعي والروبوت',
-    period: 'Jan 2025 – Present',
-    periodAr: 'يناير 2025 – الآن',
-    description: 'Started on the media committee and now lead the design committee. Received a certificate of appreciation from the club.',
-    descriptionAr: 'بدأت في لجنة الإعلام، والآن أقود لجنة التصميم، وحصلت على شهادة شكر وتقدير من النادي.',
-    tags: ['Leadership', 'Design', 'AI']
   },
   {
     id: 'ccsit-club',

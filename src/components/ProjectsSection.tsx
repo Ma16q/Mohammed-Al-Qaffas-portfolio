@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { projectsData } from '../data/portfolioData';
 import { ProjectCard } from './ProjectCard';
 import { Reveal } from './Reveal';
+import { ParticleTitle } from './ParticleTitle';
 import type { Category, Project } from '../types/portfolio';
 import { LayoutGrid, Smartphone, Box, Gamepad2, Search, X, ExternalLink, Filter } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
@@ -228,7 +229,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       <div className="container">
         <Reveal className="section-header">
           <span className="section-pill">{t.projects.sectionPill}</span>
-          <h2 className="section-title">{t.projects.sectionTitle}</h2>
+          <ParticleTitle className="section-title" text={t.projects.sectionTitle} />
           <p className="section-desc">
             {t.projects.sectionDesc}
           </p>

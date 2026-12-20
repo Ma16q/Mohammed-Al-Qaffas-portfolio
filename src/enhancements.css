@@ -3493,133 +3493,43 @@ body.light-mode .nav-pill::after {
   margin-bottom: 0.5rem;
 }
 
-/* --- PROJECT FLIP CARDS: the picture with simple details on the front, the full story on the back --- */
-.project-card.flip-card,
-body.light-mode .project-card.flip-card {
-  padding: 0;
-  background: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  overflow: visible;
-  perspective: 1400px;
+
+/* Club logos in the site's own tone: quiet grey at rest, their real colours on hover and when open */
+.xp-logo {
+  filter: grayscale(1) contrast(1.05);
+  opacity: 0.8;
+  transition: filter 0.25s ease, opacity 0.25s ease;
 }
 
-.flip-inner {
-  display: grid;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  cursor: pointer;
+.xp-tab:hover .xp-logo,
+.xp-tab.is-active .xp-logo {
+  filter: none;
+  opacity: 1;
 }
 
-.flip-card.is-flipped .flip-inner {
-  transform: rotateY(180deg);
+.xp-icon.has-logo {
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
-.flip-face {
-  grid-area: 1 / 1;
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  overflow: hidden;
-  transition: border-color var(--transition-smooth);
+/* Section title drawn in particles: the real text stays for reading tools, only made transparent */
+.particle-title {
+  position: relative;
 }
 
-body.light-mode .flip-face {
-  background: #ffffff;
-  border-color: rgba(214, 211, 209, 0.9);
+.particle-title-canvas {
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  pointer-events: none;
+  display: none;
 }
 
-.flip-card:hover .flip-face {
-  border-color: var(--glass-border-hover);
+.particle-title.is-particles {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
 }
 
-.flip-back {
-  transform: rotateY(180deg);
-  gap: 0.9rem;
-}
-
-.flip-tagline {
-  margin: 0.35rem 0 1rem;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: var(--text-muted);
-}
-
-.flip-foot {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: auto;
-}
-
-.flip-foot .project-tags {
-  margin: 0;
-}
-
-.flip-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  flex-shrink: 0;
-  padding: 0.45rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid var(--glass-border);
-  background: none;
-  font: inherit;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: color 0.16s ease, border-color 0.16s ease;
-}
-
-.flip-toggle:hover {
-  color: var(--text-main);
-  border-color: var(--glass-border-hover);
-}
-
-.flip-back-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.flip-back-head .project-title {
-  margin: 0;
-}
-
-.flip-back .project-summary {
-  margin: 0;
-}
-
-.flip-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.flip-stack span {
-  font-size: 0.75rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: rgba(124, 159, 217, 0.08);
-  border: 1px solid rgba(124, 159, 217, 0.22);
-  color: var(--accent-cyan);
-}
-
-.flip-back .project-actions {
-  margin-top: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flip-inner {
-    transition: none;
-  }
+.particle-title.is-particles .particle-title-canvas {
+  display: block;
 }
