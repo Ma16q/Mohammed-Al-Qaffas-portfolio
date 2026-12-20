@@ -276,16 +276,18 @@ export class OrbitScene {
         const mx = (x1 + x2) / 2 - this.pointer.x;
         const my = (y1 + y2) / 2 - this.pointer.y;
         const d = Math.hypot(mx, my);
-        const reach = 18 + s * 0.42;
+        const reach = 26 + s * 0.55;
         if (d < reach) {
           const k = (1 - d / reach) ** 2;
-          const push = k * 16;
-          for (let b = 0; b < 3; b++) {
-            const f = (b + 0.5) / 3;
-            const j = scatter[(i * 3 + b) % scatter.length] * k * 14;
-            dots.rect(x1 + (x2 - x1) * f + (mx / (d || 1)) * push + j - 0.8, y1 + (y2 - y1) * f + (my / (d || 1)) * push - j - 0.8, 1.6, 1.6);
+          // Pushed out of the cursor's way, with a little shimmer so they read as loose particles
+          const push = k * 30;
+          const shimmer = Math.sin(this.clock * 0.006 + i) * 3 * k;
+          for (let b = 0; b < 4; b++) {
+            const f = (b + 0.5) / 4;
+            const j = scatter[(i * 3 + b) % scatter.length] * k * 26 + shimmer;
+            dots.rect(x1 + (x2 - x1) * f + (mx / (d || 1)) * push + j - 1, y1 + (y2 - y1) * f + (my / (d || 1)) * push - j - 1, 2, 2);
           }
-          if (k > 0.2) continue;
+          if (k > 0.15) continue;
         }
       }
       const path = accents[i] ? blue : plain;
@@ -299,7 +301,7 @@ export class OrbitScene {
     ctx.lineWidth = 1.4;
     ctx.strokeStyle = `rgba(${accent}, ${Math.min(1, light + 0.15).toFixed(3)})`;
     ctx.stroke(blue);
-    ctx.fillStyle = `rgba(${accent}, 0.8)`;
+    ctx.fillStyle = `rgba(${accent}, 0.95)`;
     ctx.fill(dots);
   }
 
