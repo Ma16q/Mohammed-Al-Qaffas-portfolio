@@ -368,7 +368,8 @@ export class OrbitScene {
       this.grip.x = e.clientX;
       this.grip.moved += Math.abs(dx);
       if (this.grip.moved > 6) this.dragged = true;
-      this.spin = dx * 0.004;
+      // The front of the ring follows the hand: dragging right moves the near models right
+      this.spin = -dx * 0.004;
       this.angle += this.spin;
       this.host.style.cursor = 'grabbing';
       if (this.still) this.paint();
