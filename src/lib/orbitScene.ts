@@ -199,10 +199,6 @@ export class OrbitScene {
     const { cx, cy, rx, ry, size } = this.ring();
     const formed = this.formStart < 0 ? 0 : this.still ? 1 : clamp((performance.now() - this.formStart) / FORM_MS);
 
-    const photoBox = this.host.querySelector('.avatar-3d-card')?.getBoundingClientRect();
-    const canvasBox = this.front.getBoundingClientRect();
-    const k = this.width / (canvasBox.width || 1);
-    const photo = photoBox ? { l: (photoBox.left - canvasBox.left) * k, t: (photoBox.top - canvasBox.top) * k, r: (photoBox.right - canvasBox.left) * k, b: (photoBox.bottom - canvasBox.top) * k } : null;
     for (const [canvas, front] of [[this.back, false], [this.front, true]] as [HTMLCanvasElement, boolean][]) {
       const ctx = canvas.getContext('2d')!;
       ctx.clearRect(0, 0, this.width, this.height);
@@ -225,6 +221,19 @@ export class OrbitScene {
         const near = (depth + 1) / 2;
         const s = size * (0.72 + 0.28 * near) * (1 + 0.45 * o.grow);
         Object.assign(o, { x: px, y: py - s * 1.1, r: s * 1.35, depth });
+        // A light trail of particles behind each model along the ring: the projects travel together
+        if (!this.still && formed > 0.6) {
+          const trail = new Path2D();
+          for (let k = 1; k <= 7; k++) {
+            const back = theta - k * 0.045;
+            const tx = cx + rx * Math.cos(back);
+            const ty = cy + ry * Math.sin(back);
+            const size = 1.6 - k * 0.15;
+            trail.rect(tx - size / 2, ty - size / 2 - 1, size, size);
+          }
+          ctx.fillStyle = `rgba(${accent}, ${(0.5 * (0.42 + 0.58 * ((depth + 1) / 2)) * Math.min(1, (formed - 0.6) * 2.5)).toFixed(3)})`;
+          ctx.fill(trail);
+        }
         const light = this.hovered && this.hovered !== o ? 0.35 : 0.42 + 0.58 * near;
         // A soft shadow on the ring's plane, under each model
         const { shadow } = PALETTE[this.theme];
@@ -239,7 +248,7 @@ export class OrbitScene {
         ctx.arc(0, 0, s * 1.15, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
-        this.paintModel(ctx, o, px, py, s, light, formed, line, accent, front ? photo : null);
+        this.paintModel(ctx, o, px, py, s, light, formed, line, accent);
         if (o.grow > 0.05) {
           ctx.font = `500 ${12 + o.grow}px 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif`;
           ctx.textAlign = 'center';
@@ -250,10 +259,12 @@ export class OrbitScene {
     }
   }
 
-  private paintModel(ctx: CanvasRenderingContext2D, o: Orbiter, px: number, py: number, s: number, light: number, formed: number, line: string, accent: string, photo: { l: number; t: number; r: number; b: number } | null) {
+  private paintModel(ctx: CanvasRenderingContext2D, o: Orbiter, px: number, py: number, s: number, light: number, formed: number, line: string, accent: string) {
     const model = wireModels[o.project.id];
     model.write(pose, accents, this.still ? { a: 0, since: 0, turns: 0 } : o.act);
-    const yaw = this.still ? 0.3 : o.yaw + o.leanX;
+    // Facing the visitor at the front of the ring; only on the far side may a model swing round
+    const near = (o.depth + 1) / 2;
+    const yaw = this.still ? 0.3 : Math.sin(this.clock * 0.0006 + this.orbiters.indexOf(o) * 1.3) * 0.9 * (1 - near) ** 1.5 + o.leanX;
     const cy = Math.cos(yaw);
     const sy = Math.sin(yaw);
     const cp = Math.cos(PITCH + o.leanY);
@@ -262,11 +273,7 @@ export class OrbitScene {
     const plain = new Path2D();
     const blue = new Path2D();
     const dots = new Path2D();
-    // Over the light photo a line takes a dark ink; right at the photo's edge it breaks into particles
-    const inkPlain = new Path2D();
-    const inkBlue = new Path2D();
-    const seam = new Path2D();
-    const inks = this.theme === 'dark' && photo;
+
     const at = (x: number, y: number, z: number): [number, number] => {
       const rz = z * cy - x * sy;
       return [px + (x * cy + z * sy) * s, py - (y * cp - rz * sp) * s];
@@ -306,27 +313,17 @@ export class OrbitScene {
           }
         }
       }
-      let path = accents[i] ? blue : plain;
-      if (inks) {
-        const mx = (x1 + x2) / 2;
-        const my = (y1 + y2) / 2;
-        const inside = mx > photo.l && mx < photo.r && my > photo.t && my < photo.b;
-        const edge = Math.min(Math.abs(mx - photo.l), Math.abs(mx - photo.r), Math.abs(my - photo.t), Math.abs(my - photo.b));
-        if (edge < 6 && (inside || (my > photo.t && my < photo.b) || (mx > photo.l && mx < photo.r))) {
-          for (let b = 0; b < 2; b++) {
-            const f = (b + 0.5) / 2;
-            const j = scatter[(i * 3 + b) % scatter.length] * 5;
-            seam.rect(x1 + (x2 - x1) * f + j - 0.8, y1 + (y2 - y1) * f - j - 0.8, 1.6, 1.6);
-          }
-          continue;
-        }
-        if (inside) path = accents[i] ? inkBlue : inkPlain;
-      }
+      const path = accents[i] ? blue : plain;
       path.moveTo(x1, y1);
       path.lineTo(x2, y2);
     }
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
+    // A casing in the page colour under every line keeps the model readable over the photo as well as the page
+    ctx.lineWidth = 3.6;
+    ctx.strokeStyle = `rgba(${PALETTE[this.theme].casing}, ${(0.7 * Math.min(1, light + 0.2)).toFixed(3)})`;
+    ctx.stroke(plain);
+    ctx.stroke(blue);
     ctx.lineWidth = 1.1;
     ctx.strokeStyle = `rgba(${line}, ${(0.85 * light).toFixed(3)})`;
     ctx.stroke(plain);
@@ -335,16 +332,6 @@ export class OrbitScene {
     ctx.stroke(blue);
     ctx.fillStyle = `rgba(${accent}, 0.95)`;
     ctx.fill(dots);
-    if (inks) {
-      ctx.lineWidth = 1.25;
-      ctx.strokeStyle = `rgba(28, 25, 23, ${(0.9 * Math.max(light, 0.6)).toFixed(3)})`;
-      ctx.stroke(inkPlain);
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = 'rgba(39, 79, 168, 0.95)';
-      ctx.stroke(inkBlue);
-      ctx.fillStyle = `rgba(${accent}, 0.9)`;
-      ctx.fill(seam);
-    }
   }
 
   private hit(e: MouseEvent | PointerEvent) {

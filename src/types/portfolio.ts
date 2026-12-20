@@ -8,6 +8,9 @@ export interface Project {
   tags: { text: string; textAr?: string; color?: 'cyan' | 'pink' | 'green' | 'default' }[];
   summary: string;
   summaryAr?: string;
+  /** One short line for the front of the card */
+  tagline?: string;
+  taglineAr?: string;
   image?: string;
   imageDark?: string;
   appIcon?: string;

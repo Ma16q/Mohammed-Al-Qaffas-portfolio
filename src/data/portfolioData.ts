@@ -20,6 +20,8 @@ export interface ExperienceItem {
 export const projectsData: Project[] = [
   {
     id: 'capsule-tahawul',
+    tagline: 'Training platform with payments and an AI course assistant',
+    taglineAr: 'منصة تدريب فيها دفع إلكتروني ومساعد ذكي للدورات',
     title: 'Capsule Tahawul',
     titleAr: 'منصة كبسولة تحول (Capsule Tahawul)',
     category: 'web-3d',
@@ -55,6 +57,8 @@ export const projectsData: Project[] = [
   },
   {
     id: 'motrilog',
+    tagline: 'Predicts when your car needs its next service',
+    taglineAr: 'يتوقع موعد الصيانة القادمة لسيارتك',
     title: 'MotriLog',
     titleAr: 'موتري لوج (MotriLog)',
     category: 'web-3d',
@@ -89,6 +93,8 @@ export const projectsData: Project[] = [
   },
   {
     id: 'ghos',
+    tagline: 'Game keys store with two-step sign-in',
+    taglineAr: 'متجر مفاتيح ألعاب بتحقق من خطوتين',
     title: 'ghos (GameHub Store)',
     titleAr: 'متجر غوس للألعاب (ghos)',
     category: 'web-3d',
@@ -122,6 +128,8 @@ export const projectsData: Project[] = [
   },
   {
     id: 'sunan',
+    tagline: 'A book of daily Sunnah practices, on Google Play',
+    taglineAr: 'كتاب السنن والآداب اليومية، على Google Play',
     title: 'Mustahabbat Wa Sunan',
     titleAr: 'مستحبات وسنن',
     category: 'mobile',
@@ -155,6 +163,8 @@ export const projectsData: Project[] = [
   },
   {
     id: 'musbihati',
+    tagline: 'A tasbih counter with a countdown, on Google Play',
+    taglineAr: 'عداد تسبيح بعد تنازلي، على Google Play',
     title: 'Musbihati',
     titleAr: 'مسبحتي',
     category: 'mobile',
@@ -186,6 +196,8 @@ export const projectsData: Project[] = [
   },
   {
     id: 'numbers-game',
+    tagline: 'Tap the higher number and keep the streak',
+    taglineAr: 'اختر الرقم الأكبر وحافظ على السلسلة',
     title: 'Numbers Game',
     titleAr: 'لعبة الأرقام (Numbers Game)',
     category: 'mobile',
@@ -303,19 +315,6 @@ export const experienceData: ExperienceItem[] = [
     tags: ['Leadership', 'Design', 'AI']
   },
   {
-    id: 'hackathon',
-    kind: 'award',
-    role: 'Industriathon Hackathon, Advanced Technology Track',
-    roleAr: 'هاكاثون Industriathon - مسار التقنيات المتقدمة',
-    organization: 'Industrial & Systems Engineering Club, KFUPM',
-    organizationAr: 'نادي الهندسة الصناعية والنظم - جامعة الملك فهد للبترول والمعادن',
-    period: 'Participation certificate',
-    periodAr: 'شهادة مشاركة',
-    description: 'Took part with a team presenting technical solutions for digital manufacturing, supply chains and logistics. The event was supported by the Ministry of Industry and Mineral Resources.',
-    descriptionAr: 'شاركت مع فريق قدّم حلولاً تقنية في التصنيع الرقمي وسلاسل الإمداد واللوجستيات، بدعم من وزارة الصناعة والثروة المعدنية.',
-    tags: ['Hackathon', 'Teamwork']
-  },
-  {
     id: 'ccsit-club',
     kind: 'club',
     role: 'Media Committee Member',
@@ -327,6 +326,19 @@ export const experienceData: ExperienceItem[] = [
     description: 'Worked on the media committee of the College of Computer Science and IT club.',
     descriptionAr: 'عضو في لجنة الإعلام بنادي كلية علوم الحاسب وتقنية المعلومات.',
     tags: ['Media']
+  },
+  {
+    id: 'hackathon',
+    kind: 'award',
+    role: 'Industriathon Hackathon, Advanced Technology Track',
+    roleAr: 'هاكاثون Industriathon - مسار التقنيات المتقدمة',
+    organization: 'Industrial & Systems Engineering Club, KFUPM',
+    organizationAr: 'نادي الهندسة الصناعية والنظم - جامعة الملك فهد للبترول والمعادن',
+    period: 'Participation certificate',
+    periodAr: 'شهادة مشاركة',
+    description: 'Took part with a team presenting technical solutions for digital manufacturing, supply chains and logistics. The event was supported by the Ministry of Industry and Mineral Resources.',
+    descriptionAr: 'شاركت مع فريق قدّم حلولاً تقنية في التصنيع الرقمي وسلاسل الإمداد واللوجستيات، بدعم من وزارة الصناعة والثروة المعدنية.',
+    tags: ['Hackathon', 'Teamwork']
   },
   {
     id: 'iau-degree',

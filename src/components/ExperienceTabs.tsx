@@ -71,11 +71,22 @@ export const ExperienceTabs: React.FC<ExperienceTabsProps> = ({ onSelectSkill })
         <span className="xp-rail" aria-hidden="true">
           <motion.span className="xp-rail-fill" animate={{ scaleY: (index + 0.5) / experienceData.length }} transition={{ type: 'spring', stiffness: 220, damping: 28 }} />
         </span>
-        {experienceData.map((e) => {
+        {experienceData.map((e, i) => {
           const active = e.id === item.id;
           const Icon = ICON[e.kind];
+          const club = e.kind === 'club';
+          const firstClub = club && experienceData[i - 1]?.kind !== 'club';
+          const lastClub = club && experienceData[i + 1]?.kind !== 'club';
           return (
-            <div key={e.id} className="xp-entry">
+            <div key={e.id} className={`xp-entry ${club ? 'is-club' : ''} ${firstClub ? 'is-first-club' : ''} ${lastClub ? 'is-last-club' : ''}`}>
+              {/* The student clubs sit together under one heading, on a branch of the rail */}
+              {firstClub && (
+                <div className="xp-group" aria-hidden="true">
+                  <Users size={14} />
+                  <span>{isAr ? 'الأندية الطلابية' : 'Student clubs'}</span>
+                  <span className="xp-group-count">{experienceData.filter((x) => x.kind === 'club').length}</span>
+                </div>
+              )}
               <button
                 type="button"
                 role="tab"

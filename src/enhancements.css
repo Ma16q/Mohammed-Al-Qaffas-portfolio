@@ -3385,3 +3385,187 @@ body.light-mode .nav-pill::after {
   background: none;
   box-shadow: none;
 }
+
+/* Student clubs: one group under a heading, indented on a branch of the rail */
+.xp-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.6rem 0 0.2rem;
+  padding-inline-start: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.xp-group-count {
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  font-size: 0.7rem;
+}
+
+.xp-entry.is-club {
+  position: relative;
+  margin-inline-start: 14px;
+}
+
+/* The branch: a hairline joining the clubs, beside the main rail */
+.xp-entry.is-club::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -4px;
+  width: 1px;
+  background: var(--glass-border);
+}
+
+.xp-entry.is-first-club::before {
+  top: 2.2rem;
+}
+
+.xp-entry.is-last-club::before {
+  bottom: 50%;
+}
+
+.xp-entry.is-club .xp-node {
+  inset-inline-start: -38px;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+}
+
+.xp-entry.is-last-club {
+  margin-bottom: 0.5rem;
+}
+
+/* --- PROJECT FLIP CARDS: the picture with simple details on the front, the full story on the back --- */
+.project-card.flip-card,
+body.light-mode .project-card.flip-card {
+  padding: 0;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
+  perspective: 1400px;
+}
+
+.flip-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  transition: border-color var(--transition-smooth);
+}
+
+body.light-mode .flip-face {
+  background: #ffffff;
+  border-color: rgba(214, 211, 209, 0.9);
+}
+
+.flip-card:hover .flip-face {
+  border-color: var(--glass-border-hover);
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  gap: 0.9rem;
+}
+
+.flip-tagline {
+  margin: 0.35rem 0 1rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.flip-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.flip-foot .project-tags {
+  margin: 0;
+}
+
+.flip-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: none;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.flip-toggle:hover {
+  color: var(--text-main);
+  border-color: var(--glass-border-hover);
+}
+
+.flip-back-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.flip-back-head .project-title {
+  margin: 0;
+}
+
+.flip-back .project-summary {
+  margin: 0;
+}
+
+.flip-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.flip-stack span {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(124, 159, 217, 0.08);
+  border: 1px solid rgba(124, 159, 217, 0.22);
+  color: var(--accent-cyan);
+}
+
+.flip-back .project-actions {
+  margin-top: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition: none;
+  }
+}
