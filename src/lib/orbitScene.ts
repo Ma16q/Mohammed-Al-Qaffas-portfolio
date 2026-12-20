@@ -143,8 +143,10 @@ export class OrbitScene {
   private ring() {
     const photo = this.host.querySelector<HTMLElement>('.avatar-3d-card');
     const ph = photo?.offsetHeight ?? this.height * 0.7;
-    const rx = this.width / 2 - this.side * 0.38;
-    return { cx: this.width / 2, cy: 40 + ph * 0.8, rx, ry: rx * 0.24, size: clamp(rx * 0.155, 25, 44) };
+    const size = clamp((this.width / 2 - this.side * 0.38) * 0.155, 25, 44);
+    // Room at both ends for a hovered model at full size, so it is never cut by the canvas edge
+    const rx = this.width / 2 - Math.max(this.side * 0.38, size * 2.4);
+    return { cx: this.width / 2, cy: 40 + ph * 0.8, rx, ry: rx * 0.24, size };
   }
 
   private run = () => {
@@ -197,6 +199,10 @@ export class OrbitScene {
     const { cx, cy, rx, ry, size } = this.ring();
     const formed = this.formStart < 0 ? 0 : this.still ? 1 : clamp((performance.now() - this.formStart) / FORM_MS);
 
+    const photoBox = this.host.querySelector('.avatar-3d-card')?.getBoundingClientRect();
+    const canvasBox = this.front.getBoundingClientRect();
+    const k = this.width / (canvasBox.width || 1);
+    const photo = photoBox ? { l: (photoBox.left - canvasBox.left) * k, t: (photoBox.top - canvasBox.top) * k, r: (photoBox.right - canvasBox.left) * k, b: (photoBox.bottom - canvasBox.top) * k } : null;
     for (const [canvas, front] of [[this.back, false], [this.front, true]] as [HTMLCanvasElement, boolean][]) {
       const ctx = canvas.getContext('2d')!;
       ctx.clearRect(0, 0, this.width, this.height);
@@ -233,17 +239,7 @@ export class OrbitScene {
         ctx.arc(0, 0, s * 1.15, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
-        // In front of the photo a model casts a soft shade on it, in the page colour, so its lines stay
-        // readable over the light photo. Over the page itself the shade matches the background and disappears
-        if (front) {
-          const shade = ctx.createRadialGradient(px, py - s * 1.05, 0, px, py - s * 1.05, s * 1.7);
-          shade.addColorStop(0, `rgba(${PALETTE[this.theme].casing}, ${(0.62 * Math.min(1, formed * 1.5)).toFixed(3)})`);
-          shade.addColorStop(0.55, `rgba(${PALETTE[this.theme].casing}, ${(0.35 * Math.min(1, formed * 1.5)).toFixed(3)})`);
-          shade.addColorStop(1, `rgba(${PALETTE[this.theme].casing}, 0)`);
-          ctx.fillStyle = shade;
-          ctx.fillRect(px - s * 1.7, py - s * 2.75, s * 3.4, s * 3.4);
-        }
-        this.paintModel(ctx, o, px, py, s, light, formed, line, accent);
+        this.paintModel(ctx, o, px, py, s, light, formed, line, accent, front ? photo : null);
         if (o.grow > 0.05) {
           ctx.font = `500 ${12 + o.grow}px 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif`;
           ctx.textAlign = 'center';
@@ -254,7 +250,7 @@ export class OrbitScene {
     }
   }
 
-  private paintModel(ctx: CanvasRenderingContext2D, o: Orbiter, px: number, py: number, s: number, light: number, formed: number, line: string, accent: string) {
+  private paintModel(ctx: CanvasRenderingContext2D, o: Orbiter, px: number, py: number, s: number, light: number, formed: number, line: string, accent: string, photo: { l: number; t: number; r: number; b: number } | null) {
     const model = wireModels[o.project.id];
     model.write(pose, accents, this.still ? { a: 0, since: 0, turns: 0 } : o.act);
     const yaw = this.still ? 0.3 : o.yaw + o.leanX;
@@ -266,6 +262,11 @@ export class OrbitScene {
     const plain = new Path2D();
     const blue = new Path2D();
     const dots = new Path2D();
+    // Over the light photo a line takes a dark ink; right at the photo's edge it breaks into particles
+    const inkPlain = new Path2D();
+    const inkBlue = new Path2D();
+    const seam = new Path2D();
+    const inks = this.theme === 'dark' && photo;
     const at = (x: number, y: number, z: number): [number, number] => {
       const rz = z * cy - x * sy;
       return [px + (x * cy + z * sy) * s, py - (y * cp - rz * sp) * s];
@@ -305,7 +306,22 @@ export class OrbitScene {
           }
         }
       }
-      const path = accents[i] ? blue : plain;
+      let path = accents[i] ? blue : plain;
+      if (inks) {
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        const inside = mx > photo.l && mx < photo.r && my > photo.t && my < photo.b;
+        const edge = Math.min(Math.abs(mx - photo.l), Math.abs(mx - photo.r), Math.abs(my - photo.t), Math.abs(my - photo.b));
+        if (edge < 6 && (inside || (my > photo.t && my < photo.b) || (mx > photo.l && mx < photo.r))) {
+          for (let b = 0; b < 2; b++) {
+            const f = (b + 0.5) / 2;
+            const j = scatter[(i * 3 + b) % scatter.length] * 5;
+            seam.rect(x1 + (x2 - x1) * f + j - 0.8, y1 + (y2 - y1) * f - j - 0.8, 1.6, 1.6);
+          }
+          continue;
+        }
+        if (inside) path = accents[i] ? inkBlue : inkPlain;
+      }
       path.moveTo(x1, y1);
       path.lineTo(x2, y2);
     }
@@ -319,6 +335,16 @@ export class OrbitScene {
     ctx.stroke(blue);
     ctx.fillStyle = `rgba(${accent}, 0.95)`;
     ctx.fill(dots);
+    if (inks) {
+      ctx.lineWidth = 1.25;
+      ctx.strokeStyle = `rgba(28, 25, 23, ${(0.9 * Math.max(light, 0.6)).toFixed(3)})`;
+      ctx.stroke(inkPlain);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(39, 79, 168, 0.95)';
+      ctx.stroke(inkBlue);
+      ctx.fillStyle = `rgba(${accent}, 0.9)`;
+      ctx.fill(seam);
+    }
   }
 
   private hit(e: MouseEvent | PointerEvent) {
