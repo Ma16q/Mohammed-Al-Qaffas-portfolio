@@ -15,6 +15,8 @@ export interface ExperienceItem {
   kind: 'work' | 'club' | 'award' | 'study';
   /** Still going on */
   current?: boolean;
+  /** The organisation's logo, if there is one */
+  logo?: string;
 }
 
 export const projectsData: Project[] = [
@@ -262,6 +264,7 @@ export const experienceData: ExperienceItem[] = [
   },
   {
     id: 'tec-club',
+    logo: '/assets/images/clubs/tec.webp',
     kind: 'club',
     current: true,
     role: 'Vice Head of Design Committee',
@@ -276,6 +279,7 @@ export const experienceData: ExperienceItem[] = [
   },
   {
     id: 'gdg-campus',
+    logo: '/assets/images/clubs/gdg.webp',
     kind: 'club',
     role: 'Head of Design & Publishing Committee',
     roleAr: 'قائد لجنة التصميم والنشر',
@@ -289,6 +293,7 @@ export const experienceData: ExperienceItem[] = [
   },
   {
     id: 'programming-club',
+    logo: '/assets/images/clubs/programming.webp',
     kind: 'club',
     role: 'Programming & Development Committee Member',
     roleAr: 'عضو لجنة البرمجة والتطوير',
@@ -302,6 +307,7 @@ export const experienceData: ExperienceItem[] = [
   },
   {
     id: 'ai-club',
+    logo: '/assets/images/clubs/ai.webp',
     kind: 'club',
     current: true,
     role: 'Head of Design Committee',
@@ -316,6 +322,7 @@ export const experienceData: ExperienceItem[] = [
   },
   {
     id: 'ccsit-club',
+    logo: '/assets/images/clubs/ccsit.webp',
     kind: 'club',
     role: 'Media Committee Member',
     roleAr: 'عضو لجنة الإعلام',

@@ -3391,11 +3391,65 @@ body.light-mode .nav-pill::after {
   display: flex;
   align-items: center;
   gap: 0.45rem;
+  width: 100%;
   margin: 0.6rem 0 0.2rem;
-  padding-inline-start: 0.8rem;
-  font-size: 0.78rem;
+  padding: 0.35rem 0.8rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-size: 0.8rem;
   font-weight: 500;
-  color: var(--text-dim);
+  color: var(--text-muted);
+  text-align: start;
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.xp-group:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.xp-group-chevron {
+  margin-inline-start: auto;
+  transition: transform 0.2s ease;
+}
+
+.xp-group[aria-expanded='false'] .xp-group-chevron {
+  transform: rotate(90deg);
+}
+
+[dir='rtl'] .xp-group[aria-expanded='false'] .xp-group-chevron {
+  transform: rotate(-90deg);
+}
+
+/* Club logos: real marks in place of the generic icon */
+.xp-icon.has-logo {
+  overflow: hidden;
+  padding: 0;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.xp-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.xp-card-logo {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  object-fit: cover;
+}
+
+.xp-card-title {
+  flex: 1;
+  min-width: 0;
 }
 
 .xp-group-count {

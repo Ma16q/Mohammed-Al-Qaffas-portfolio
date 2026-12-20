@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Award, Briefcase, GraduationCap, Users } from 'lucide-react';
+import { Award, Briefcase, ChevronDown, GraduationCap, Users } from 'lucide-react';
 import { experienceData, type ExperienceItem } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -15,13 +15,20 @@ interface ExperienceTabsProps {
   onSelectSkill?: (skill: string) => void;
 }
 
+/** The organisation's logo where there is one, otherwise the icon for its kind */
+const Mark: React.FC<{ item: ExperienceItem; size?: number }> = ({ item, size = 17 }) => {
+  const Icon = ICON[item.kind];
+  return item.logo ? <img src={item.logo} alt="" className="xp-logo" loading="lazy" /> : <Icon size={size} />;
+};
+
 const Card: React.FC<{ item: ExperienceItem; isAr: boolean; onSelectSkill?: (skill: string) => void; hint: string }> = ({ item, isAr, onSelectSkill, hint }) => {
   const Icon = ICON[item.kind];
   return (
     <>
       <span className="xp-card-mark" aria-hidden="true"><Icon size={100} /></span>
       <header className="xp-card-head">
-        <div>
+        {item.logo && <img src={item.logo} alt="" className="xp-card-logo" loading="lazy" />}
+        <div className="xp-card-title">
           <h4>{isAr ? item.roleAr : item.role}</h4>
           <p className="xp-org">{isAr ? item.organizationAr : item.organization}</p>
         </div>
@@ -43,6 +50,8 @@ export const ExperienceTabs: React.FC<ExperienceTabsProps> = ({ onSelectSkill })
   const { language, t } = useLanguage();
   const isAr = language === 'ar';
   const [open, setOpen] = useState(experienceData[0]?.id);
+  const [clubsOpen, setClubsOpen] = useState(true);
+  const clubCount = experienceData.filter((x) => x.kind === 'club').length;
   const index = Math.max(0, experienceData.findIndex((e) => e.id === open));
   const item = experienceData[index];
 
@@ -73,20 +82,22 @@ export const ExperienceTabs: React.FC<ExperienceTabsProps> = ({ onSelectSkill })
         </span>
         {experienceData.map((e, i) => {
           const active = e.id === item.id;
-          const Icon = ICON[e.kind];
           const club = e.kind === 'club';
           const firstClub = club && experienceData[i - 1]?.kind !== 'club';
           const lastClub = club && experienceData[i + 1]?.kind !== 'club';
           return (
-            <div key={e.id} className={`xp-entry ${club ? 'is-club' : ''} ${firstClub ? 'is-first-club' : ''} ${lastClub ? 'is-last-club' : ''}`}>
-              {/* The student clubs sit together under one heading, on a branch of the rail */}
+            <React.Fragment key={e.id}>
+              {/* The student clubs sit together under one heading that folds them away */}
               {firstClub && (
-                <div className="xp-group" aria-hidden="true">
+                <button type="button" className="xp-group" aria-expanded={clubsOpen} onClick={() => setClubsOpen((v) => !v)}>
                   <Users size={14} />
                   <span>{isAr ? 'الأندية الطلابية' : 'Student clubs'}</span>
-                  <span className="xp-group-count">{experienceData.filter((x) => x.kind === 'club').length}</span>
-                </div>
+                  <span className="xp-group-count">{isAr ? `${clubCount} مناصب` : `${clubCount} roles`}</span>
+                  <ChevronDown size={14} className="xp-group-chevron" />
+                </button>
               )}
+            {(!club || clubsOpen || active) && (
+            <div className={`xp-entry ${club ? 'is-club' : ''} ${firstClub ? 'is-first-club' : ''} ${lastClub ? 'is-last-club' : ''}`}>
               <button
                 type="button"
                 role="tab"
@@ -99,7 +110,7 @@ export const ExperienceTabs: React.FC<ExperienceTabsProps> = ({ onSelectSkill })
                 <span className="xp-node" aria-hidden="true">
                   {active && <motion.span layoutId={`xp-marker-${language}`} className="xp-marker" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
                 </span>
-                <span className="xp-icon" aria-hidden="true"><Icon size={17} /></span>
+                <span className={`xp-icon ${e.logo ? 'has-logo' : ''}`} aria-hidden="true"><Mark item={e} /></span>
                 <span className="xp-tab-text">
                   <span className="xp-tab-role">{isAr ? e.roleAr : e.role}</span>
                   <span className="xp-tab-org">{isAr ? e.organizationAr : e.organization}</span>
@@ -124,6 +135,8 @@ export const ExperienceTabs: React.FC<ExperienceTabsProps> = ({ onSelectSkill })
                 )}
               </AnimatePresence>
             </div>
+            )}
+            </React.Fragment>
           );
         })}
       </div>
