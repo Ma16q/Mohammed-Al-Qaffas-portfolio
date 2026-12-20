@@ -233,6 +233,16 @@ export class OrbitScene {
         ctx.arc(0, 0, s * 1.15, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
+        // In front of the photo a model casts a soft shade on it, in the page colour, so its lines stay
+        // readable over the light photo. Over the page itself the shade matches the background and disappears
+        if (front) {
+          const shade = ctx.createRadialGradient(px, py - s * 1.05, 0, px, py - s * 1.05, s * 1.7);
+          shade.addColorStop(0, `rgba(${PALETTE[this.theme].casing}, ${(0.62 * Math.min(1, formed * 1.5)).toFixed(3)})`);
+          shade.addColorStop(0.55, `rgba(${PALETTE[this.theme].casing}, ${(0.35 * Math.min(1, formed * 1.5)).toFixed(3)})`);
+          shade.addColorStop(1, `rgba(${PALETTE[this.theme].casing}, 0)`);
+          ctx.fillStyle = shade;
+          ctx.fillRect(px - s * 1.7, py - s * 2.75, s * 3.4, s * 3.4);
+        }
         this.paintModel(ctx, o, px, py, s, light, formed, line, accent);
         if (o.grow > 0.05) {
           ctx.font = `500 ${12 + o.grow}px 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif`;
@@ -301,12 +311,6 @@ export class OrbitScene {
     }
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    // A thin casing in the page colour under every line, so the model reads over the photo as well as
-    // over the page (the way maps keep labels readable on any ground)
-    ctx.lineWidth = 3.6;
-    ctx.strokeStyle = `rgba(${PALETTE[this.theme].casing}, ${(0.7 * Math.min(1, light + 0.2)).toFixed(3)})`;
-    ctx.stroke(plain);
-    ctx.stroke(blue);
     ctx.lineWidth = 1.1;
     ctx.strokeStyle = `rgba(${line}, ${(0.85 * light).toFixed(3)})`;
     ctx.stroke(plain);
