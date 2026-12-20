@@ -5,10 +5,10 @@ import {
   SiPython, SiOpenjdk, SiNodedotjs, SiReact, SiTypescript, SiTailwindcss, SiJavascript,
   SiHtml5, SiAndroidstudio, SiAndroid, SiGooglegemini, SiGit, SiGoogleplay
 } from 'react-icons/si';
-import { skillsData, experienceData } from '../data/portfolioData';
+import { skillsData } from '../data/portfolioData';
 import { Reveal } from './Reveal';
-import { trackSpotlight } from '../lib/pointer';
-import { ExternalLink, Briefcase, GraduationCap, Users, Trophy, Webhook } from 'lucide-react';
+import { ExperienceTabs } from './ExperienceTabs';
+import { ExternalLink, Briefcase, Webhook } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import type { Skill } from '../types/portfolio';
 
@@ -59,20 +59,6 @@ export const AboutSkills: React.FC<AboutSkillsProps> = ({ onSelectSkill }) => {
   const isAr = language === 'ar';
   const reduceMotion = useReducedMotion();
 
-  const getExpIcon = (id: string) => {
-    switch (id) {
-      case 'coop-training':
-        return <Briefcase size={16} style={{ color: 'var(--accent-cyan)' }} />;
-      case 'iau-degree':
-        return <GraduationCap size={16} style={{ color: 'var(--accent-pink)' }} />;
-      case 'gdg-campus':
-        return <Users size={16} style={{ color: '#10b981' }} />;
-      case 'hackathon':
-        return <Trophy size={16} style={{ color: '#f59e0b' }} />;
-      default:
-        return <Briefcase size={16} style={{ color: 'var(--accent-cyan)' }} />;
-    }
-  };
 
   return (
     <section className="about-section" id="about">
@@ -187,100 +173,7 @@ export const AboutSkills: React.FC<AboutSkillsProps> = ({ onSelectSkill }) => {
             </h3>
           </Reveal>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.25rem' }}>
-            {experienceData.map((exp, idx) => (
-              <Reveal key={exp.id} className="reveal-cell" delay={(idx % 3) * 0.08}>
-                <div
-                  className="mini-glass-card exp-card"
-                  onPointerMove={trackSpotlight}
-                  style={{
-                    padding: '1.35rem',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.65rem',
-                    borderRadius: '14px'
-                  }}
-                >
-                  {/* Top Row: Icon + Status Pill Badge */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
-                    <div style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: '10px',
-                      background: 'rgba(124, 159, 217, 0.08)',
-                      border: '1px solid rgba(124, 159, 217, 0.18)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}>
-                      {getExpIcon(exp.id)}
-                    </div>
-                    <span style={{
-                      fontSize: '0.75rem',
-                      fontWeight: 500,
-                      padding: '0.2rem 0.65rem',
-                      background: 'rgba(255, 255, 255, 0.04)',
-                      border: '1px solid var(--glass-border)',
-                      borderRadius: '12px',
-                      color: 'var(--text-muted)'
-                    }}>
-                      {isAr ? exp.periodAr : exp.period}
-                    </span>
-                  </div>
-
-                  {/* Main Titles */}
-                  <div>
-                    <h4 style={{
-                      margin: '0 0 0.35rem 0',
-                      fontSize: '1.05rem',
-                      fontWeight: 600,
-                      color: 'var(--text-main)',
-                      lineHeight: 1.45
-                    }}>
-                      {isAr ? exp.roleAr : exp.role}
-                    </h4>
-                    <p style={{
-                      margin: 0,
-                      fontSize: '0.86rem',
-                      fontWeight: 500,
-                      color: 'var(--accent-cyan)',
-                      lineHeight: 1.45
-                    }}>
-                      {isAr ? exp.organizationAr : exp.organization}
-                    </p>
-                  </div>
-
-                  {/* Description */}
-                  <p style={{
-                    fontSize: '0.88rem',
-                    color: 'var(--text-muted)',
-                    lineHeight: 1.6,
-                    margin: '0.15rem 0 0 0'
-                  }}>
-                    {isAr ? exp.descriptionAr : exp.description}
-                  </p>
-
-                  {/* Skill / Technology Tags - Clickable buttons */}
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: 'auto', paddingTop: '0.45rem' }}>
-                    {exp.tags.map((tag, tIdx) => (
-                      <button
-                        key={tIdx}
-                        type="button"
-                        className="exp-tag-btn"
-                        onClick={() => onSelectSkill?.(tag)}
-                        title={t.projects.clickToFilter}
-                        aria-label={`${tag} - ${t.projects.clickToFilter}`}
-                      >
-                        <span>{tag}</span>
-                        <span className="exp-tag-indicator" aria-hidden="true">↗</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <ExperienceTabs onSelectSkill={onSelectSkill} />
         </div>
       </div>
     </section>

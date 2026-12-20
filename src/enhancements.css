@@ -3082,3 +3082,223 @@ body.light-mode .avatar-3d-card.flipped {
 .section-header .section-desc {
   text-align: center !important;
 }
+
+/* --- EXPERIENCE: a list of roles beside one open card --- */
+.xp {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(0, 2fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.xp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-inline-end: 1px solid var(--glass-border);
+  padding-inline-end: 1rem;
+}
+
+.xp-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: none;
+  font: inherit;
+  color: var(--text-muted);
+  text-align: start;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.xp-tab:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-main);
+}
+
+.xp-tab.is-active {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  color: var(--text-main);
+}
+
+/* The active role is marked on the list's edge */
+.xp-tab.is-active::after {
+  content: '';
+  position: absolute;
+  inset-block: 0.7rem;
+  inset-inline-end: calc(-1rem - 1.5px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent-cyan);
+}
+
+.xp-icon,
+.xp-card-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
+}
+
+.xp-tab.is-active .xp-icon {
+  color: var(--accent-cyan);
+  border-color: rgba(124, 159, 217, 0.35);
+}
+
+.xp-tab-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.xp-tab-role {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.xp-tab-when,
+.xp-when {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.xp-stage {
+  min-width: 0;
+}
+
+.xp-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.75rem;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+}
+
+/* The role's icon, large and faint, in the card's corner */
+.xp-card-mark {
+  position: absolute;
+  inset-block-end: -10px;
+  inset-inline-start: -10px;
+  width: 120px;
+  height: 120px;
+  border: 0;
+  opacity: 0.07;
+}
+
+.xp-card-mark svg {
+  width: 100px;
+  height: 100px;
+}
+
+.xp-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.xp-card-head h4 {
+  margin: 0 0 0.3rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+.xp-org {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.xp-when {
+  flex-shrink: 0;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(124, 159, 217, 0.3);
+  color: var(--accent-cyan);
+}
+
+.xp-text {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--text-muted);
+}
+
+.xp-tags {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.xp-tags button {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: none;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.xp-tags button:hover {
+  color: var(--text-main);
+  border-color: var(--glass-border-hover);
+}
+
+/* Phones: the roles become a row of chips above the card */
+@media (max-width: 760px) {
+  .xp {
+    grid-template-columns: 1fr;
+  }
+
+  .xp-list {
+    flex-direction: row;
+    overflow-x: auto;
+    border-inline-end: 0;
+    padding-inline-end: 0;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .xp-tab {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .xp-tab.is-active::after {
+    display: none;
+  }
+
+  .xp-tab-when {
+    display: none;
+  }
+
+  .xp-card {
+    padding: 1.35rem;
+  }
+
+  .xp-card-head {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
