@@ -13,12 +13,10 @@ export interface OrbitProject {
 }
 
 const PALETTE = {
-  dark: { line: '231, 229, 228', accent: '124, 159, 217', ring: 0.16, shadow: 0.5 },
-  light: { line: '41, 37, 36', accent: '47, 95, 196', ring: 0.2, shadow: 0.14 }
+  dark: { line: '231, 229, 228', accent: '124, 159, 217', ring: 0.16, shadow: 0.5, casing: '18, 17, 16' },
+  light: { line: '41, 37, 36', accent: '47, 95, 196', ring: 0.2, shadow: 0.14, casing: '250, 249, 247' }
 };
 const PITCH = 0.22;
-const COS = Math.cos(PITCH);
-const SIN = Math.sin(PITCH);
 /** Seconds for one full turn of the ring */
 const TURN = 52;
 const FORM_MS = 2300;
@@ -39,6 +37,9 @@ interface Orbiter {
   y: number;
   r: number;
   depth: number;
+  /** Lean towards the cursor while hovered: turn and tip, smoothed */
+  leanX: number;
+  leanY: number;
 }
 
 export class OrbitScene {
@@ -78,7 +79,7 @@ export class OrbitScene {
     this.still = still;
     this.onPick = onPick;
     this.orbiters = projects.filter((p) => wireModels[p.id]).map((project, i) => ({
-      project, act: { a: 0, since: 0, turns: 0 }, active: false, grow: 0, yaw: i * 0.7, x: 0, y: 0, r: 0, depth: 0
+      project, act: { a: 0, since: 0, turns: 0 }, active: false, grow: 0, yaw: i * 0.7, x: 0, y: 0, r: 0, depth: 0, leanX: 0, leanY: 0
     }));
     this.resize = new ResizeObserver(() => this.layout());
     this.resize.observe(host);
@@ -180,6 +181,10 @@ export class OrbitScene {
       if (o.active) act.turns += turns;
       else if (act.turns % 1 > 1e-4) act.turns = Math.min(Math.ceil(act.turns), act.turns + turns);
       o.grow += ((o === this.hovered ? 1 : 0) - o.grow) * (1 - Math.exp(-dt / 160));
+      // The hovered model turns and tips in 3D to follow the cursor across it
+      const aim = o === this.hovered && this.pointer ? [clamp((this.pointer.x - o.x) / o.r, -1, 1), clamp((this.pointer.y - o.y) / o.r, -1, 1)] : [0, 0];
+      o.leanX += (aim[0] * 0.5 - o.leanX) * (1 - Math.exp(-dt / 140));
+      o.leanY += (aim[1] * 0.25 - o.leanY) * (1 - Math.exp(-dt / 140));
       if (this.grip?.orbiter !== o) o.yaw += (dt / 1000) * 0.35 * (1 - o.grow);
     }
     this.paint();
@@ -242,16 +247,18 @@ export class OrbitScene {
   private paintModel(ctx: CanvasRenderingContext2D, o: Orbiter, px: number, py: number, s: number, light: number, formed: number, line: string, accent: string) {
     const model = wireModels[o.project.id];
     model.write(pose, accents, this.still ? { a: 0, since: 0, turns: 0 } : o.act);
-    const yaw = this.still ? 0.3 : o.yaw;
+    const yaw = this.still ? 0.3 : o.yaw + o.leanX;
     const cy = Math.cos(yaw);
     const sy = Math.sin(yaw);
+    const cp = Math.cos(PITCH + o.leanY);
+    const sp = Math.sin(PITCH + o.leanY);
     const order = this.orbiters.indexOf(o);
     const plain = new Path2D();
     const blue = new Path2D();
     const dots = new Path2D();
     const at = (x: number, y: number, z: number): [number, number] => {
       const rz = z * cy - x * sy;
-      return [px + (x * cy + z * sy) * s, py - (y * COS - rz * SIN) * s];
+      return [px + (x * cy + z * sy) * s, py - (y * cp - rz * sp) * s];
     };
     for (let i = 0; i < LINES; i++) {
       // Lines gather from scattered particles, one model after another
@@ -293,6 +300,13 @@ export class OrbitScene {
       path.lineTo(x2, y2);
     }
     ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    // A thin casing in the page colour under every line, so the model reads over the photo as well as
+    // over the page (the way maps keep labels readable on any ground)
+    ctx.lineWidth = 3.6;
+    ctx.strokeStyle = `rgba(${PALETTE[this.theme].casing}, ${(0.7 * Math.min(1, light + 0.2)).toFixed(3)})`;
+    ctx.stroke(plain);
+    ctx.stroke(blue);
     ctx.lineWidth = 1.1;
     ctx.strokeStyle = `rgba(${line}, ${(0.85 * light).toFixed(3)})`;
     ctx.stroke(plain);
@@ -328,14 +342,13 @@ export class OrbitScene {
     return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
   }
 
-  /** Press on a model to turn it; press anywhere else on the ring to turn the whole ring */
+  /** Press anywhere on the ring, a model included, and drag to turn the whole ring */
   private onDown = (e: PointerEvent) => {
     this.dragged = false;
     if (this.still || !this.onRing(e) || (e.target as HTMLElement).closest('button, a')) return;
     // Stops the browser from dragging the photo itself (which cancels this drag) or selecting text
     if (e.pointerType === 'mouse') e.preventDefault();
-    const orbiter = this.hit(e);
-    this.grip = { orbiter, x: e.clientX, moved: 0 };
+    this.grip = { orbiter: null, x: e.clientX, moved: 0 };
     this.spin = 0;
     this.area.style.userSelect = 'none';
   };
@@ -355,11 +368,8 @@ export class OrbitScene {
       this.grip.x = e.clientX;
       this.grip.moved += Math.abs(dx);
       if (this.grip.moved > 6) this.dragged = true;
-      if (this.grip.orbiter) this.grip.orbiter.yaw += dx * 0.02;
-      else {
-        this.spin = dx * 0.004;
-        this.angle += this.spin;
-      }
+      this.spin = dx * 0.004;
+      this.angle += this.spin;
       this.host.style.cursor = 'grabbing';
       if (this.still) this.paint();
       return;
