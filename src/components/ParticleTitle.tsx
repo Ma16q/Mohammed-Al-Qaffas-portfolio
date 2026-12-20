@@ -81,7 +81,7 @@ export const ParticleTitle: React.FC<ParticleTitleProps> = ({ text, className = 
       o.fillStyle = '#fff';
       o.fillText(text, width / 2, height / 2 + parseFloat(style.fontSize) * 0.04);
       const data = o.getImageData(0, 0, off.width, off.height).data;
-      const step = 3;
+      const step = 2;
       const next: Dot[] = [];
       for (let y = 0; y < off.height; y += step) {
         for (let x = 0; x < off.width; x += step) {
@@ -90,7 +90,7 @@ export const ParticleTitle: React.FC<ParticleTitleProps> = ({ text, className = 
             next.push({
               hx: x, hy: y,
               x: old?.x ?? Math.random() * width, y: old?.y ?? Math.random() * height,
-              vx: 0, vy: 0, size: 1.3 + Math.random() * 0.9, heat: 0
+              vx: 0, vy: 0, size: 1.6 + Math.random() * 0.5, heat: 0
             });
           }
         }
@@ -105,22 +105,23 @@ export const ParticleTitle: React.FC<ParticleTitleProps> = ({ text, className = 
       const plain = new Path2D();
       const warm = new Path2D();
       for (const d of dots) {
-        let fx = (d.hx - d.x) * (gathered ? 0.06 : 0.035);
-        let fy = (d.hy - d.y) * (gathered ? 0.06 : 0.035);
+        // A firm spring: the words hold their shape and only give a little under the cursor
+        let fx = (d.hx - d.x) * (gathered ? 0.14 : 0.04);
+        let fy = (d.hy - d.y) * (gathered ? 0.14 : 0.04);
         if (pointer) {
           const dx = d.x - pointer.x;
           const dy = d.y - pointer.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 70) {
-            const push = (1 - dist / 70) * 4.2;
+          if (dist < 46) {
+            const push = (1 - dist / 46) * 2.2;
             fx += (dx / (dist || 1)) * push;
             fy += (dy / (dist || 1)) * push;
             d.heat = Math.min(1, d.heat + 0.2);
           }
         }
         d.heat *= 0.96;
-        d.vx = (d.vx + fx) * 0.82;
-        d.vy = (d.vy + fy) * 0.82;
+        d.vx = (d.vx + fx) * 0.7;
+        d.vy = (d.vy + fy) * 0.7;
         d.x += d.vx;
         d.y += d.vy;
         (d.heat > 0.25 ? warm : plain).rect(d.x - d.size / 2, d.y - d.size / 2, d.size, d.size);
@@ -175,7 +176,7 @@ export const ParticleTitle: React.FC<ParticleTitleProps> = ({ text, className = 
   }, [text, still]);
 
   return (
-    <h2 ref={headingRef} className={`particle-title ${className}`}>
+    <h2 ref={headingRef} className={`particle-title ${className}`} data-text={text}>
       {text}
       <canvas ref={canvasRef} className="particle-title-canvas" aria-hidden="true" />
     </h2>

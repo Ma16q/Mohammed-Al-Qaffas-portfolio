@@ -3530,6 +3530,17 @@ body.light-mode .nav-pill::after {
   -webkit-text-fill-color: transparent;
 }
 
+/* The real words stay faintly under the particles, so the title always reads */
+.particle-title.is-particles::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: var(--text-main);
+  -webkit-text-fill-color: currentColor;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
 .particle-title.is-particles .particle-title-canvas {
   display: block;
 }
