@@ -209,6 +209,33 @@ export class OrbitScene {
       ctx.lineWidth = 1;
       ctx.stroke();
 
+      if (!this.still && formed > 0.5) {
+        // Dust on the ring: a few faint particles drifting along it at their own pace, twinkling softly
+        const dust = new Path2D();
+        for (let k = 0; k < 18; k++) {
+          const theta = this.clock * 0.00012 * (0.6 + (k % 5) * 0.18) + k * 0.349;
+          if ((Math.sin(theta) >= 0) !== front) continue;
+          const twinkle = 0.5 + 0.5 * Math.sin(this.clock * 0.002 + k * 1.7);
+          const size = 1 + twinkle * 0.8;
+          dust.rect(cx + rx * Math.cos(theta) - size / 2, cy + ry * Math.sin(theta) - size / 2, size, size);
+        }
+        ctx.fillStyle = `rgba(${accent}, ${(0.45 * Math.min(1, (formed - 0.5) * 2)).toFixed(3)})`;
+        ctx.fill(dust);
+      }
+
+      // A quiet caption at the ring's outer end, away from the text: says what is going round
+      if (front && formed > 0.8) {
+        const rtl = document.documentElement.dir === 'rtl';
+        const outerLeft = this.host.getBoundingClientRect().left + this.host.offsetWidth / 2 < document.documentElement.clientWidth / 2;
+        const ar = document.documentElement.lang === 'ar';
+        ctx.font = `500 11.5px ${ar ? "'IBM Plex Sans Arabic'" : "'IBM Plex Sans'"}, sans-serif`;
+        ctx.direction = rtl ? 'rtl' : 'ltr';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = `rgba(${line}, ${(0.55 * Math.min(1, (formed - 0.8) * 5)).toFixed(3)})`;
+        const x = outerLeft ? cx - rx + 26 : cx + rx - 26;
+        ctx.fillText(ar ? 'مشاريعي · اسحب للتدوير' : 'My projects · drag to turn', x, cy + ry + 26);
+      }
+
       const drawn = this.orbiters
         .map((o, i) => ({ o, theta: this.angle + (i / this.orbiters.length) * Math.PI * 2 }))
         .map((e) => ({ ...e, depth: Math.sin(e.theta) }))
