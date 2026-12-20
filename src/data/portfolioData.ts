@@ -73,7 +73,7 @@ export const projectsData: Project[] = [
     ],
     summary: 'A vehicle maintenance tracker in two versions. The web platform, a team project for the Software Engineering course, predicts the next service from mileage, sends Telegram alerts and maps nearby workshops. The native Android app, which I built on my own, adds service and expense logs, reminders by date or mileage, and monthly cost reports.',
     summaryAr: 'متتبع صيانة للسيارة بنسختين. منصة الويب مشروع جماعي لمادة هندسة البرمجيات، تتوقع الصيانة القادمة من المسافة وترسل تنبيهات على Telegram وتعرض الورش القريبة على الخريطة. وتطبيق الأندرويد بنيته لوحدي، فيه سجل الصيانة والمصاريف، وتذكير بالتاريخ أو المسافة، وتقارير شهرية للتكاليف.',
-    image: '/assets/images/project_motrilog_card.png',
+    image: '/assets/images/project_motrilog_web_android.jpg',
     links: [
       { label: 'Android app on GitHub', labelAr: 'تطبيق الأندرويد', url: 'https://github.com/Ma16q/MotriLog-App', type: 'outline' },
       { label: 'Web platform on GitHub', labelAr: 'منصة الويب', url: 'https://github.com/Ma16q/MotriLog', type: 'outline' }
