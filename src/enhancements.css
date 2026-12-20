@@ -3041,48 +3041,37 @@ body.light-mode .avatar-3d-card.flipped {
   }
 }
 
-/* --- PROJECT SHELF: each card is the plinth of its project's wireframe model ---
-   The shelf only adds room above a card; the card's own look is untouched. */
-.projects-section .section-header {
-  margin-bottom: 2.25rem;
+/* --- HERO ORBIT: the project models circle the photo --- */
+.avatar-card-container {
+  position: relative;
 }
 
-.projects-grid {
-  --shelf: 236px;
+.avatar-tilt {
+  z-index: 1;
 }
 
-.project-shelf {
+.hero-orbit {
   position: absolute;
-  inset: 0;
-  z-index: 0;
+  display: block;
   pointer-events: none;
 }
 
-.project-shelf canvas {
-  position: absolute;
-  display: block;
+.hero-orbit-back {
+  z-index: 0;
 }
 
-.project-cell {
-  position: relative;
-  z-index: 1;
-  padding-top: var(--shelf);
-  cursor: grab;
-  touch-action: pan-y pinch-zoom;
+.hero-orbit-front {
+  z-index: 2;
 }
 
-.project-cell:active {
-  cursor: grabbing;
+/* A card reached from the orbit lights up for a moment */
+.project-cell.is-called .project-card {
+  animation: cardCalled 2.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.project-cell > * {
-  cursor: auto;
-}
-
-@media (max-width: 759px) {
-  .projects-grid {
-    --shelf: 204px;
-  }
+@keyframes cardCalled {
+  0%, 60% { box-shadow: 0 0 0 2px var(--accent-cyan); }
+  100% { box-shadow: 0 0 0 2px transparent; }
 }
 
 /* The intro under a section title stays centred in Arabic too */

@@ -1,0 +1,300 @@
+import { clamp, ease, LINES, wireModels, type Act } from './wireModels';
+
+// The project models orbit the hero photo on a tilted ring. One canvas sits behind the photo and one in
+// front, so a model passing in front really crosses over it. Hover a model to stop the ring and see its
+// act; click it to go to its card. Plain 2D canvas, no 3D library.
+
+type Theme = 'dark' | 'light';
+
+export interface OrbitProject {
+  id: string;
+  en: string;
+  ar: string;
+}
+
+const PALETTE = {
+  dark: { line: '231, 229, 228', accent: '124, 159, 217', ring: 0.16 },
+  light: { line: '41, 37, 36', accent: '47, 95, 196', ring: 0.2 }
+};
+const PITCH = 0.22;
+const COS = Math.cos(PITCH);
+const SIN = Math.sin(PITCH);
+/** Seconds for one full turn of the ring */
+const TURN = 52;
+const FORM_MS = 2300;
+const BITS = 2;
+
+const pose = new Float32Array(LINES * 6);
+const accents = new Uint8Array(LINES);
+const scatter = Float32Array.from({ length: LINES * 3 }, (_, i) => (((Math.sin(i * 12.9898) * 43758.5453) % 1) + 1) % 1 - 0.5);
+
+interface Orbiter {
+  project: OrbitProject;
+  act: Act;
+  active: boolean;
+  grow: number;
+  yaw: number;
+  /** Where it was drawn last, for hit testing: canvas px */
+  x: number;
+  y: number;
+  r: number;
+  depth: number;
+}
+
+export class OrbitScene {
+  private host: HTMLElement;
+  private back: HTMLCanvasElement;
+  private front: HTMLCanvasElement;
+  private still: boolean;
+  private theme: Theme = 'dark';
+  private orbiters: Orbiter[];
+  private angle = 0.35;
+  private speed = 1;
+  private clock = 0;
+  private formStart = -1;
+  private visible = false;
+  private hovered: Orbiter | null = null;
+  private frame = 0;
+  private last = 0;
+  private width = 0;
+  private height = 0;
+  private side = 0;
+  private touch = window.matchMedia('(hover: none)');
+  private resize: ResizeObserver;
+  private watch: IntersectionObserver;
+  private onPick: (id: string) => void;
+
+  constructor(host: HTMLElement, back: HTMLCanvasElement, front: HTMLCanvasElement, projects: OrbitProject[], still: boolean, onPick: (id: string) => void) {
+    this.host = host;
+    this.back = back;
+    this.front = front;
+    this.still = still;
+    this.onPick = onPick;
+    this.orbiters = projects.filter((p) => wireModels[p.id]).map((project, i) => ({
+      project, act: { a: 0, since: 0, turns: 0 }, active: false, grow: 0, yaw: i * 0.7, x: 0, y: 0, r: 0, depth: 0
+    }));
+    this.resize = new ResizeObserver(() => this.layout());
+    this.resize.observe(host);
+    this.watch = new IntersectionObserver(([entry]) => {
+      this.visible = entry.isIntersecting;
+      if (entry.intersectionRatio > 0.3 && this.formStart < 0) this.formStart = performance.now() + 250;
+      this.run();
+    }, { threshold: [0, 0.35] });
+    this.watch.observe(host);
+    host.addEventListener('pointermove', this.onMove);
+    host.addEventListener('pointerleave', this.onLeave);
+    // Capture, so a click on a model does not also flip the photo underneath it
+    host.addEventListener('click', this.onClick, true);
+    document.addEventListener('visibilitychange', this.run);
+    if (still) this.formStart = 0;
+    this.layout();
+  }
+
+  destroy() {
+    cancelAnimationFrame(this.frame);
+    this.resize.disconnect();
+    this.watch.disconnect();
+    this.host.removeEventListener('pointermove', this.onMove);
+    this.host.removeEventListener('pointerleave', this.onLeave);
+    this.host.removeEventListener('click', this.onClick, true);
+    document.removeEventListener('visibilitychange', this.run);
+  }
+
+  setTheme(theme: Theme) {
+    this.theme = theme;
+    this.paint();
+  }
+
+  private layout() {
+    const w = this.host.offsetWidth;
+    const h = this.host.offsetHeight;
+    if (!w) return;
+    // The ring reaches past the photo on both sides, but never off the screen
+    const room = (document.documentElement.clientWidth - this.host.getBoundingClientRect().width) / 2;
+    this.side = clamp(room - 6, 24, 140);
+    this.width = w + this.side * 2;
+    this.height = h + 110;
+    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    for (const c of [this.back, this.front]) {
+      Object.assign(c.style, { width: `${this.width}px`, height: `${this.height}px`, left: `${-this.side}px`, top: '-40px' });
+      c.width = Math.round(this.width * ratio);
+      c.height = Math.round(this.height * ratio);
+      c.getContext('2d')!.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    this.paint();
+  }
+
+  /** Centre and radii of the ring, in canvas px: around the lower part of the photo */
+  private ring() {
+    const photo = this.host.querySelector<HTMLElement>('.avatar-3d-card');
+    const ph = photo?.offsetHeight ?? this.height * 0.7;
+    const rx = this.width / 2 - this.side * 0.38;
+    return { cx: this.width / 2, cy: 40 + ph * 0.8, rx, ry: rx * 0.24, size: clamp(rx * 0.155, 25, 44) };
+  }
+
+  private run = () => {
+    cancelAnimationFrame(this.frame);
+    this.frame = 0;
+    this.last = 0;
+    if (!this.still && this.visible && !document.hidden) this.frame = requestAnimationFrame(this.tick);
+  };
+
+  private tick = (now: number) => {
+    const dt = Math.min(50, now - (this.last || now - 16));
+    this.last = now;
+    this.clock += dt;
+    this.speed += ((this.hovered ? 0 : 1) - this.speed) * (1 - Math.exp(-dt / 260));
+    this.angle += (dt / 1000) * ((Math.PI * 2) / TURN) * this.speed;
+    // On touch screens the model passing in front plays its act
+    if (this.touch.matches) {
+      const frontmost = this.orbiters.reduce((a, b) => (b.depth > a.depth ? b : a), this.orbiters[0]);
+      for (const o of this.orbiters) o.active = o === frontmost && o.depth > 0.85;
+    }
+    for (const o of this.orbiters) {
+      const { act } = o;
+      if (o.active && act.a < 0.04) act.since = 0;
+      act.a += ((o.active ? 1 : 0) - act.a) * (1 - Math.exp(-dt / (o.active ? 130 : 220)));
+      if (act.a < 0.002) act.a = 0;
+      act.since += dt / 1000;
+      const model = wireModels[o.project.id];
+      const turns = dt / 1000 / model.cycle;
+      if (o.active) act.turns += turns;
+      else if (act.turns % 1 > 1e-4) act.turns = Math.min(Math.ceil(act.turns), act.turns + turns);
+      o.grow += ((o === this.hovered ? 1 : 0) - o.grow) * (1 - Math.exp(-dt / 160));
+      o.yaw += (dt / 1000) * 0.35 * (1 - o.grow);
+    }
+    this.paint();
+    this.frame = requestAnimationFrame(this.tick);
+  };
+
+  private paint() {
+    if (!this.width) return;
+    const { line, accent, ring: ringAlpha } = PALETTE[this.theme];
+    const { cx, cy, rx, ry, size } = this.ring();
+    const formed = this.formStart < 0 ? 0 : this.still ? 1 : clamp((performance.now() - this.formStart) / FORM_MS);
+
+    for (const [canvas, front] of [[this.back, false], [this.front, true]] as [HTMLCanvasElement, boolean][]) {
+      const ctx = canvas.getContext('2d')!;
+      ctx.clearRect(0, 0, this.width, this.height);
+      // The ring: its far half behind the photo, its near half in front
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2);
+      ctx.strokeStyle = `rgba(${line}, ${(ringAlpha * Math.min(1, formed * 2)).toFixed(3)})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      const drawn = this.orbiters
+        .map((o, i) => ({ o, theta: this.angle + (i / this.orbiters.length) * Math.PI * 2 }))
+        .map((e) => ({ ...e, depth: Math.sin(e.theta) }))
+        .filter((e) => (e.depth >= 0) === front)
+        .sort((a, b) => a.depth - b.depth);
+
+      for (const { o, theta, depth } of drawn) {
+        const px = cx + rx * Math.cos(theta);
+        const py = cy + ry * Math.sin(theta);
+        const near = (depth + 1) / 2;
+        const s = size * (0.72 + 0.28 * near) * (1 + 0.45 * o.grow);
+        Object.assign(o, { x: px, y: py - s * 1.1, r: s * 1.35, depth });
+        const light = this.hovered && this.hovered !== o ? 0.35 : 0.42 + 0.58 * near;
+        this.paintModel(ctx, o, px, py, s, light, formed, line, accent);
+        if (o.grow > 0.05) {
+          ctx.font = `500 ${12 + o.grow}px 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillStyle = `rgba(${line}, ${(0.9 * o.grow).toFixed(3)})`;
+          ctx.fillText(document.documentElement.lang === 'ar' ? o.project.ar : o.project.en, px, py + 18);
+        }
+      }
+    }
+  }
+
+  private paintModel(ctx: CanvasRenderingContext2D, o: Orbiter, px: number, py: number, s: number, light: number, formed: number, line: string, accent: string) {
+    const model = wireModels[o.project.id];
+    model.write(pose, accents, this.still ? { a: 0, since: 0, turns: 0 } : o.act);
+    const yaw = this.still ? 0.3 : o.yaw;
+    const cy = Math.cos(yaw);
+    const sy = Math.sin(yaw);
+    const order = this.orbiters.indexOf(o);
+    const plain = new Path2D();
+    const blue = new Path2D();
+    const dots = new Path2D();
+    const at = (x: number, y: number, z: number): [number, number] => {
+      const rz = z * cy - x * sy;
+      return [px + (x * cy + z * sy) * s, py - (y * COS - rz * SIN) * s];
+    };
+    for (let i = 0; i < LINES; i++) {
+      // Lines gather from scattered particles, one model after another
+      const own = ease(clamp((formed * 1.6 - order * 0.1 - ((i * 37) % LINES) / LINES * 0.45) / 0.45));
+      if (own <= 0) continue;
+      const o6 = i * 6;
+      const spread = (1 - own) * 2.2;
+      const p = (k: number, d: number) => pose[o6 + k] + scatter[i * 3 + d] * spread;
+      if (own < 0.9) {
+        for (let b = 0; b < BITS; b++) {
+          const f = (b + 0.5) / BITS;
+          const [x, y] = at(p(0, 0) + (p(3, 0) - p(0, 0)) * f, p(1, 1) + (p(4, 1) - p(1, 1)) * f + (1 - own) * 0.8, p(2, 2) + (p(5, 2) - p(2, 2)) * f);
+          dots.rect(x - 0.8, y - 0.8, 1.6, 1.6);
+        }
+        continue;
+      }
+      const [x1, y1] = at(pose[o6], pose[o6 + 1], pose[o6 + 2]);
+      const [x2, y2] = at(pose[o6 + 3], pose[o6 + 4], pose[o6 + 5]);
+      if (Math.abs(x1 - x2) + Math.abs(y1 - y2) < 0.3) continue;
+      const path = accents[i] ? blue : plain;
+      path.moveTo(x1, y1);
+      path.lineTo(x2, y2);
+    }
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = `rgba(${line}, ${(0.85 * light).toFixed(3)})`;
+    ctx.stroke(plain);
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = `rgba(${accent}, ${Math.min(1, light + 0.15).toFixed(3)})`;
+    ctx.stroke(blue);
+    ctx.fillStyle = `rgba(${accent}, 0.8)`;
+    ctx.fill(dots);
+  }
+
+  private hit(e: MouseEvent | PointerEvent) {
+    const rect = this.front.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * this.width;
+    const y = ((e.clientY - rect.top) / rect.height) * this.height;
+    let best: Orbiter | null = null;
+    let distance = Infinity;
+    for (const o of this.orbiters) {
+      const d = Math.hypot(x - o.x, y - o.y);
+      // Models behind the photo can only be reached outside of it
+      if (d < o.r && d < distance && (o.depth >= 0 || !this.overPhoto(e))) [best, distance] = [o, d];
+    }
+    return best;
+  }
+
+  private overPhoto(e: MouseEvent) {
+    const photo = this.host.querySelector('.avatar-3d-card')?.getBoundingClientRect();
+    return !!photo && e.clientX > photo.left && e.clientX < photo.right && e.clientY > photo.top && e.clientY < photo.bottom;
+  }
+
+  private onMove = (e: PointerEvent) => {
+    if (e.pointerType === 'touch') return;
+    const hit = this.hit(e);
+    if (hit !== this.hovered) {
+      this.hovered = hit;
+      for (const o of this.orbiters) o.active = o === hit;
+      this.host.style.cursor = hit ? 'pointer' : '';
+      if (this.still) this.paint();
+    }
+  };
+
+  private onLeave = () => {
+    this.hovered = null;
+    for (const o of this.orbiters) o.active = false;
+    this.host.style.cursor = '';
+  };
+
+  private onClick = (e: MouseEvent) => {
+    const hit = this.hit(e);
+    if (!hit) return;
+    e.stopPropagation();
+    e.preventDefault();
+    this.onPick(hit.project.id);
+  };
+}

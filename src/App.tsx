@@ -139,7 +139,7 @@ const PortfolioContent: React.FC = () => {
       />
 
       <main>
-        <Hero onOpenTerminal={() => setIsTerminalOpen(true)} />
+        <Hero onOpenTerminal={() => setIsTerminalOpen(true)} theme={theme} />
         <ProjectsSection
           theme={theme}
           onInspect={(proj) => setSelectedProject(proj)}

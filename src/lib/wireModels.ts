@@ -87,11 +87,14 @@ const turn = (v: Vec, i: number, j: number, angle: number) => {
   v[j] = a * s + b * c;
 };
 
-// Capsule Tahawul, a training platform: the capsule opens and a graduation cap rises out of it
+// Capsule Tahawul, a training platform: the capsule opens, and out of its middle comes something
+// different each time: a graduation cap, a book, an idea, a certificate
 const capsule = (): ModelSource => {
-  const [TOP, BOTTOM, CAP] = [0, 1, 2];
+  const [TOP, BOTTOM, ITEM] = [0, 1, 2];
+  const ITEMS = 4;
   const r = 0.46;
   const half = 0.52;
+  const open = 0.34;
   const segments: Segment[] = [];
   for (const [part, dir] of [[TOP, 1], [BOTTOM, -1]]) {
     const dome: [number, number][] = [[r, 0.03]];
@@ -106,32 +109,43 @@ const capsule = (): ModelSource => {
     for (const i of [1, 3, 5]) segments.push(...line(ring(dome[i][0], dome[i][1] * dir, 24), 0, part));
     segments.push(...line(ring(r, 0.03 * dir, 30), 1, part));
   }
-  // Graduation cap: a flat square board on a round crown, with a tassel
-  const board: Vec[] = [[0, 0.1, -0.36], [0.36, 0.1, 0], [0, 0.1, 0.36], [-0.36, 0.1, 0], [0, 0.1, -0.36]];
-  segments.push(...line(board, 1, CAP), ...line(board.map(([x, , z]) => [x, 0.07, z]), 1, CAP));
-  for (const [x, , z] of board.slice(0, 4)) segments.push(...line([[x, 0.07, z], [x, 0.1, z]], 1, CAP));
-  segments.push(...line(ring(0.2, 0.07, 16), 1, CAP), ...line(ring(0.2, -0.1, 16), 1, CAP));
-  for (let i = 0; i < 4; i++) {
-    const a = (i / 4) * TAU + 0.4;
-    segments.push(...line([[0.2 * Math.cos(a), 0.07, 0.2 * Math.sin(a)], [0.2 * Math.cos(a), -0.1, 0.2 * Math.sin(a)]], 1, CAP));
-  }
-  segments.push(...line([[0, 0.1, 0], [0.26, 0.1, 0.1], [0.3, -0.04, 0.12], [0.3, -0.16, 0.12]], 1, CAP));
+  // Each item is centred on the origin, about 0.36 across, so it fits the gap the open capsule leaves
+  const item = (k: number, segs: Segment[]) => segments.push(...segs.map((x) => [x[0], x[1], x[2], x[3], x[4], x[5], 1, ITEM + k] as Segment));
+  // Graduation cap
+  const board: Vec[] = [[0, 0.05, -0.2], [0.2, 0.05, 0], [0, 0.05, 0.2], [-0.2, 0.05, 0], [0, 0.05, -0.2]];
+  item(0, [...line(board), ...line(ring(0.11, 0.04, 14)), ...line(ring(0.11, -0.08, 14)),
+    ...[0, 1, 2, 3].flatMap((i) => line([[0.11 * Math.cos(i * 1.57 + 0.4), 0.04, 0.11 * Math.sin(i * 1.57 + 0.4)], [0.11 * Math.cos(i * 1.57 + 0.4), -0.08, 0.11 * Math.sin(i * 1.57 + 0.4)]])),
+    ...line([[0, 0.05, 0], [0.15, 0.05, 0.06], [0.17, -0.06, 0.07]])]);
+  // Open book
+  item(1, [...[-1, 1].flatMap((side) => [
+    ...line([[0, -0.1, -0.12], [side * 0.2, -0.04, -0.12], [side * 0.2, -0.04, 0.12], [0, -0.1, 0.12], [0, -0.1, -0.12]]),
+    ...[-0.05, 0.02].flatMap((z) => line([[side * 0.04, -0.085, z], [side * 0.16, -0.05, z]]))
+  ])]);
+  // Light bulb: an idea
+  item(2, [...line(arc(0.13, -0.6, Math.PI + 0.6, 16, 0, 0, 0.04)), ...line(arc(0.13, -0.6, Math.PI + 0.6, 16).map(([x, y]) => [0, y + 0.04, x])),
+    ...line([[-0.07, -0.06, 0], [-0.06, -0.12, 0], [0.06, -0.12, 0], [0.07, -0.06, 0]]), ...line([[-0.055, -0.15, 0], [0.055, -0.15, 0]]),
+    ...line([[-0.03, -0.06, 0], [-0.03, 0.02, 0], [0, 0.06, 0], [0.03, 0.02, 0], [0.03, -0.06, 0]])]);
+  // Certificate with a seal
+  item(3, [...line([[-0.18, -0.13, 0], [0.18, -0.13, 0], [0.18, 0.13, 0], [-0.18, 0.13, 0], [-0.18, -0.13, 0]]),
+    ...[0.07, 0.02, -0.03].flatMap((y, i) => line([[-0.12, y, 0], [i ? 0.06 : 0.12, y, 0]])),
+    ...line(arc(0.04, 0, TAU, 10, 0, 0.1, -0.07)), ...line([[0.08, -0.1, 0], [0.07, -0.17, 0]]), ...line([[0.12, -0.1, 0], [0.13, -0.17, 0]])]);
+
   return {
-    segments, scale: 0.94, float: 0.36, cycle: 1,
-    pose: (v, part, { a, since }) => {
-      if (part === CAP) {
-        // Hidden inside while closed; comes out of the open capsule upright and turns slowly
-        v[0] *= a;
-        v[1] *= a;
-        v[2] *= a;
+    segments, scale: 0.94, float: 0.4, cycle: 1.9,
+    pose: (v, part, { a, since, turns }) => {
+      if (part >= ITEM) {
+        // Only the current item shows; it grows out of the exact centre of the gap and turns slowly
+        const k = Math.floor(turns + 1e-6);
+        const t = beat(turns, 0.35);
+        const shown = (n: number) => (n % ITEMS === part - ITEM ? 1 : 0);
+        const size = mix(shown(k), shown(k + 1), t) * ease(clamp((since - 0.15) / 0.45)) * a;
         turn(v, 0, 2, since * 0.9);
-        const out = ease(clamp((since - 0.2) / 0.6)) * a;
-        // Comes forward out of the gap towards the visitor, clear of both halves
-        v[1] += 0.12 * out;
-        v[2] += 0.85 * out;
+        v[0] *= size * 1.5;
+        v[1] *= size * 1.5;
+        v[2] *= size * 1.5;
         return;
       }
-      v[1] += (part === TOP ? 0.27 : -0.27) * a;
+      v[1] += (part === TOP ? open : -open) * a;
       turn(v, 0, 1, -0.5);
     }
   };
@@ -415,16 +429,3 @@ const compile = ({ segments, scale, float, cycle, pose, accent, sparks }: ModelS
 export const wireModels: Record<string, WireModel> = Object.fromEntries(
   Object.entries(sources).map(([id, source]) => [id, compile(source)])
 );
-
-/** One tile of the site's khatam lattice (the same drawing as the hero pattern), 1 unit wide and centred */
-export const KHATAM_TILE: [number, number, number, number][] = [];
-for (const path of [
-  [32, 32, 64, 32, 64, 64, 32, 64, 32, 32],
-  [48, 25.4, 70.6, 48, 48, 70.6, 25.4, 48, 48, 25.4],
-  [48, 25.4, 48, 0], [70.6, 48, 96, 48], [48, 70.6, 48, 96], [25.4, 48, 0, 48],
-  [32, 32, 0, 0], [64, 32, 96, 0], [64, 64, 96, 96], [32, 64, 0, 96]
-]) {
-  for (let i = 0; i + 3 < path.length; i += 2) {
-    KHATAM_TILE.push([path[i], path[i + 1], path[i + 2], path[i + 3]].map((n) => n / 96 - 0.5) as [number, number, number, number]);
-  }
-}

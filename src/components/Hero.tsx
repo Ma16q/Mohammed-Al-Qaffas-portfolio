@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, useReducedMotion, useSpring } from 'motion/react';
 import { RefreshCw, FileDown, Terminal } from "lucide-react";
 import { useLanguage } from '../context/LanguageContext';
 import { useTypewriter } from '../hooks/useTypewriter';
+import { HeroOrbit } from './HeroOrbit';
 
 // One entrance on load: a short fade and rise with a small stagger, one easing curve
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -20,9 +21,11 @@ const MAX_AVATAR_TILT = 6;
 
 interface HeroProps {
   onOpenTerminal?: () => void;
+  theme?: 'dark' | 'light';
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme = 'dark' }) => {
+  const photoRef = useRef<HTMLDivElement>(null);
   const [isFlipped, setIsFlipped] = useState(false);
   const { t, language } = useLanguage();
   const isAr = language === 'ar';
@@ -127,10 +130,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
             transition={{ duration: 0.45, ease: EASE_OUT, delay: 0.1 }}
           >
             <div
+              ref={photoRef}
               className="avatar-card-container"
               onPointerMove={handleAvatarMove}
               onPointerLeave={handleAvatarLeave}
             >
+              {/* The project models orbit the photo; click one to go to its card */}
+              <HeroOrbit theme={theme} hostRef={photoRef} />
               <motion.div className="avatar-tilt" style={{ rotateX: tiltX, rotateY: tiltY }}>
                 <div
                   className={`avatar-3d-card ${isFlipped ? 'flipped' : ''}`}
