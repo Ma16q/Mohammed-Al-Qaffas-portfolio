@@ -156,6 +156,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme = 'dark' }) =>
                   <div className="card-face face-front">
                     <img
                       src="/assets/images/mohammed_real_hero.jpg"
+                      draggable={false}
                       alt="Mohamed Ahmed - Personal Photo"
                       loading="eager"
                       fetchPriority="high"
@@ -169,6 +170,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme = 'dark' }) =>
                       <img
                         className="ai-cutout"
                         src="/assets/images/avatar-cutout.webp"
+                        draggable={false}
                         alt="Mohamed 3D Avatar"
                         loading="lazy"
                         decoding="async"

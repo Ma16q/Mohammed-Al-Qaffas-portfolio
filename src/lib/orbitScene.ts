@@ -276,18 +276,16 @@ export class OrbitScene {
         const mx = (x1 + x2) / 2 - this.pointer.x;
         const my = (y1 + y2) / 2 - this.pointer.y;
         const d = Math.hypot(mx, my);
-        const reach = 26 + s * 0.55;
+        const reach = 14 + s * 0.25;
         if (d < reach) {
+          // A light touch: the line stays whole and a few particles drift off it, right at the cursor
           const k = (1 - d / reach) ** 2;
-          // Pushed out of the cursor's way, with a little shimmer so they read as loose particles
-          const push = k * 30;
-          const shimmer = Math.sin(this.clock * 0.006 + i) * 3 * k;
-          for (let b = 0; b < 4; b++) {
-            const f = (b + 0.5) / 4;
-            const j = scatter[(i * 3 + b) % scatter.length] * k * 26 + shimmer;
-            dots.rect(x1 + (x2 - x1) * f + (mx / (d || 1)) * push + j - 1, y1 + (y2 - y1) * f + (my / (d || 1)) * push - j - 1, 2, 2);
+          const drift = k * 7 + Math.sin(this.clock * 0.005 + i) * 1.5 * k;
+          for (let b = 0; b < 2; b++) {
+            const f = (b + 0.5) / 2;
+            const j = scatter[(i * 3 + b) % scatter.length] * k * 6;
+            dots.rect(x1 + (x2 - x1) * f + (mx / (d || 1)) * drift + j - 0.8, y1 + (y2 - y1) * f + (my / (d || 1)) * drift - j - 0.8, 1.6, 1.6);
           }
-          if (k > 0.15) continue;
         }
       }
       const path = accents[i] ? blue : plain;
@@ -334,6 +332,8 @@ export class OrbitScene {
   private onDown = (e: PointerEvent) => {
     this.dragged = false;
     if (this.still || !this.onRing(e) || (e.target as HTMLElement).closest('button, a')) return;
+    // Stops the browser from dragging the photo itself (which cancels this drag) or selecting text
+    if (e.pointerType === 'mouse') e.preventDefault();
     const orbiter = this.hit(e);
     this.grip = { orbiter, x: e.clientX, moved: 0 };
     this.spin = 0;
