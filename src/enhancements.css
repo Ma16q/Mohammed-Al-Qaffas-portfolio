@@ -3050,6 +3050,10 @@ body.light-mode .avatar-3d-card.flipped {
   z-index: 1;
 }
 
+.hero-visual {
+  touch-action: pan-y pinch-zoom;
+}
+
 .hero-orbit {
   position: absolute;
   display: block;

@@ -63,6 +63,11 @@ export class OrbitScene {
   private resize: ResizeObserver;
   private watch: IntersectionObserver;
   private onPick: (id: string) => void;
+  /** Where pointer events are read: the whole hero, since the ring reaches past the photo */
+  private area: HTMLElement;
+  private grip: { orbiter: Orbiter | null; x: number; moved: number } | null = null;
+  private spin = 0;
+  private dragged = false;
 
   constructor(host: HTMLElement, back: HTMLCanvasElement, front: HTMLCanvasElement, projects: OrbitProject[], still: boolean, onPick: (id: string) => void) {
     this.host = host;
@@ -81,10 +86,14 @@ export class OrbitScene {
       this.run();
     }, { threshold: [0, 0.35] });
     this.watch.observe(host);
-    host.addEventListener('pointermove', this.onMove);
-    host.addEventListener('pointerleave', this.onLeave);
-    // Capture, so a click on a model does not also flip the photo underneath it
-    host.addEventListener('click', this.onClick, true);
+    this.area = host.closest<HTMLElement>('section') ?? host;
+    this.area.addEventListener('pointermove', this.onMove);
+    this.area.addEventListener('pointerleave', this.onLeave);
+    this.area.addEventListener('pointerdown', this.onDown);
+    window.addEventListener('pointerup', this.onUp);
+    window.addEventListener('pointercancel', this.onUp);
+    // Capture, so a click on a model (or the end of a drag) does not also flip the photo underneath
+    this.area.addEventListener('click', this.onClick, true);
     document.addEventListener('visibilitychange', this.run);
     if (still) this.formStart = 0;
     this.layout();
@@ -94,9 +103,12 @@ export class OrbitScene {
     cancelAnimationFrame(this.frame);
     this.resize.disconnect();
     this.watch.disconnect();
-    this.host.removeEventListener('pointermove', this.onMove);
-    this.host.removeEventListener('pointerleave', this.onLeave);
-    this.host.removeEventListener('click', this.onClick, true);
+    this.area.removeEventListener('pointermove', this.onMove);
+    this.area.removeEventListener('pointerleave', this.onLeave);
+    this.area.removeEventListener('pointerdown', this.onDown);
+    window.removeEventListener('pointerup', this.onUp);
+    window.removeEventListener('pointercancel', this.onUp);
+    this.area.removeEventListener('click', this.onClick, true);
     document.removeEventListener('visibilitychange', this.run);
   }
 
@@ -143,7 +155,12 @@ export class OrbitScene {
     const dt = Math.min(50, now - (this.last || now - 16));
     this.last = now;
     this.clock += dt;
-    this.speed += ((this.hovered ? 0 : 1) - this.speed) * (1 - Math.exp(-dt / 260));
+    this.speed += ((this.hovered || this.grip ? 0 : 1) - this.speed) * (1 - Math.exp(-dt / 260));
+    // A flick keeps the ring turning for a moment, then it settles back to its own pace
+    if (!this.grip) {
+      this.angle += this.spin * (dt / 16);
+      this.spin *= 0.95 ** (dt / 16);
+    }
     this.angle += (dt / 1000) * ((Math.PI * 2) / TURN) * this.speed;
     // On touch screens the model passing in front plays its act
     if (this.touch.matches) {
@@ -161,7 +178,7 @@ export class OrbitScene {
       if (o.active) act.turns += turns;
       else if (act.turns % 1 > 1e-4) act.turns = Math.min(Math.ceil(act.turns), act.turns + turns);
       o.grow += ((o === this.hovered ? 1 : 0) - o.grow) * (1 - Math.exp(-dt / 160));
-      o.yaw += (dt / 1000) * 0.35 * (1 - o.grow);
+      if (this.grip?.orbiter !== o) o.yaw += (dt / 1000) * 0.35 * (1 - o.grow);
     }
     this.paint();
     this.frame = requestAnimationFrame(this.tick);
@@ -273,13 +290,50 @@ export class OrbitScene {
     return !!photo && e.clientX > photo.left && e.clientX < photo.right && e.clientY > photo.top && e.clientY < photo.bottom;
   }
 
+  /** Inside the area the ring is drawn on */
+  private onRing(e: PointerEvent) {
+    const r = this.front.getBoundingClientRect();
+    return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
+  }
+
+  /** Press on a model to turn it; press anywhere else on the ring to turn the whole ring */
+  private onDown = (e: PointerEvent) => {
+    this.dragged = false;
+    if (this.still || !this.onRing(e) || (e.target as HTMLElement).closest('button, a')) return;
+    const orbiter = this.hit(e);
+    this.grip = { orbiter, x: e.clientX, moved: 0 };
+    this.spin = 0;
+    this.area.style.userSelect = 'none';
+  };
+
+  private onUp = () => {
+    if (!this.grip) return;
+    this.grip = null;
+    this.area.style.userSelect = '';
+    this.host.style.cursor = '';
+  };
+
   private onMove = (e: PointerEvent) => {
+    if (this.grip) {
+      const dx = e.clientX - this.grip.x;
+      this.grip.x = e.clientX;
+      this.grip.moved += Math.abs(dx);
+      if (this.grip.moved > 6) this.dragged = true;
+      if (this.grip.orbiter) this.grip.orbiter.yaw += dx * 0.02;
+      else {
+        this.spin = dx * 0.004;
+        this.angle += this.spin;
+      }
+      this.host.style.cursor = 'grabbing';
+      if (this.still) this.paint();
+      return;
+    }
     if (e.pointerType === 'touch') return;
     const hit = this.hit(e);
     if (hit !== this.hovered) {
       this.hovered = hit;
       for (const o of this.orbiters) o.active = o === hit;
-      this.host.style.cursor = hit ? 'pointer' : '';
+      this.host.style.cursor = hit ? 'grab' : '';
       if (this.still) this.paint();
     }
   };
@@ -291,6 +345,13 @@ export class OrbitScene {
   };
 
   private onClick = (e: MouseEvent) => {
+    if (this.dragged) {
+      // The end of a drag is not a click: nothing opens and the photo stays as it is
+      this.dragged = false;
+      e.stopPropagation();
+      e.preventDefault();
+      return;
+    }
     const hit = this.hit(e);
     if (!hit) return;
     e.stopPropagation();
