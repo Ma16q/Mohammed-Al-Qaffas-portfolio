@@ -19,8 +19,8 @@ interface Dot {
 
 const PAD = 40;
 
-// A section title drawn in particles. They gather into the words when the title scrolls into view,
-// move out of the cursor's way, warm to the accent colour while pushed, then settle back.
+// A section title drawn in particles. They rest in the shape of the words, burst apart and gather once
+// when the title is well into view (so it never competes with the hero), and give a little under the cursor.
 // The real heading text stays in the page for screen readers and search; it is only made transparent.
 export const ParticleTitle: React.FC<ParticleTitleProps> = ({ text, className = '' }) => {
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -36,7 +36,8 @@ export const ParticleTitle: React.FC<ParticleTitleProps> = ({ text, className = 
     let dots: Dot[] = [];
     let frame = 0;
     let visible = false;
-    let gathered = false;
+    let played = false;
+    let burstUntil = 0;
     let pointer: { x: number; y: number } | null = null;
     let colour = '242, 240, 238';
     let accent = '124, 159, 217';
@@ -76,10 +77,16 @@ export const ParticleTitle: React.FC<ParticleTitleProps> = ({ text, className = 
       const o = off.getContext('2d')!;
       o.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
       o.direction = style.direction as CanvasDirection;
+      if ('letterSpacing' in o) o.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
       o.textAlign = 'center';
-      o.textBaseline = 'middle';
+      o.textBaseline = 'alphabetic';
       o.fillStyle = '#fff';
-      o.fillText(text, width / 2, height / 2 + parseFloat(style.fontSize) * 0.04);
+      // Exactly where the page itself draws the words
+      const range = document.createRange();
+      range.selectNodeContents(heading.firstChild ?? heading);
+      const box = range.getBoundingClientRect();
+      const { fontBoundingBoxAscent: up, fontBoundingBoxDescent: down } = o.measureText(text);
+      o.fillText(text, box.left - rect.left + box.width / 2 + PAD, box.top - rect.top + PAD + (box.height - up - down) / 2 + up);
       const data = o.getImageData(0, 0, off.width, off.height).data;
       const step = 2;
       const next: Dot[] = [];
@@ -89,25 +96,26 @@ export const ParticleTitle: React.FC<ParticleTitleProps> = ({ text, className = 
             const old = dots[next.length];
             next.push({
               hx: x, hy: y,
-              x: old?.x ?? Math.random() * width, y: old?.y ?? Math.random() * height,
+              x: old?.x ?? x, y: old?.y ?? y,
               vx: 0, vy: 0, size: 1.6 + Math.random() * 0.5, heat: 0
             });
           }
         }
       }
       dots = next;
-      gathered = false;
       heading.classList.add('is-particles');
     };
 
-    const tick = () => {
+    const tick = (now: number) => {
+      const loose = now < burstUntil;
+      let busy = loose || pointer !== null;
       ctx.clearRect(0, 0, width, height);
       const plain = new Path2D();
       const warm = new Path2D();
       for (const d of dots) {
         // A firm spring: the words hold their shape and only give a little under the cursor
-        let fx = (d.hx - d.x) * (gathered ? 0.14 : 0.04);
-        let fy = (d.hy - d.y) * (gathered ? 0.14 : 0.04);
+        let fx = (d.hx - d.x) * (loose ? 0.02 : 0.14);
+        let fy = (d.hy - d.y) * (loose ? 0.02 : 0.14);
         if (pointer) {
           const dx = d.x - pointer.x;
           const dy = d.y - pointer.y;
@@ -120,36 +128,55 @@ export const ParticleTitle: React.FC<ParticleTitleProps> = ({ text, className = 
           }
         }
         d.heat *= 0.96;
-        d.vx = (d.vx + fx) * 0.7;
-        d.vy = (d.vy + fy) * 0.7;
+        d.vx = (d.vx + fx) * (loose ? 0.88 : 0.7);
+        d.vy = (d.vy + fy) * (loose ? 0.88 : 0.7);
         d.x += d.vx;
         d.y += d.vy;
+        if (Math.abs(d.vx) + Math.abs(d.vy) > 0.05 || d.heat > 0.25) busy = true;
         (d.heat > 0.25 ? warm : plain).rect(d.x - d.size / 2, d.y - d.size / 2, d.size, d.size);
       }
       ctx.fillStyle = `rgb(${colour})`;
       ctx.fill(plain);
       ctx.fillStyle = `rgb(${accent})`;
       ctx.fill(warm);
-      frame = requestAnimationFrame(tick);
+      // At rest nothing is redrawn
+      frame = busy ? requestAnimationFrame(tick) : 0;
     };
 
     const run = () => {
       cancelAnimationFrame(frame);
+      frame = 0;
       if (visible && dots.length && !document.hidden) frame = requestAnimationFrame(tick);
     };
 
     const watch = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible && !gathered) window.setTimeout(() => { gathered = true; }, 1400);
       run();
-    }, { threshold: 0.2 });
+    });
     watch.observe(heading);
+
+    // The burst waits until the title reaches the upper half of the screen, when the hero ring has gone by
+    const stage = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || played || !dots.length) return;
+      played = true;
+      stage.disconnect();
+      burstUntil = performance.now() + 520;
+      for (const d of dots) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 7;
+        d.vx = Math.cos(angle) * speed;
+        d.vy = Math.sin(angle) * speed * 0.6;
+      }
+      run();
+    }, { rootMargin: '0px 0px -52% 0px', threshold: 1 });
+    stage.observe(heading);
 
     const move = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
       const x = e.clientX - r.left;
       const y = e.clientY - r.top;
       pointer = x > -20 && y > -20 && x < width + 20 && y < height + 20 ? { x, y } : null;
+      if (pointer && !frame) run();
     };
     const leave = () => { pointer = null; };
     const rebuild = () => { build(); run(); };
@@ -166,6 +193,7 @@ export const ParticleTitle: React.FC<ParticleTitleProps> = ({ text, className = 
     return () => {
       cancelAnimationFrame(frame);
       watch.disconnect();
+      stage.disconnect();
       resize.disconnect();
       theme.disconnect();
       window.removeEventListener('pointermove', move);
@@ -176,7 +204,7 @@ export const ParticleTitle: React.FC<ParticleTitleProps> = ({ text, className = 
   }, [text, still]);
 
   return (
-    <h2 ref={headingRef} className={`particle-title ${className}`} data-text={text}>
+    <h2 ref={headingRef} className={`particle-title ${className}`}>
       {text}
       <canvas ref={canvasRef} className="particle-title-canvas" aria-hidden="true" />
     </h2>
