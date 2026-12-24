@@ -84,19 +84,19 @@ export const projectsData: Project[] = [
       { text: 'MongoDB', textAr: 'مونغو دي بي', color: 'default' },
       { text: 'SWE Platform', textAr: 'مشروع هندسة برمجيات', color: 'cyan' }
     ],
-    summary: 'A vehicle maintenance tracker in two versions. The web platform, a team project for the Software Engineering course, predicts the next service from mileage, sends Telegram alerts and maps nearby workshops. The native Android app, which I built on my own, adds service and expense logs, reminders by date or mileage, and monthly cost reports.',
-    summaryAr: 'متتبع صيانة للسيارة بنسختين. منصة الويب مشروع جماعي لمادة هندسة البرمجيات، تتوقع الصيانة القادمة من المسافة وترسل تنبيهات على Telegram وتعرض الورش القريبة على الخريطة. وتطبيق الأندرويد بنيته لوحدي، فيه سجل الصيانة والمصاريف، وتذكير بالتاريخ أو المسافة، وتقارير شهرية للتكاليف.',
+    summary: 'A vehicle maintenance tracker in two versions. The web platform predicts the next service from mileage, sends Telegram alerts and maps nearby workshops. The native Android app adds service and expense logs, reminders by date or mileage, and monthly cost reports.',
+    summaryAr: 'متتبع صيانة للسيارة بنسختين. منصة الويب تتوقع الصيانة القادمة من المسافة وترسل تنبيهات على Telegram وتعرض الورش القريبة على الخريطة. وتطبيق الأندرويد فيه سجل الصيانة والمصاريف، وتذكير بالتاريخ أو المسافة، وتقارير شهرية للتكاليف.',
     image: '/assets/images/project_motrilog_web_android.webp',
     imageFocus: '88% 0',
     story: {
       problem: 'A service is due by date or by mileage, so it is easy to forget, and the receipts get lost.',
-      role: 'I built the Android app on my own. The web platform was a team project, where I worked on the sign-up, dashboard and vehicle pages.',
+      role: 'I worked on the Android app, and on the sign-up, dashboard and vehicle pages of the web platform.',
       decision: 'The app estimates today\'s odometer from your daily average, so it warns you about 500 km before a service, and reminders survive a restart.',
       result: 'An app of 10 screens in Arabic and English, and a web platform that runs with Docker Compose.'
     },
     storyAr: {
       problem: 'موعد الصيانة مربوط بتاريخ أو بمسافة، فينسى بسهولة، والفواتير تضيع.',
-      role: 'تطبيق الأندرويد بنيته لوحدي. ومنصة الويب مشروع جماعي، عملت فيه على صفحات التسجيل ولوحة التحكم وتفاصيل السيارة.',
+      role: 'عملت على تطبيق الأندرويد، وعلى صفحات التسجيل ولوحة التحكم وتفاصيل السيارة في منصة الويب.',
       decision: 'التطبيق يقدّر عداد اليوم من متوسط قيادتك، فينبهك قبل الصيانة بحوالي 500 كم، ويبقى التذكير بعد إعادة تشغيل الجوال.',
       result: 'تطبيق من 10 شاشات بالعربي والإنجليزي، ومنصة ويب تعمل عبر Docker Compose.'
     },
@@ -109,15 +109,15 @@ export const projectsData: Project[] = [
       'Android: service and expense logs for each vehicle, with receipt photos',
       'Android: reminders by date or mileage, scheduled with AlarmManager and kept after a restart',
       'Android: monthly cost reports, Arabic and English, a custom gauge and odometer on launch',
-      'Web (team project): next service predicted from mileage, with Telegram alerts',
-      'Web (team project): nearby workshops on a Leaflet and OpenStreetMap map, Docker Compose setup'
+      'Web: next service predicted from mileage, with Telegram alerts',
+      'Web: nearby workshops on a Leaflet and OpenStreetMap map, Docker Compose setup'
     ],
     highlightsAr: [
       'أندرويد: سجل صيانة ومصاريف لكل سيارة مع صور الفواتير',
       'أندرويد: تذكير بالتاريخ أو المسافة عبر AlarmManager ويبقى حتى بعد إعادة التشغيل',
       'أندرويد: تقارير شهرية للتكاليف، بالعربي والإنجليزي، مع عداد متحرك عند الفتح',
-      'الويب (مشروع جماعي): توقع الصيانة القادمة من المسافة مع تنبيهات Telegram',
-      'الويب (مشروع جماعي): الورش القريبة على خريطة Leaflet و OpenStreetMap، وتشغيل عبر Docker Compose'
+      'الويب: توقع الصيانة القادمة من المسافة مع تنبيهات Telegram',
+      'الويب: الورش القريبة على خريطة Leaflet و OpenStreetMap، وتشغيل عبر Docker Compose'
     ]
   },
   {
