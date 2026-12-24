@@ -3533,3 +3533,291 @@ body.light-mode .nav-pill::after {
 .particle-title.is-particles .particle-title-canvas {
   display: block;
 }
+
+/* --- PROJECT STORY: the details window opens on the problem, my part, one decision and the result --- */
+.modal-card {
+  max-width: 860px;
+}
+
+.modal-tagline {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.modal-title-wrap {
+  gap: 0.3rem;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.story-shot {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(168, 162, 158, 0.2);
+  background: #1c1917;
+}
+
+.story-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-shot.is-app {
+  background: #211e1b;
+}
+
+.story-shot.is-app img {
+  inset: 50% auto auto 50%;
+  width: 112px;
+  height: 112px;
+  border-radius: 26px;
+  transform: translate(-50%, -50%);
+}
+
+.story-parts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.story-part {
+  padding: 0.75rem 1.1rem 0.85rem;
+  border: 1px solid rgba(168, 162, 158, 0.16);
+  border-radius: var(--radius-md);
+  background: rgba(250, 250, 249, 0.025);
+}
+
+.story-part dt {
+  margin-bottom: 0.15rem;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #8fb0e6;
+}
+
+.story-part dd {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.75;
+  color: #e7e5e4;
+}
+
+.modal-highlight-item::before {
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  background: #7c9fd9;
+  box-shadow: none;
+}
+
+body.light-mode .story-shot {
+  border-color: rgba(68, 64, 60, 0.14);
+}
+
+body.light-mode .story-shot.is-app {
+  background: #f1eeea;
+}
+
+body.light-mode .story-part {
+  border-color: rgba(68, 64, 60, 0.12);
+  background: #faf9f7;
+}
+
+body.light-mode .story-part dt {
+  color: #2f5fc4;
+}
+
+body.light-mode .story-part dd {
+  color: #292524;
+}
+
+body.light-mode .modal-highlight-item::before {
+  background: #2f5fc4;
+}
+
+.project-preview,
+.app-icon-preview {
+  cursor: pointer;
+}
+
+.btn-card.story-btn {
+  flex: 0 1 auto;
+  padding-inline: 1rem;
+}
+
+@media (max-width: 700px) {
+  .story {
+    grid-template-columns: 1fr;
+  }
+
+  .story-shot {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* The story needs the height: the links share one row, and the cross on top is enough to close */
+  .modal-footer .btn-secondary {
+    display: none;
+  }
+
+  .modal-footer {
+    padding: 0.8rem 1.1rem;
+  }
+
+  .modal-links-row {
+    flex: 1;
+    flex-wrap: nowrap;
+  }
+
+  .modal-links-row .btn-card {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: 0.6rem !important;
+  }
+
+  .modal-header,
+  .modal-body {
+    padding-inline: 1.1rem;
+  }
+}
+
+/* --- FIRST SCREEN ON A PHONE: photo, title, who I am, both buttons and the numbers, all without scrolling --- */
+.subtitle-short {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .hero-section {
+    padding-top: 5.35rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  .hero-grid {
+    gap: 2.35rem;
+  }
+
+  .hero-visual {
+    max-width: none;
+    margin: 0 !important;
+  }
+
+  .avatar-card-container {
+    max-width: 164px !important;
+  }
+
+  .hero-content {
+    gap: 0;
+  }
+
+  .status-badge {
+    margin-bottom: 0.15rem !important;
+    padding: 0 !important;
+  }
+
+  .hero-title {
+    margin-bottom: 0.55rem !important;
+    font-size: 1.95rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .hero-typed,
+  .subtitle-full {
+    display: none;
+  }
+
+  .subtitle-short {
+    display: inline;
+  }
+
+  .hero-subtitle {
+    margin-bottom: 1.1rem !important;
+    line-height: 1.65 !important;
+  }
+
+  .hero-actions {
+    flex-flow: row nowrap !important;
+  }
+
+  .hero-actions a,
+  .hero-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.8rem 0.4rem !important;
+    font-size: 0.86rem !important;
+    white-space: nowrap;
+  }
+
+  .stats-strip {
+    margin-top: 1.1rem !important;
+    padding: 0 !important;
+  }
+
+  /* The turn button sits on the photo's corner; tapping the photo turns it too */
+  .avatar-controls {
+    position: absolute;
+    z-index: 3;
+    top: -12px;
+    inset-inline: auto -16px;
+    width: max-content;
+    margin: 0;
+  }
+
+  .flip-toggle-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: #1f1c19;
+  }
+
+  .flip-toggle-btn > span:not(.flip-icon-wrap) {
+    display: none;
+  }
+
+  body.light-mode .flip-toggle-btn {
+    background: #ffffff;
+  }
+}
+
+/* A tall phone has room for a larger photo; a short one needs a smaller one */
+@media (max-width: 600px) and (min-height: 780px) {
+  .hero-section {
+    padding-top: 6.1rem !important;
+  }
+
+  .avatar-card-container {
+    max-width: 214px !important;
+  }
+
+  .hero-grid {
+    gap: 2.75rem;
+  }
+
+  .hero-actions {
+    margin-top: 0.35rem;
+  }
+
+  .stats-strip {
+    margin-top: 1.6rem !important;
+  }
+}
+
+@media (max-width: 600px) and (max-height: 655px) {
+  .avatar-card-container {
+    max-width: 136px !important;
+  }
+
+  .hero-title {
+    font-size: 1.8rem !important;
+  }
+}

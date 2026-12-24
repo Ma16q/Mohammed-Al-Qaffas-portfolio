@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Project } from '../types/portfolio';
-import { X, ExternalLink, Cpu, CheckCircle } from 'lucide-react';
+import { X, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface ProjectModalProps {
@@ -23,7 +23,15 @@ const ModalCard: React.FC<{ project: Project; onClose: () => void }> = ({ projec
   const isAr = language === 'ar';
 
   const title = isAr && project.titleAr ? project.titleAr : project.title;
-  const summary = isAr && project.summaryAr ? project.summaryAr : project.summary;
+  const tagline = isAr && project.taglineAr ? project.taglineAr : project.tagline;
+  const story = isAr ? project.storyAr : project.story;
+  const labels = t.projects.story;
+  const parts = [
+    [project.isIdea ? labels.idea : labels.problem, story.problem],
+    [labels.role, story.role],
+    [labels.decision, story.decision],
+    [labels.result, story.result]
+  ];
   const highlights = isAr && project.highlightsAr ? project.highlightsAr : project.highlights;
 
   return (
@@ -49,16 +57,14 @@ const ModalCard: React.FC<{ project: Project; onClose: () => void }> = ({ projec
         {/* Header */}
         <div className="modal-header">
           <div className="modal-title-wrap">
-            <span className="section-pill" style={{ marginBottom: 0 }}>
-              {project.category.toUpperCase()}
-            </span>
             <h2 className="modal-title">{title}</h2>
+            {tagline && <p className="modal-tagline">{tagline}</p>}
           </div>
           <button
             type="button"
             className="modal-close-btn"
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label={t.projects.closeModal}
           >
             <X size={18} />
           </button>
@@ -66,42 +72,32 @@ const ModalCard: React.FC<{ project: Project; onClose: () => void }> = ({ projec
 
         {/* Modal Scroll Body */}
         <motion.div className="modal-body" variants={bodyVariants} initial="hidden" animate="show">
-          {/* Banner image or App Icon */}
-          {project.image ? (
-            <motion.div className="modal-banner-wrap" variants={rowVariants}>
-              <img
-                src={project.image}
-                alt={title}
-                className={`modal-banner-img ${project.imageDark ? 'theme-img-light' : ''}`}
-              />
-              {project.imageDark && (
-                <img
-                  src={project.imageDark}
-                  alt={`${title} Dark`}
-                  className="modal-banner-img theme-img-dark"
-                />
+          {/* The story: what it solves, my part, one decision, and where it ended up */}
+          <div className="story">
+            <motion.div className={`story-shot ${project.image ? '' : 'is-app'}`} variants={rowVariants}>
+              {project.image ? (
+                <>
+                  <img src={project.image} alt={title} className={project.imageDark ? 'theme-img-light' : ''} style={{ objectPosition: project.imageFocus }} />
+                  {project.imageDark && <img src={project.imageDark} alt={title} className="theme-img-dark" style={{ objectPosition: project.imageFocus }} />}
+                </>
+              ) : (
+                <img src={project.appIcon} alt={title} />
               )}
             </motion.div>
-          ) : project.appIcon ? (
-            <motion.div className="modal-icon-banner" variants={rowVariants}>
-              <img src={project.appIcon} alt={title} className="modal-app-icon" />
-              <div>
-                <h3 style={{ fontSize: '1.25rem', color: 'var(--text-main)' }}>{title}</h3>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-                  {isAr && project.badgeAr ? project.badgeAr : project.badge}
-                </p>
-              </div>
-            </motion.div>
-          ) : null}
-
-          {/* Summary */}
-          <motion.p className="modal-summary-text" variants={rowVariants}>{summary}</motion.p>
+            <dl className="story-parts">
+              {parts.map(([label, text]) => (
+                <motion.div key={label} className="story-part" variants={rowVariants}>
+                  <dt>{label}</dt>
+                  <dd>{text}</dd>
+                </motion.div>
+              ))}
+            </dl>
+          </div>
 
           {/* Highlights */}
           {highlights && highlights.length > 0 && (
             <div className="modal-section">
               <motion.h4 className="modal-section-title" variants={rowVariants}>
-                <CheckCircle size={16} style={{ color: 'var(--accent-cyan)' }} />
                 <span>{t.projects.keyHighlights}</span>
               </motion.h4>
               <ul className="modal-highlights-list">
@@ -118,7 +114,6 @@ const ModalCard: React.FC<{ project: Project; onClose: () => void }> = ({ projec
           {project.techStack && (
             <div className="modal-section">
               <motion.h4 className="modal-section-title" variants={rowVariants}>
-                <Cpu size={16} style={{ color: 'var(--accent-cyan)' }} />
                 <span>{t.projects.techStack}</span>
               </motion.h4>
               <div className="modal-tech-pills">

@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Project } from '../types/portfolio';
 import { TiltCard } from './TiltCard';
-import { Info, ExternalLink } from 'lucide-react';
+import { BookOpen, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface ProjectCardProps {
@@ -41,7 +41,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspect }) 
     return (
       <TiltCard className="project-card glass-panel app-card">
         {addressLine}
-        <div className={`app-icon-preview ${isSunan ? 'sunan-preview' : 'musbihati-preview'}`}>
+        <div className={`app-icon-preview ${isSunan ? 'sunan-preview' : 'musbihati-preview'}`} onClick={() => onInspect?.(project)}>
           <div className="app-icon-wrap">
             <img src={project.appIcon} alt={`${title} - App Icon`} className="app-icon-img" loading="lazy" />
           </div>
@@ -76,14 +76,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspect }) 
             </a>
           ))}
           {onInspect && (
-            <button
-              type="button"
-              className="btn-card outline"
-              onClick={() => onInspect(project)}
-              title={t.projects.inspectBtn}
-              style={{ flex: '0 0 auto', padding: '0.7rem 0.9rem' }}
-            >
-              <Info size={16} />
+            <button type="button" className="btn-card outline story-btn" onClick={() => onInspect(project)} title={t.projects.inspectBtn}>
+              <BookOpen size={15} />
+              <span>{t.projects.storyBtn}</span>
             </button>
           )}
         </div>
@@ -95,7 +90,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspect }) 
   return (
     <TiltCard className="project-card glass-panel">
       {addressLine}
-      <div className="project-preview">
+      <div className="project-preview" onClick={() => onInspect?.(project)}>
         <img
           src={project.image}
           alt={`${title} preview`}
@@ -140,14 +135,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspect }) 
           </a>
         ))}
         {onInspect && (
-          <button
-            type="button"
-            className="btn-card outline"
-            onClick={() => onInspect(project)}
-            title={t.projects.inspectBtn}
-            style={{ flex: '0 0 auto', padding: '0.7rem 0.9rem' }}
-          >
-            <Info size={16} />
+          <button type="button" className="btn-card outline story-btn" onClick={() => onInspect(project)} title={t.projects.inspectBtn}>
+            <BookOpen size={15} />
+            <span>{t.projects.storyBtn}</span>
           </button>
         )}
       </div>

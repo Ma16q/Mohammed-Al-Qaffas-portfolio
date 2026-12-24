@@ -136,7 +136,7 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onNavigate, onOpenTerm
   useEffect(() => {
     // Eagerly pre-decode avatar so opening the dock panel is 100% instant (0ms latency)
     const img = new Image();
-    img.src = '/favicon.png';
+    img.src = '/assets/images/dock-avatar.webp';
     if ('decode' in img) {
       img.decode().catch(() => {});
     }
@@ -148,7 +148,7 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onNavigate, onOpenTerm
     <>
       {/* Pre-render avatar offscreen to guarantee immediate decode in browser GPU cache */}
       <img
-        src="/favicon.png"
+        src="/assets/images/dock-avatar.webp"
         alt=""
         aria-hidden="true"
         loading="eager"
@@ -178,7 +178,7 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onNavigate, onOpenTerm
                 >
                   <div className="dock-panel-head">
                     <img
-                      src="/favicon.png"
+                      src="/assets/images/dock-avatar.webp"
                       alt={language === 'ar' ? 'محمد القفاص' : 'Mohamed Al-Qaffas'}
                       className="dock-avatar"
                       loading="eager"

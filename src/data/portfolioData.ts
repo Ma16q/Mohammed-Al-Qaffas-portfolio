@@ -36,22 +36,35 @@ export const projectsData: Project[] = [
     ],
     summary: 'Bilingual training platform for students, trainers and companies, with course enrolment, Moyasar payments and an AI course assistant. Team project: I worked on the payments, the assistant and the admin panel.',
     summaryAr: 'منصة تدريب بالعربية والإنجليزية للطلاب والمدربين والشركات، فيها التسجيل في الدورات والدفع عبر ميسر ومساعد ذكي للدورات. مشروع جماعي، عملت فيه على الدفع والمساعد ولوحة الإدارة.',
-    image: '/assets/images/project_capsule_platform.png',
-    imageDark: '/assets/images/project_capsule_platform_dark.png',
+    image: '/assets/images/project_capsule_platform.webp',
+    imageDark: '/assets/images/project_capsule_platform_dark.webp',
+    imageFocus: '100% 0',
+    story: {
+      problem: 'Students, trainers and companies needed one place for courses, from enrolment to payment and follow-up.',
+      role: 'Part of a team of five. I worked on the interface, the Moyasar payments, the AI assistant and the admin panel.',
+      decision: 'A course opens only after asking Moyasar directly whether the amount and the order number match, so a faked success link does nothing.',
+      result: 'A full platform in Arabic and English, with 26 automated tests on payments and access.'
+    },
+    storyAr: {
+      problem: 'الطالب والمدرب والشركة يحتاجون مكاناً واحداً للدورات، من التسجيل إلى الدفع والمتابعة.',
+      role: 'ضمن فريق من خمسة. عملت على واجهات المنصة، والدفع عبر ميسر، والمساعد الذكي، ولوحة الإدارة.',
+      decision: 'الدورة لا تفتح إلا بعد سؤال ميسر مباشرة: هل المبلغ ورقم الطلب مطابقان؟ فلا ينفع تزوير رابط النجاح.',
+      result: 'منصة كاملة بالعربي والإنجليزي، مع 26 اختباراً آلياً للدفع والصلاحيات.'
+    },
     links: [
       { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/capsuletahawul/team_c', type: 'outline' }
     ],
     techStack: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Node.js', 'Express 5', 'Prisma', 'PostgreSQL', 'JWT', 'Moyasar'],
     highlights: [
       'Moyasar payments connected to orders and course access',
-      'AI course assistant with streamed answers',
+      'AI assistant that answers from the course content, and says so when it does not know',
       'Separate roles for students, trainers, companies and admins',
       'Admin panel for users, courses and orders',
       'Express API with Prisma and PostgreSQL'
     ],
     highlightsAr: [
       'الدفع عبر ميسر مربوط بالطلبات وصلاحية الوصول للدورات',
-      'مساعد ذكي للدورات يعرض الإجابة أثناء كتابتها',
+      'مساعد ذكي يجيب من محتوى الدورات، ويقول إذا لم يجد المعلومة',
       'صلاحيات منفصلة للطالب والمدرب والشركة والإدارة',
       'لوحة إدارة للمستخدمين والدورات والطلبات',
       'واجهة برمجية بـ Express مع Prisma و PostgreSQL'
@@ -73,7 +86,20 @@ export const projectsData: Project[] = [
     ],
     summary: 'A vehicle maintenance tracker in two versions. The web platform, a team project for the Software Engineering course, predicts the next service from mileage, sends Telegram alerts and maps nearby workshops. The native Android app, which I built on my own, adds service and expense logs, reminders by date or mileage, and monthly cost reports.',
     summaryAr: 'متتبع صيانة للسيارة بنسختين. منصة الويب مشروع جماعي لمادة هندسة البرمجيات، تتوقع الصيانة القادمة من المسافة وترسل تنبيهات على Telegram وتعرض الورش القريبة على الخريطة. وتطبيق الأندرويد بنيته لوحدي، فيه سجل الصيانة والمصاريف، وتذكير بالتاريخ أو المسافة، وتقارير شهرية للتكاليف.',
-    image: '/assets/images/project_motrilog_web_android.jpg',
+    image: '/assets/images/project_motrilog_web_android.webp',
+    imageFocus: '88% 0',
+    story: {
+      problem: 'A service is due by date or by mileage, so it is easy to forget, and the receipts get lost.',
+      role: 'I built the Android app on my own. The web platform was a team project, where I worked on the sign-up, dashboard and vehicle pages.',
+      decision: 'The app estimates today\'s odometer from your daily average, so it warns you about 500 km before a service, and reminders survive a restart.',
+      result: 'An app of 10 screens in Arabic and English, and a web platform that runs with Docker Compose.'
+    },
+    storyAr: {
+      problem: 'موعد الصيانة مربوط بتاريخ أو بمسافة، فينسى بسهولة، والفواتير تضيع.',
+      role: 'تطبيق الأندرويد بنيته لوحدي. ومنصة الويب مشروع جماعي، عملت فيه على صفحات التسجيل ولوحة التحكم وتفاصيل السيارة.',
+      decision: 'التطبيق يقدّر عداد اليوم من متوسط قيادتك، فينبهك قبل الصيانة بحوالي 500 كم، ويبقى التذكير بعد إعادة تشغيل الجوال.',
+      result: 'تطبيق من 10 شاشات بالعربي والإنجليزي، ومنصة ويب تعمل عبر Docker Compose.'
+    },
     links: [
       { label: 'Android app on GitHub', labelAr: 'تطبيق الأندرويد', url: 'https://github.com/Ma16q/MotriLog-App', type: 'outline' },
       { label: 'Web platform on GitHub', labelAr: 'منصة الويب', url: 'https://github.com/Ma16q/MotriLog', type: 'outline' }
@@ -109,7 +135,20 @@ export const projectsData: Project[] = [
     ],
     summary: 'Game keys store with email 2FA, 6-digit codes that expire, and a cart that follows guests into their account. Team project: I worked on the admin dashboard, the 2FA sign-in and the account settings.',
     summaryAr: 'متجر مفاتيح ألعاب فيه تحقق بخطوتين عبر البريد، ورموز من 6 أرقام لها مدة، وسلة تنتقل مع الزائر إلى حسابه. مشروع جماعي، عملت فيه على لوحة الإدارة والتحقق بخطوتين وإعدادات الحساب.',
-    image: '/assets/images/project_ghos_storefront.png',
+    image: '/assets/images/project_ghos_storefront.webp',
+    imageFocus: '17% 0',
+    story: {
+      problem: 'A game store account holds purchases with real value, so losing the account means losing them.',
+      role: 'A team project. I worked on the admin dashboard, the two-step sign-in and the account settings.',
+      decision: 'Changing the email takes two codes, one sent to the old address and one to the new, and both expire after 10 minutes.',
+      result: 'A store that covers the whole trip: search, cart, order and key delivery, with three levels of access.'
+    },
+    storyAr: {
+      problem: 'حساب متجر الألعاب فيه مشتريات لها قيمة، فلو انسرق الحساب ضاعت.',
+      role: 'مشروع جماعي، عملت فيه على لوحة الإدارة والتحقق بخطوتين وإعدادات الحساب.',
+      decision: 'تغيير البريد يحتاج رمزين: واحد على البريد القديم وواحد على الجديد، وكلاهما ينتهي بعد 10 دقائق.',
+      result: 'متجر يغطي الرحلة كاملة: بحث، سلة، طلب، وتسليم المفتاح، بثلاث صلاحيات.'
+    },
     links: [
       { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/Ma16q/ghos', type: 'outline' }
     ],
@@ -137,7 +176,19 @@ export const projectsData: Project[] = [
     titleAr: 'مستحبات وسنن',
     category: 'mobile',
     isGooglePlay: true,
-    appIcon: '/assets/images/icon_sunan.png',
+    appIcon: '/assets/images/icon_sunan.webp',
+    story: {
+      problem: 'A book of daily manners and Sunnah practices needed a comfortable way to be read on a phone.',
+      role: 'I developed it as a native Android app in Java.',
+      decision: 'Four reading themes and an adjustable text size, so it is easy on the eyes by day and by night.',
+      result: 'Published on Google Play.'
+    },
+    storyAr: {
+      problem: 'كتاب في السنن والآداب اليومية، كان يحتاج شكلاً مريحاً للقراءة من الجوال.',
+      role: 'طوّرته تطبيق أندرويد أصلي بلغة Java.',
+      decision: 'أربعة ألوان للقراءة وحجم خط يتغير، فيناسب القراءة في النهار والليل.',
+      result: 'منشور على Google Play.'
+    },
     badge: 'Official Google Play App',
     badgeAr: 'تطبيق رسمي على Google Play',
     tags: [
@@ -172,7 +223,19 @@ export const projectsData: Project[] = [
     titleAr: 'مسبحتي',
     category: 'mobile',
     isGooglePlay: true,
-    appIcon: '/assets/images/icon_musbihati.png',
+    appIcon: '/assets/images/icon_musbihati.webp',
+    story: {
+      problem: 'Counting tasbih to a set number is easy to lose track of.',
+      role: 'I developed it as a native Android app in Java.',
+      decision: 'It counts down to a target you set, with separate layouts for portrait, landscape and watches.',
+      result: 'Published on Google Play.'
+    },
+    storyAr: {
+      problem: 'من يسبّح بعدد محدد قد يخطئ في العد أو ينسى أين وصل.',
+      role: 'طوّرته تطبيق أندرويد أصلي بلغة Java.',
+      decision: 'عد تنازلي إلى هدف تحدده، مع تصميم مستقل للوضع الطولي والعرضي والساعات.',
+      result: 'منشور على Google Play.'
+    },
     badge: 'Official Google Play App',
     badgeAr: 'تطبيق رسمي على Google Play',
     tags: [
@@ -212,7 +275,21 @@ export const projectsData: Project[] = [
     ],
     summary: 'Fast-paced Android game built with Java & modern Material 3 Design components. Players test quick-thinking reflexes by identifying and tapping the higher number card, featuring streak counters and touch animations.',
     summaryAr: 'لعبة أندرويد تفاعلية سريعة مبنية بلغة Java ومكونات Material 3 Design الحديثة. يختبر اللاعبون سرعة بديهتهم باختيار الرقم الأكبر مع عداد الحماس المتتالي (Streak) وتغذية بصرية ولمسية تفاعلية.',
-    image: '/assets/images/project_numbers_showcase.jpg',
+    image: '/assets/images/project_numbers_showcase.webp',
+    imageFocus: '50% 0',
+    isIdea: true,
+    story: {
+      problem: 'A short game you understand from the first tap: two numbers, pick the higher one.',
+      role: 'I built it on my own in Java with Material 3 components.',
+      decision: 'The best score is kept on the phone itself, so the game needs no account and no internet.',
+      result: 'Runs on Android 7 and up in Arabic and English, with the code open on GitHub.'
+    },
+    storyAr: {
+      problem: 'لعبة قصيرة تفهمها من أول لمسة: رقمان، واختر الأكبر.',
+      role: 'بنيتها لوحدي بلغة Java ومكونات Material 3.',
+      decision: 'أعلى نتيجة تُحفظ في الجوال نفسه، فلا تحتاج اللعبة حساباً ولا إنترنت.',
+      result: 'تعمل من أندرويد 7 وما فوق، بالعربي والإنجليزي، والكود مفتوح على GitHub.'
+    },
     links: [
       { label: 'View on GitHub', labelAr: 'مستودع GitHub', url: 'https://github.com/Ma16q/Numbers-Game', type: 'outline' }
     ],

@@ -77,7 +77,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme = 'dark' }) =>
             </motion.p>
 
             <motion.p className="hero-subtitle" variants={riseIn}>
-              {t.hero.subtitle}
+              <span className="subtitle-full">{t.hero.subtitle}</span>
+              <span className="subtitle-short">{t.hero.subtitleShort}</span>
             </motion.p>
 
             {/* Primary: the CV (what a recruiter wants). Projects are right below and in the navbar */}
@@ -155,7 +156,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme = 'dark' }) =>
                   {/* Front Face (default): the real studio photo, in its frame */}
                   <div className="card-face face-front">
                     <img
-                      src="/assets/images/mohammed_real_hero.jpg"
+                      src="/assets/images/mohammed_real_hero.webp"
                       draggable={false}
                       alt="Mohamed Ahmed - Personal Photo"
                       loading="eager"
@@ -186,6 +187,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme = 'dark' }) =>
                   type="button"
                   className="flip-toggle-btn"
                   onClick={toggleFlip}
+                  aria-label={isFlipped ? t.hero.flipShowReal : t.hero.flipShow3d}
                 >
                   <motion.span
                     className="flip-icon-wrap"

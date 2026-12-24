@@ -17,6 +17,8 @@ export interface Translations {
     titleGradient: string;
     titleEnd: string;
     subtitle: string;
+    /** The same introduction for a phone's first screen */
+    subtitleShort: string;
     exploreBtn: string;
     openCliBtn: string;
     aboutBtn: string;
@@ -43,6 +45,8 @@ export interface Translations {
       games: string;
     };
     inspectBtn: string;
+    storyBtn: string;
+    story: { problem: string; idea: string; role: string; decision: string; result: string };
     appBadge: string;
     modalTitle: string;
     techStack: string;
@@ -161,6 +165,7 @@ export const translations: Record<Language, Translations> = {
       titleGradient: '& 3D Modeler',
       titleEnd: '',
       subtitle: "Hi, I'm Mohamed Al-Qaffas (Ma16q) — Computer Science student at Imam Abdulrahman Bin Faisal University (IAU). Combining professional Full-Stack Software & Mobile Development with 3D Modeling in Blender.",
+      subtitleShort: "I'm Mohamed Al-Qaffas, a CS student at Imam Abdulrahman Bin Faisal University. I build Android and web apps, and model in 3D.",
       exploreBtn: 'Explore Projects',
       openCliBtn: 'Dev terminal',
       aboutBtn: 'About & Skills',
@@ -186,11 +191,13 @@ export const translations: Record<Language, Translations> = {
         web3d: 'Web Apps',
         games: 'Games & OOP Systems',
       },
-      inspectBtn: 'Inspect Details',
+      inspectBtn: 'The story of this project',
+      storyBtn: 'Story',
+      story: { problem: 'The problem', idea: 'The idea', role: 'My part', decision: 'A technical decision', result: 'The result' },
       appBadge: 'Google Play Application',
       modalTitle: 'Project Architecture & Inspection',
-      techStack: 'Tech Stack & Engineering Tools',
-      keyHighlights: 'Key Engineering Highlights',
+      techStack: 'Built with',
+      keyHighlights: 'Details',
       closeModal: 'Close',
       filteredBySkill: (s) => `Filtered by skill: "${s}"`,
       viewSkillOnGithub: (s) => `Search "${s}" repositories on GitHub`,
@@ -303,6 +310,7 @@ export const translations: Record<Language, Translations> = {
       titleGradient: 'ومصمم ثلاثي الأبعاد',
       titleEnd: '',
       subtitle: 'أهلاً بك، أنا محمد القفاص (Ma16q) — طالب علوم حاسب في جامعة الإمام عبد الرحمن بن فيصل (IAU). أجمع بين خبرتي البرمجية كمطور برمجيات متكامل وتطبيقات أندرويد منشورة، وموهبتي المتخصصة كمصمم نماذج ثلاثية الأبعاد (3D Modeler).',
+      subtitleShort: 'أنا محمد القفاص، طالب علوم حاسب في جامعة الإمام عبد الرحمن بن فيصل. أبني تطبيقات أندرويد ومنصات ويب، وأصمم نماذج ثلاثية الأبعاد.',
       exploreBtn: 'استكشف المشاريع',
       openCliBtn: 'الطرفية البرمجية',
       aboutBtn: 'المهارات والخبرات',
@@ -328,11 +336,13 @@ export const translations: Record<Language, Translations> = {
         web3d: 'تطبيقات الويب',
         games: 'الألعاب والأنظمة البرمجية',
       },
-      inspectBtn: 'فحص التفاصيل',
+      inspectBtn: 'قصة المشروع',
+      storyBtn: 'القصة',
+      story: { problem: 'المشكلة', idea: 'الفكرة', role: 'دوري', decision: 'قرار تقني', result: 'النتيجة' },
       appBadge: 'تطبيق رسمي على Google Play',
       modalTitle: 'فحص معمارية وتفاصيل المشروع',
-      techStack: 'حزمة التقنيات وأدوات الهندسة',
-      keyHighlights: 'أبرز الإنجازات والخصائص الهندسية',
+      techStack: 'التقنيات',
+      keyHighlights: 'التفاصيل',
       closeModal: 'إغلاق',
       filteredBySkill: (s) => `تصفية المشاريع حسب مهارة: "${s}"`,
       viewSkillOnGithub: (s) => `استعراض كافة مستودعات "${s}" على GitHub`,
