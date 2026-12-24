@@ -3821,3 +3821,16 @@ body.light-mode .modal-highlight-item::before {
     font-size: 1.8rem !important;
   }
 }
+
+/* --- THE MOVING AVATAR: the clip sits exactly where the still cut-out sat --- */
+.card-face .ai-cutout {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 108%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transform: translateX(-50%);
+}

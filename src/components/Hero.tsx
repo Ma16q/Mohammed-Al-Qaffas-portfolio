@@ -4,6 +4,7 @@ import { RefreshCw, FileDown, Terminal } from "lucide-react";
 import { useLanguage } from '../context/LanguageContext';
 import { useTypewriter } from '../hooks/useTypewriter';
 import { HeroOrbit } from './HeroOrbit';
+import { MovingAvatar } from './MovingAvatar';
 
 // One entrance on load: a short fade and rise with a small stagger, one easing curve
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -26,7 +27,9 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme = 'dark' }) => {
   const photoRef = useRef<HTMLDivElement>(null);
-  const [isFlipped, setIsFlipped] = useState(false);
+  // Odd turns show the avatar, even ones the photo
+  const [turns, setTurns] = useState(0);
+  const isFlipped = turns % 2 === 1;
   const { t, language } = useLanguage();
   const isAr = language === 'ar';
   const reduceMotion = useReducedMotion();
@@ -48,7 +51,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme = 'dark' }) =>
     tiltY.set(0);
   };
 
-  const toggleFlip = () => setIsFlipped((prev) => !prev);
+  const toggleFlip = () => setTurns((n) => n + 1);
 
   return (
     <section className="hero-section" id="home">
@@ -168,14 +171,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme = 'dark' }) =>
                   {/* Back Face: the AI avatar without a background; the frame fades away as the card turns */}
                   <div className="card-face face-back face-ai">
                     <div className="ai-cutout-wrap">
-                      <img
-                        className="ai-cutout"
-                        src="/assets/images/avatar-cutout.webp"
-                        draggable={false}
-                        alt="Mohamed 3D Avatar"
-                        loading="lazy"
-                        decoding="async"
-                      />
+                      <MovingAvatar shown={isFlipped} used={turns > 0} alt={isAr ? 'أفاتار محمد' : 'Avatar of Mohamed'} />
                     </div>
                   </div>
                 </div>
