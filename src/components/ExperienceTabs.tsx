@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import { Award, Briefcase, ChevronDown, GraduationCap, Users } from 'lucide-react';
 import { experienceData, type ExperienceItem } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
@@ -44,44 +44,160 @@ const Card: React.FC<{ item: ExperienceItem; isAr: boolean; onSelectSkill?: (ski
   );
 };
 
-// Experience as a timeline of roles beside one open card. The marker slides along the rail to the role
-// you pick; on phones the timeline stays vertical and the card opens under its role
+/** How far down the screen a role becomes the current one, as a share of its height */
+const READING_LINE = 0.46;
+/** Pause between two steps of the marker, so a quick scroll still visits the roles one by one */
+const STEP_MS = 110;
+/** Where the rail starts below the top of the list */
+const RAIL_TOP = 18;
+
+const isPhone = () => window.matchMedia('(max-width: 760px)').matches;
+
+const cardMotion = {
+  enter: (down: number) => ({ opacity: 0, y: 14 * down }),
+  rest: { opacity: 1, y: 0, transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] } },
+  leave: (down: number) => ({ opacity: 0, y: -8 * down, transition: { duration: 0.12 } })
+} as const;
+
+// Experience as a timeline of roles beside one open card. While the page scrolls, the line grows and the marker at
+// its end steps from role to role; a role can also be picked by hand. On phones the card opens under its role by tap
 export const ExperienceTabs: React.FC<ExperienceTabsProps> = ({ onSelectSkill }) => {
   const { language, t } = useLanguage();
   const isAr = language === 'ar';
-  const [open, setOpen] = useState(experienceData[0]?.id);
+  const still = Boolean(useReducedMotion());
+  const list = useRef<HTMLDivElement>(null);
+  // Where the marker stands, and whose card is open. The card waits until the marker has come to rest
+  const [at, setAt] = useState(0);
+  const [open, setOpen] = useState(0);
+  const [down, setDown] = useState(1);
   const [clubsOpen, setClubsOpen] = useState(true);
+  const here = useRef(0);
+  const goal = useRef(0);
+  /** Scroll position at which a role was picked by hand; scrolling on from there takes over again */
+  const picked = useRef<number | null>(null);
   const clubCount = experienceData.filter((x) => x.kind === 'club').length;
-  const index = Math.max(0, experienceData.findIndex((e) => e.id === open));
-  const item = experienceData[index];
+  const item = experienceData[open];
+
+  const target = useMotionValue(0);
+  const smooth = useSpring(target, { stiffness: 240, damping: 30, mass: 0.8 });
+  const head = still ? target : smooth;
+  const fill = useTransform(head, (y) => Math.max(0, y - RAIL_TOP));
+
+  const show = (i: number) => {
+    setDown(i >= open ? 1 : -1);
+    setOpen(i);
+  };
+
+  const pick = (i: number) => {
+    picked.current = window.scrollY;
+    here.current = goal.current = i;
+    setAt(i);
+    show(i);
+  };
+
+  // The role at the reading line is where the marker is heading; it gets there one role at a time
+  useEffect(() => {
+    const box = list.current;
+    if (!box) return;
+    let frame = 0;
+    let timer = 0;
+    const tabs = () => [...box.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const step = () => {
+      timer = 0;
+      const order = tabs().map((tab) => Number(tab.dataset.i));
+      const from = order.indexOf(here.current);
+      const to = order.indexOf(goal.current);
+      if (to < 0 || from === to) return;
+      here.current = from < 0 ? goal.current : order[from + Math.sign(to - from)];
+      setAt(here.current);
+      timer = window.setTimeout(step, STEP_MS);
+    };
+    const read = () => {
+      frame = 0;
+      if (picked.current !== null) {
+        if (Math.abs(window.scrollY - picked.current) < 90) return;
+        picked.current = null;
+      }
+      const { top, bottom } = box.getBoundingClientRect();
+      if (bottom < 0 || top > window.innerHeight) return;
+      const line = window.innerHeight * READING_LINE;
+      const passed = tabs().filter((tab) => {
+        const r = tab.getBoundingClientRect();
+        return r.top + r.height / 2 <= line;
+      });
+      goal.current = Number(passed[passed.length - 1]?.dataset.i ?? 0);
+      if (!timer) step();
+    };
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(read);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  // The marker sits on the current role's node, also when the list changes height
+  useLayoutEffect(() => {
+    const box = list.current;
+    if (!box) return;
+    const place = () => {
+      const tab = box.querySelector<HTMLElement>(`[data-i="${at}"]`);
+      if (!tab) return;
+      const r = tab.getBoundingClientRect();
+      const y = r.top - box.getBoundingClientRect().top + r.height / 2;
+      if (target.get() === 0) smooth.jump(y);
+      target.set(y);
+    };
+    place();
+    const watch = new ResizeObserver(place);
+    watch.observe(box);
+    return () => watch.disconnect();
+  }, [at, clubsOpen, language, smooth, target]);
+
+  useEffect(() => {
+    if (at === open || isPhone()) return;
+    const wait = window.setTimeout(() => {
+      setDown(at > open ? 1 : -1);
+      setOpen(at);
+    }, STEP_MS + 30);
+    return () => window.clearTimeout(wait);
+  }, [at, open]);
 
   return (
     <div className="xp">
       <div className="xp-stage">
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence mode="wait" initial={false} custom={down}>
           <motion.article
             key={item.id}
             id="xp-card"
             role="tabpanel"
             aria-labelledby={`xp-tab-${item.id}`}
             className="xp-card"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            custom={down}
+            variants={cardMotion}
+            initial="enter"
+            animate="rest"
+            exit="leave"
           >
             <Card item={item} isAr={isAr} onSelectSkill={onSelectSkill} hint={t.projects.clickToFilter} />
           </motion.article>
         </AnimatePresence>
       </div>
 
-      <div className="xp-list" role="tablist" aria-label={isAr ? 'الخبرات' : 'Experience'}>
-        {/* The rail fills up to the role that is open */}
+      <div ref={list} className="xp-list" role="tablist" aria-label={isAr ? 'الخبرات' : 'Experience'}>
+        {/* The line grows with the scroll, and the marker is its end */}
         <span className="xp-rail" aria-hidden="true">
-          <motion.span className="xp-rail-fill" animate={{ scaleY: (index + 0.5) / experienceData.length }} transition={{ type: 'spring', stiffness: 220, damping: 28 }} />
+          <motion.span className="xp-rail-fill" style={{ height: fill }} />
         </span>
+        <motion.span className="xp-marker" style={{ y: head }} aria-hidden="true" />
         {experienceData.map((e, i) => {
-          const active = e.id === item.id;
+          const active = i === at;
+          const shown = i === open;
           const club = e.kind === 'club';
           const firstClub = club && experienceData[i - 1]?.kind !== 'club';
           const lastClub = club && experienceData[i + 1]?.kind !== 'club';
@@ -96,20 +212,19 @@ export const ExperienceTabs: React.FC<ExperienceTabsProps> = ({ onSelectSkill })
                   <ChevronDown size={14} className="xp-group-chevron" />
                 </button>
               )}
-            {(!club || clubsOpen || active) && (
+            {(!club || clubsOpen || active || shown) && (
             <div className={`xp-entry ${club ? 'is-club' : ''} ${firstClub ? 'is-first-club' : ''} ${lastClub ? 'is-last-club' : ''}`}>
               <button
                 type="button"
                 role="tab"
                 id={`xp-tab-${e.id}`}
-                aria-selected={active}
+                data-i={i}
+                aria-selected={shown}
                 aria-controls="xp-card"
-                className={`xp-tab ${active ? 'is-active' : ''}`}
-                onClick={() => setOpen(e.id)}
+                className={`xp-tab ${active ? 'is-active' : ''} ${i < at ? 'is-past' : ''}`}
+                onClick={() => pick(i)}
               >
-                <span className="xp-node" aria-hidden="true">
-                  {active && <motion.span layoutId={`xp-marker-${language}`} className="xp-marker" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
-                </span>
+                <span className="xp-node" aria-hidden="true" />
                 <span className={`xp-icon ${e.logo ? 'has-logo' : ''}`} aria-hidden="true"><Mark item={e} /></span>
                 <span className="xp-tab-text">
                   <span className="xp-tab-role">{isAr ? e.roleAr : e.role}</span>
@@ -122,7 +237,7 @@ export const ExperienceTabs: React.FC<ExperienceTabsProps> = ({ onSelectSkill })
               </button>
               {/* Phones: the card opens right under its role */}
               <AnimatePresence initial={false}>
-                {active && (
+                {shown && (
                   <motion.div
                     className="xp-inline"
                     initial={{ height: 0, opacity: 0 }}

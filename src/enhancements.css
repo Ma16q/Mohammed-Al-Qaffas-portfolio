@@ -3109,7 +3109,7 @@ body.light-mode .avatar-3d-card.flipped {
 .xp-rail {
   position: absolute;
   inset-block: 18px;
-  inset-inline-start: 7px;
+  inset-inline-start: 8px;
   width: 2px;
   border-radius: 2px;
   background: var(--glass-border);
@@ -3118,10 +3118,9 @@ body.light-mode .avatar-3d-card.flipped {
 
 .xp-rail-fill {
   position: absolute;
-  inset: 0;
-  transform-origin: top;
+  inset: 0 0 auto;
   background: var(--accent-cyan);
-  opacity: 0.55;
+  opacity: 0.8;
 }
 
 .xp-tab {
@@ -3165,9 +3164,15 @@ body.light-mode .avatar-3d-card.flipped {
   border: 2px solid var(--glass-border-hover);
 }
 
+/* The end of the line: moved down the list by the scroll */
 .xp-marker {
   position: absolute;
-  inset: -4px;
+  z-index: 2;
+  top: -10px;
+  inset-inline-start: -1px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
   border-radius: 50%;
   border: 2px solid var(--accent-cyan);
   background: var(--bg-dark);
@@ -3483,7 +3488,7 @@ body.light-mode .nav-pill::after {
 }
 
 .xp-entry.is-club .xp-node {
-  inset-inline-start: -38px;
+  inset-inline-start: -36.5px;
   width: 9px;
   height: 9px;
   margin-top: -4.5px;
@@ -3833,4 +3838,15 @@ body.light-mode .modal-highlight-item::before {
   aspect-ratio: 1;
   object-fit: contain;
   transform: translateX(-50%);
+}
+
+/* Roles the line has already passed keep a small filled dot */
+.xp-node {
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.xp-tab.is-past .xp-node {
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  transform: scale(0.62);
 }
