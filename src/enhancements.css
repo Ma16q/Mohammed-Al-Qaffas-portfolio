@@ -3103,9 +3103,11 @@ body.light-mode .avatar-3d-card.flipped {
   flex-direction: column;
   gap: 0.25rem;
   padding-inline-start: 26px;
+  /* ExperienceTabs keeps a tapped role in its place itself */
+  overflow-anchor: none;
 }
 
-/* The rail: a hairline with a fill that grows to the open role */
+/* The rail: a hairline with a fill that slides down it as far as the marker */
 .xp-rail {
   position: absolute;
   inset-block: 18px;
@@ -3118,9 +3120,10 @@ body.light-mode .avatar-3d-card.flipped {
 
 .xp-rail-fill {
   position: absolute;
-  inset: 0 0 auto;
+  inset: 0;
   background: var(--accent-cyan);
   opacity: 0.8;
+  will-change: transform;
 }
 
 .xp-tab {
@@ -3137,12 +3140,13 @@ body.light-mode .avatar-3d-card.flipped {
   color: var(--text-muted);
   text-align: start;
   cursor: pointer;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
 }
 
 .xp-tab:hover {
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-main);
+  transition-duration: 0.16s;
 }
 
 .xp-tab.is-active {
@@ -3176,6 +3180,7 @@ body.light-mode .avatar-3d-card.flipped {
   border-radius: 50%;
   border: 2px solid var(--accent-cyan);
   background: var(--bg-dark);
+  will-change: transform;
 }
 
 .xp-marker::after {
@@ -3195,6 +3200,7 @@ body.light-mode .avatar-3d-card.flipped {
   border-radius: 11px;
   border: 1px solid var(--glass-border);
   color: var(--text-muted);
+  transition: color 0.35s ease, border-color 0.35s ease;
 }
 
 .xp-tab.is-active .xp-icon {
@@ -3254,6 +3260,11 @@ body.light-mode .avatar-3d-card.flipped {
   color: var(--text-main);
   opacity: 0.05;
   pointer-events: none;
+  animation: xp-mark-in 0.5s ease-out;
+}
+
+@keyframes xp-mark-in {
+  from { opacity: 0; }
 }
 
 .xp-card-head {
@@ -3882,7 +3893,7 @@ body.light-mode .flip-icon-wrap {
 
 /* Roles the line has already passed keep a small filled dot */
 .xp-node {
-  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
 }
 
 .xp-tab.is-past .xp-node {
