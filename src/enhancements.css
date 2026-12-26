@@ -3806,38 +3806,32 @@ body.light-mode .flip-icon-wrap {
     padding: 0 !important;
   }
 
-  /* The turn button sits on the photo's corner, with the avatar's mosaic inside it; tapping the photo turns it too */
+  /* The turn button is small and round, on the photo's corner, filled by the avatar's mosaic; tapping the photo turns it too */
   .avatar-controls {
     position: absolute;
     z-index: 3;
-    top: -20px;
-    inset-inline: auto -46px;
+    top: -12px;
+    inset-inline: auto -16px;
     width: max-content;
     margin: 0;
   }
 
   .flip-toggle-btn {
-    min-width: 142px;
-    height: 42px;
-    gap: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
     padding: 0;
-    padding-inline: 0.3rem 0.85rem;
-    font-size: 0.8rem;
   }
 
-  .flip-icon-wrap {
-    width: 32px;
-    height: 32px;
+  .flip-icon-wrap,
+  body.light-mode .flip-icon-wrap {
+    background: none;
   }
 
-  .flip-toggle-btn .flip-label {
+  .flip-label {
     display: none;
   }
-
-  .flip-toggle-btn .flip-label-short {
-    display: inline;
-  }
-
 }
 
 /* A tall phone has room for a larger photo; a short one needs a smaller one */
@@ -3908,10 +3902,6 @@ body.light-mode .flip-icon-wrap {
   display: block;
   max-width: none;
   pointer-events: none;
-}
-
-.flip-label-short {
-  display: none;
 }
 
 /* The mosaic lands first, and the avatar shows through it */

@@ -19,8 +19,8 @@ const LOW = 3;
 /** Pointed at, the head is this much larger and this much closer to the words, px; its chest stays where it was */
 const RISE = 1.35;
 const LEAN = 4;
-/** Seconds: the ring around the photo forms first; then how long gathering takes */
-const FIRST = 2.6;
+/** Seconds: it starts together with the ring around the photo (orbitScene.ts); then how long gathering takes */
+const FIRST = 0.25;
 const BACK = 0.4;
 const GATHER = 1.1;
 /** Seconds after the press until the mosaic has reached the photo, and until it is gone */
@@ -132,7 +132,7 @@ export class AvatarHint {
       return;
     }
     this.wanted = false;
-    if (this.still) this.here = 0;
+    if (this.still || !this.squares.length) this.here = 0;
     else this.pressed = 0;
     this.wake();
   }
@@ -175,8 +175,8 @@ export class AvatarHint {
     const right = Math.ceil(Math.max(w / 2 + 24, photo.x + photo.w + 16));
     const bottom = Math.ceil(Math.max(h / 2 + 24, photo.y + photo.h + 16));
     this.area = { left, top, w: right - left, h: bottom - top };
-    // Whole device pixels keep the squares sharp
-    this.side = (window.devicePixelRatio || 1) >= 1.5 ? 1.5 : 2;
+    // Whole device pixels keep the squares sharp; a phone's round button, without words, has coarser ones
+    this.side = w > h && (window.devicePixelRatio || 1) >= 1.5 ? 1.5 : 2;
     this.tall = Math.round((r * 2 * TALL) / this.side) * this.side;
     const wide = inner.offsetWidth * AVATAR;
     this.head = {
@@ -241,6 +241,8 @@ export class AvatarHint {
       }
     }
     this.draw();
+    // The picture may come in after the moment to gather
+    if (this.wanted) this.wake();
   }
 
   /** A point just outside the button's edge; s runs once around it from 0 to 1 */
@@ -266,14 +268,15 @@ export class AvatarHint {
       this.draw();
       return;
     }
-    if (this.frame) return;
+    // Without its picture there is nothing to gather yet; build() wakes it once there is
+    if (this.frame || !this.squares.length) return;
     this.last = performance.now();
     this.frame = requestAnimationFrame(this.tick);
   }
 
   private tick = (now: number) => {
-    // A frame can carry a time from just before wake() was called
-    const dt = clamp((now - this.last) / 1000, 0, 0.05);
+    // A frame can carry a time from just before wake() was called. Frames dropped while the page loads still count
+    const dt = clamp((now - this.last) / 1000, 0, 0.25);
     this.last = now;
     if (this.pressed >= 0) {
       this.pressed += dt;

@@ -199,7 +199,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme = 'dark' }) =>
                     <RefreshCw size={14} className="flip-icon" />
                   </motion.span>
                   <span className="flip-label">{isFlipped ? t.hero.flipShowReal : t.hero.flipShow3d}</span>
-                  <span className="flip-label-short">{isFlipped ? t.hero.flipShowRealShort : t.hero.flipShow3d}</span>
                 </button>
               </div>
             </div>
