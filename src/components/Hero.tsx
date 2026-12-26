@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useTypewriter } from '../hooks/useTypewriter';
 import { HeroOrbit } from './HeroOrbit';
 import { MovingAvatar } from './MovingAvatar';
+import { AvatarHintCanvas } from './AvatarHintCanvas';
 
 // One entrance on load: a short fade and rise with a small stagger, one easing curve
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -27,6 +28,8 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme = 'dark' }) => {
   const photoRef = useRef<HTMLDivElement>(null);
+  const flipRef = useRef<HTMLButtonElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   // Odd turns show the avatar, even ones the photo
   const [turns, setTurns] = useState(0);
   const isFlipped = turns % 2 === 1;
@@ -143,6 +146,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme = 'dark' }) =>
               <HeroOrbit theme={theme} hostRef={photoRef} />
               <motion.div className="avatar-tilt" style={{ rotateX: tiltX, rotateY: tiltY }}>
                 <div
+                  ref={cardRef}
                   className={`avatar-3d-card ${isFlipped ? 'flipped' : ''}`}
                   onClick={toggleFlip}
                   onKeyDown={(e) => {
@@ -179,7 +183,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme = 'dark' }) =>
 
               {/* Avatar Showcase Controls */}
               <div className="avatar-controls">
+                <AvatarHintCanvas theme={theme} button={flipRef} card={cardRef} turned={isFlipped} />
                 <button
+                  ref={flipRef}
                   type="button"
                   className="flip-toggle-btn"
                   onClick={toggleFlip}
@@ -192,7 +198,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, theme = 'dark' }) =>
                   >
                     <RefreshCw size={14} className="flip-icon" />
                   </motion.span>
-                  <span>{isFlipped ? t.hero.flipShowReal : t.hero.flipShow3d}</span>
+                  <span className="flip-label">{isFlipped ? t.hero.flipShowReal : t.hero.flipShow3d}</span>
+                  <span className="flip-label-short">{isFlipped ? t.hero.flipShowRealShort : t.hero.flipShow3d}</span>
                 </button>
               </div>
             </div>

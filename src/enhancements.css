@@ -3695,6 +3695,46 @@ body.light-mode .modal-highlight-item::before {
   }
 }
 
+/* --- THE AVATAR BUTTON: a round window with the avatar's mosaic in it, then the words --- */
+.flip-toggle-btn {
+  position: relative;
+  height: 48px;
+  gap: 0.95rem;
+  padding: 0;
+  padding-inline: 0.3rem 1.35rem;
+  font-size: 0.92rem;
+  color: #e7e5e4;
+  background: #1f1c19;
+}
+
+.flip-toggle-btn:hover {
+  background: #26221f;
+}
+
+/* The mosaic fills this window; the turn arrows show in it on the way back */
+.flip-icon-wrap {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #2a2724;
+}
+
+body.light-mode .flip-toggle-btn {
+  color: #292524;
+  background: #ffffff;
+}
+
+body.light-mode .flip-toggle-btn:hover {
+  background: #fdfcfb;
+}
+
+body.light-mode .flip-icon-wrap {
+  background: #ece8e3;
+}
+
 /* --- FIRST SCREEN ON A PHONE: photo, title, who I am, both buttons and the numbers, all without scrolling --- */
 .subtitle-short {
   display: none;
@@ -3766,32 +3806,38 @@ body.light-mode .modal-highlight-item::before {
     padding: 0 !important;
   }
 
-  /* The turn button sits on the photo's corner; tapping the photo turns it too */
+  /* The turn button sits on the photo's corner, with the avatar's mosaic inside it; tapping the photo turns it too */
   .avatar-controls {
     position: absolute;
     z-index: 3;
-    top: -12px;
-    inset-inline: auto -16px;
+    top: -20px;
+    inset-inline: auto -46px;
     width: max-content;
     margin: 0;
   }
 
   .flip-toggle-btn {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
+    min-width: 142px;
+    height: 42px;
+    gap: 0.5rem;
     padding: 0;
-    background: #1f1c19;
+    padding-inline: 0.3rem 0.85rem;
+    font-size: 0.8rem;
   }
 
-  .flip-toggle-btn > span:not(.flip-icon-wrap) {
+  .flip-icon-wrap {
+    width: 32px;
+    height: 32px;
+  }
+
+  .flip-toggle-btn .flip-label {
     display: none;
   }
 
-  body.light-mode .flip-toggle-btn {
-    background: #ffffff;
+  .flip-toggle-btn .flip-label-short {
+    display: inline;
   }
+
 }
 
 /* A tall phone has room for a larger photo; a short one needs a smaller one */
@@ -3849,4 +3895,46 @@ body.light-mode .modal-highlight-item::before {
   background: var(--accent-cyan);
   border-color: var(--accent-cyan);
   transform: scale(0.62);
+}
+
+/* --- THE HINT IN THE AVATAR BUTTON: a small still mosaic of the avatar that becomes it when pressed (lib/avatarHint.ts) --- */
+.avatar-controls {
+  position: relative;
+}
+
+.avatar-hint {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+
+.flip-label-short {
+  display: none;
+}
+
+/* The mosaic lands first, and the avatar shows through it */
+@media (prefers-reduced-motion: no-preference) {
+  .avatar-3d-card.flipped .ai-cutout {
+    animation: avatar-in 0.2s ease-out 0.42s both;
+  }
+}
+
+@keyframes avatar-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Pointing at the button makes the photo lean, about to turn */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .avatar-card-container:has(.flip-toggle-btn:hover) .avatar-3d-card:not(.flipped) {
+    transform: rotateY(12deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .avatar-controls {
+    position: absolute;
+  }
 }

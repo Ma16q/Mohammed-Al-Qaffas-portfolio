@@ -29,6 +29,8 @@ export interface Translations {
     flipBackTag: string;
     flipShowReal: string;
     flipShow3d: string;
+    /** The way back on a phone, where the button is small */
+    flipShowRealShort: string;
   };
   projects: {
     sectionPill: string;
@@ -176,6 +178,7 @@ export const translations: Record<Language, Translations> = {
       flipBackTag: 'Personal Photo',
       flipShowReal: 'View Personal Photo',
       flipShow3d: 'View AI Avatar',
+      flipShowRealShort: 'View photo',
     },
     projects: {
       sectionPill: 'Interactive Engineering',
@@ -321,6 +324,7 @@ export const translations: Record<Language, Translations> = {
       flipBackTag: 'صورة شخصية',
       flipShowReal: 'عرض الصورة الشخصية',
       flipShow3d: 'عرض AI Avatar',
+      flipShowRealShort: 'عرض الصورة',
     },
     projects: {
       sectionPill: 'معرض الأعمال البرمجية',
