@@ -16,8 +16,9 @@ const AVATAR = 1.08;
 const TALL = 1.22;
 /** How far the middle of the mosaic sits below the middle of the window, px */
 const LOW = 3;
-/** Pointed at, the head is this much larger; its chest stays where it was */
-const RISE = 1.5;
+/** Pointed at, the head is this much larger and this much closer to the words, px; its chest stays where it was */
+const RISE = 1.35;
+const LEAN = 4;
 /** Seconds: the ring around the photo forms first; then how long gathering takes */
 const FIRST = 2.6;
 const BACK = 0.4;
@@ -27,7 +28,9 @@ const FLIGHT = 0.46;
 const GONE = 1;
 
 interface Square {
-  /** Place in the mosaic, from its middle */
+  /** Column and row in the mosaic, and the place that gives it from the middle, px */
+  i: number;
+  j: number;
   x: number;
   y: number;
   /** Its colour in the button, and in the photo, where it has to match the avatar */
@@ -50,6 +53,9 @@ export class AvatarHint {
   /** Side of a square, px, and the mosaic's height */
   private side = 2;
   private tall = 0;
+  private size = [0, 0];
+  /** Canvas pixels to a layout pixel */
+  private ratio = 1;
   private source: ImageData | null = null;
   private theme: Theme = 'dark';
   private frame = 0;
@@ -178,7 +184,7 @@ export class AvatarHint {
       y: photo.y + (photo.h + inner.offsetWidth) / 2 - wide + ((HEAD[1] + HEAD[3] / 2) / 640) * wide,
       scale: ((HEAD[3] / 640) * wide) / this.tall
     };
-    const ratio = Math.min(3, window.devicePixelRatio || 1);
+    const ratio = (this.ratio = Math.min(3, window.devicePixelRatio || 1));
     this.canvas.width = Math.round(this.area.w * ratio);
     this.canvas.height = Math.round(this.area.h * ratio);
     Object.assign(this.canvas.style, {
@@ -198,6 +204,7 @@ export class AvatarHint {
     const { side } = this;
     const rows = Math.round(this.tall / side);
     const cols = Math.round((rows * width) / height);
+    this.size = [cols * side, rows * side];
     const light = this.theme === 'light';
     this.squares = [];
     for (let j = 0; j < rows; j++) {
@@ -219,6 +226,8 @@ export class AvatarHint {
         const tone = raw[0] * 0.3 + raw[1] * 0.59 + raw[2] * 0.11;
         const id = j * cols + i;
         this.squares.push({
+          i,
+          j,
           x: (i - (cols - 1) / 2) * side,
           y: (j - (rows - 1) / 2) * side,
           // Lifted a little on the dark page, held down a touch on the light one, so both keep their shapes
@@ -293,26 +302,51 @@ export class AvatarHint {
     // Risen, the head grows upwards from the chest, which the window keeps cutting off
     const { up } = this;
     const k = 1 + (RISE - 1) * up;
-    const cx = box.x;
+    const cx = box.x - Math.sign(box.x) * LEAN * up;
     const cy = LOW - (this.tall / 2) * (k - 1);
     ctx.save();
     if (!flying) {
       ctx.beginPath();
-      ctx.arc(cx, 0, box.r, 0, Math.PI * 2);
+      ctx.arc(box.x, 0, box.r, 0, Math.PI * 2);
       ctx.fillStyle = this.theme === 'light' ? `rgba(236, 232, 227, ${this.here})` : `rgba(42, 39, 36, ${this.here})`;
       ctx.fill();
-      if (up > 0) ctx.rect(cx - box.r * 1.7, -this.tall * 1.5, box.r * 3.4, this.tall * 1.5 - 5);
+      // The window opens as the head rises; below the button's middle it stays inside the button
+      ctx.beginPath();
+      ctx.arc(box.x, 0, box.r + 28 * up, 0, Math.PI * 2);
+      ctx.clip();
+      const r = box.h / 2 - 1;
+      const flat = box.w / 2 - 1 - r;
+      ctx.beginPath();
+      ctx.rect(-box.w, -box.h * 2, box.w * 2, box.h * 2);
+      ctx.moveTo(-flat, -r);
+      ctx.lineTo(flat, -r);
+      ctx.arc(flat, 0, r, -Math.PI / 2, Math.PI / 2);
+      ctx.lineTo(-flat, r);
+      ctx.arc(-flat, 0, r, Math.PI / 2, Math.PI * 1.5);
       ctx.clip();
     }
-    const square = (x: number, y: number, size: number, rgb: number[], a: number) => {
+    const paint = (rgb: number[], a: number) => {
       ctx.fillStyle = `rgba(${rgb[0] | 0}, ${rgb[1] | 0}, ${rgb[2] | 0}, ${a.toFixed(3)})`;
+    };
+    const square = (x: number, y: number, size: number, rgb: number[], a: number) => {
+      paint(rgb, a);
       ctx.fillRect(x - size / 2, y - size / 2, size, size);
     };
+    // Settled squares share their edges with their neighbours, on whole device pixels, so no seam shows
+    const unit = this.side * k;
+    const [ox, oy] = [cx - (this.size[0] * k) / 2, cy - (this.size[1] * k) / 2];
+    const snap = (v: number) => Math.round(v * this.ratio) / this.ratio;
     // Squares widen a little on the way, so that no gaps show in the photo
     const wide = head.scale * 1.04;
     for (const s of this.squares) {
       const g = ease(clamp(this.here * 1.7 - s.lag * 0.7));
       if (g <= 0 && !flying) continue;
+      if (g === 1 && !flying) {
+        const [x0, y0] = [snap(ox + s.i * unit), snap(oy + s.j * unit)];
+        paint(s.rgb, 1);
+        ctx.fillRect(x0, y0, snap(ox + (s.i + 1) * unit) - x0, snap(oy + (s.j + 1) * unit) - y0);
+        continue;
+      }
       const [ex, ey] = this.rim(s.edge);
       const curve = Math.sin(g * Math.PI) * s.bend;
       let x = ex + (cx + s.x * k - ex) * g + curve * 0.35;
