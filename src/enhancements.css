@@ -3098,32 +3098,57 @@ body.light-mode .avatar-3d-card.flipped {
 }
 
 .xp-list {
+  /* The marker's height on the screen: the roles reach it here */
+  --xp-line: 46vh;
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   padding-inline-start: 26px;
-  /* ExperienceTabs keeps a tapped role in its place itself */
+  /* ExperienceTabs itself keeps a picked role on course while cards fold around it */
   overflow-anchor: none;
 }
 
-/* The rail: a hairline with a fill that slides down it as far as the marker */
+/* The rail: a hairline from the first role's dot to the last one's, coloured as far down as the marker. The colour and the
+   marker are sticky, so the browser moves them together with the scroll and they can neither lag nor waver */
 .xp-rail {
   position: absolute;
-  inset-block: 18px;
+  top: var(--xp-first, 0);
   inset-inline-start: 8px;
   width: 2px;
-  border-radius: 2px;
+  height: var(--xp-span, 100%);
   background: var(--glass-border);
-  overflow: hidden;
+  clip-path: inset(0);
+  pointer-events: none;
 }
 
 .xp-rail-fill {
+  position: sticky;
+  top: var(--xp-line);
+  display: block;
+  height: 0;
+}
+
+/* As long as the whole rail, which cuts off what reaches past its top */
+.xp-rail-fill::before {
+  content: '';
   position: absolute;
-  inset: 0;
+  bottom: 0;
+  inset-inline: 0;
+  height: var(--xp-span, 100%);
   background: var(--accent-cyan);
   opacity: 0.8;
-  will-change: transform;
+}
+
+/* The marker's way along the rail, half a marker longer at both ends */
+.xp-track {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--xp-first, 0px) - 10px);
+  inset-inline-start: -1px;
+  width: 20px;
+  height: calc(var(--xp-span, 100%) + 20px);
+  pointer-events: none;
 }
 
 .xp-tab {
@@ -3155,7 +3180,7 @@ body.light-mode .avatar-3d-card.flipped {
   color: var(--text-main);
 }
 
-/* A dot on the rail for every role; the marker slides between them */
+/* A dot on the rail for every role */
 .xp-node {
   position: absolute;
   inset-inline-start: -24px;
@@ -3168,19 +3193,15 @@ body.light-mode .avatar-3d-card.flipped {
   border: 2px solid var(--glass-border-hover);
 }
 
-/* The end of the line: moved down the list by the scroll */
+/* The end of the line */
 .xp-marker {
-  position: absolute;
-  z-index: 2;
-  top: -10px;
-  inset-inline-start: -1px;
-  width: 20px;
+  position: sticky;
+  top: calc(var(--xp-line) - 10px);
+  display: block;
   height: 20px;
-  pointer-events: none;
   border-radius: 50%;
   border: 2px solid var(--accent-cyan);
   background: var(--bg-dark);
-  will-change: transform;
 }
 
 .xp-marker::after {
@@ -3347,6 +3368,11 @@ body.light-mode .avatar-3d-card.flipped {
 
   .xp-stage {
     display: none;
+  }
+
+  /* Higher up on a phone, so the card under the role fits on the screen */
+  .xp-list {
+    --xp-line: 34vh;
   }
 
   .xp-inline {
@@ -3891,7 +3917,7 @@ body.light-mode .flip-icon-wrap {
   transform: translateX(-50%);
 }
 
-/* Roles the line has already passed keep a small filled dot */
+/* Roles the line has reached keep a small filled dot */
 .xp-node {
   transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
 }
